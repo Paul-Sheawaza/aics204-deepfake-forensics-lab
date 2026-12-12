@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+# never commit keys, credentials or the Academy package
+id_*
+*.pem
+*.key
+.env
+*.zip
+casefiles/

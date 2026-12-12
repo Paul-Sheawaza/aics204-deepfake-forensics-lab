@@ -1,0 +1,1908 @@
+Script started on 2026-12-08 13:45:20+01:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="95" LINES="30"]
+paul-in-defense@Ubuntu:~/AICS204$ date -u
+
+Tue Dec  8 12:46:01 PM UTC 2026
+paul-in-defense@Ubuntu:~/AICS204$ python labtools/provenance_check.py --output results/provenance_check_lab3.json
+paul-in-defense@Ubuntu:~/AICS204$ python labtools/provenance_check.py --output results/provenance_check_lab3.json
+
+Hash verification PASSED 9 records
+paul-in-defense@Ubuntu:~/AICS204$ ffprobe -v error -show_streams casefiles/audio_reference.wav | grep -E "codec_name|sample_rate|ffprobe -v error -show_streams casefiles/audio_reference.wav | grep -E "codec_name|sample_rate|channels|duration"
+
+Command 'ffprobe' not found, but can be installed with:
+sudo apt install ffmpeg
+paul-in-defense@Ubuntu:~/AICS204$ sudo apt install ffmpeg
+
+[sudo] password for paul-in-defense: 
+
+Reading package lists... 0%
+
+Reading package lists... 100%
+
+Reading package lists... Done
+
+
+Building dependency tree... 0%
+
+Building dependency tree... 0%
+
+Building dependency tree... 50%
+
+Building dependency tree... 50%
+
+Building dependency tree... Done
+
+
+Reading state information... 0% 
+
+Reading state information... 0%
+
+Reading state information... Done
+
+The following additional packages will be installed:
+  i965-va-driver intel-media-va-driver libaacs0 libass9 libavcodec60 libavdevice60
+  libavfilter9 libavformat60 libavutil58 libbdplus0 libblas3 libbluray2 libbs2b0
+  libchromaprint1 libcjson1 libcodec2-1.2 libdav1d7 libdc1394-25 libegl-mesa0
+  libfftw3-double3 libflite1 libgbm1 libgfortran5 libgl1-mesa-dri libglx-mesa0 libgme0
+  libgsm1 libhwy1t64 libigdgmm12 libjack-jackd2-0 libjxl0.7 liblapack3 liblilv-0-0
+  libmbedcrypto7t64 libmysofa1 libnorm1t64 libopenal-data libopenal1 libopenmpt0t64
+  libpgm-5.3-0t64 libplacebo338 libpocketsphinx3 libpostproc57 librabbitmq4 librav1e0
+  librist4 librubberband2 libsdl2-2.0-0 libserd-0-0 libshine3 libsnappy1v5 libsndio7.0
+  libsodium23 libsord-0-0 libsoxr0 libsphinxbase3t64 libsratom-0-0 libsrt1.5-gnutls
+  libssh-gcrypt-4 libsvtav1enc1d1 libswresample4 libswscale7 libudfread0 libunibreak5
+  libva-drm2 libva-x11-2 libva2 libvdpau1 libvidstab1.1 libvpl2 libx264-164 libx265-199
+  libxvidcore4 libzimg2 libzix-0-0 libzmq5 libzvbi-common libzvbi0t64 mesa-libgallium
+  mesa-va-drivers mesa-vdpau-drivers mesa-vulkan-drivers ocl-icd-libopencl1
+  pocketsphinx-en-us va-driver-all vdpau-driver-all
+Suggested packages:
+  ffmpeg-doc i965-va-driver-shaders libcuda1 libnvcuvid1 libnvidia-encode1 libbluray-bdj
+  libfftw3-bin libfftw3-dev jackd2 libportaudio2 serdi sndiod sordi opencl-icd
+  libvdpau-va-gl1
+The following NEW packages will be installed:
+  ffmpeg i965-va-driver intel-media-va-driver libaacs0 libass9 libavcodec60 libavdevice60
+  libavfilter9 libavformat60 libavutil58 libbdplus0 libblas3 libbluray2 libbs2b0
+  libchromaprint1 libcjson1 libcodec2-1.2 libdav1d7 libdc1394-25 libfftw3-double3 libflite1
+  libgfortran5 libgme0 libgsm1 libhwy1t64 libigdgmm12 libjack-jackd2-0 libjxl0.7 liblapack3
+  liblilv-0-0 libmbedcrypto7t64 libmysofa1 libnorm1t64 libopenal-data libopenal1
+  libopenmpt0t64 libpgm-5.3-0t64 libplacebo338 libpocketsphinx3 libpostproc57 librabbitmq4
+  librav1e0 librist4 librubberband2 libsdl2-2.0-0 libserd-0-0 libshine3 libsnappy1v5
+  libsndio7.0 libsodium23 libsord-0-0 libsoxr0 libsphinxbase3t64 libsratom-0-0
+  libsrt1.5-gnutls libssh-gcrypt-4 libsvtav1enc1d1 libswresample4 libswscale7 libudfread0
+  libunibreak5 libva-drm2 libva-x11-2 libva2 libvdpau1 libvidstab1.1 libvpl2 libx264-164
+  libx265-199 libxvidcore4 libzimg2 libzix-0-0 libzmq5 libzvbi-common libzvbi0t64
+  mesa-va-drivers mesa-vdpau-drivers ocl-icd-libopencl1 pocketsphinx-en-us va-driver-all
+  vdpau-driver-all
+The following packages will be upgraded:
+  libegl-mesa0 libgbm1 libgl1-mesa-dri libglx-mesa0 mesa-libgallium mesa-vulkan-drivers
+6 upgraded, 81 newly installed, 0 to remove and 187 not upgraded.
+Need to get 119 MB of archives.
+After this operation, 217 MB of additional disk space will be used.
+Do you want to continue? [Y/n] y
+
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+                                     
+Ign:1 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libva2 amd64 2.20.0-2ubuntu0.2
+
+                                     
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+                                     
+Ign:2 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libva-drm2 amd64 2.20.0-2ubuntu0.2
+
+                                     
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+                                     
+Ign:3 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libva-x11-2 amd64 2.20.0-2ubuntu0.2
+
+                                     
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+                                     
+Ign:4 http://archive.ubuntu.com/ubuntu noble/main amd64 libvdpau1 amd64 1.5-2build1
+
+                                     
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+                                     
+Ign:5 http://archive.ubuntu.com/ubuntu noble/universe amd64 libvpl2 amd64 2023.3.0-1build1
+
+                                     
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+0% [Connecting to archive.ubuntu.com]
+                                     
+Ign:6 http://archive.ubuntu.com/ubuntu noble/universe amd64 ocl-icd-libopencl1 amd64 2.3.2-1build1
+
+                                     
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Working]
+0% [Connecting to archive.ubuntu.com (91.189.92.24)]
+                                                    
+Get:7 http://archive.ubuntu.com/ubuntu noble/universe amd64 libavutil58 amd64 7:6.1.1-3ubuntu5 [401 kB]
+
+                                                    
+0% [7 libavutil58 1,108 B/401 kB 0%]
+0% [7 libavutil58 50.1 kB/401 kB 12%]
+                                     
+0% [7 libavutil58 109 kB/401 kB 27%]
+0% [7 libavutil58 331 kB/401 kB 83%]                                       52.6 kB/s 37min 26s
+1% [Working]                                                               52.6 kB/s 37min 24s
+                                                                                              
+Get:8 http://archive.ubuntu.com/ubuntu noble/universe amd64 libcodec2-1.2 amd64 1.2.0-2build1 [8,998 kB]
+
+1% [8 libcodec2-1.2 16.5 kB/8,998 kB 0%]                                   52.6 kB/s 37min 24s
+1% [8 libcodec2-1.2 337 kB/8,998 kB 4%]                                    52.6 kB/s 37min 18s
+1% [8 libcodec2-1.2 841 kB/8,998 kB 9%]                                     52.6 kB/s 37min 8s
+2% [8 libcodec2-1.2 1,530 kB/8,998 kB 17%]                                 52.6 kB/s 36min 55s
+2% [8 libcodec2-1.2 2,172 kB/8,998 kB 24%]                                 52.6 kB/s 36min 43s
+2% [8 libcodec2-1.2 2,958 kB/8,998 kB 33%]                                 52.6 kB/s 36min 28s
+3% [8 libcodec2-1.2 3,407 kB/8,998 kB 38%]                                 52.6 kB/s 36min 20s
+4% [8 libcodec2-1.2 4,463 kB/8,998 kB 50%]                                  52.6 kB/s 36min 0s
+4% [8 libcodec2-1.2 4,933 kB/8,998 kB 55%]                                 52.6 kB/s 35min 51s
+5% [8 libcodec2-1.2 6,086 kB/8,998 kB 68%]                                 52.6 kB/s 35min 29s
+5% [8 libcodec2-1.2 6,841 kB/8,998 kB 76%]                                 52.6 kB/s 35min 14s
+6% [8 libcodec2-1.2 8,296 kB/8,998 kB 92%]                                 52.6 kB/s 34min 47s
+6% [8 libcodec2-1.2 8,755 kB/8,998 kB 97%]                                 1,398 kB/s 1min 18s
+7% [Waiting for headers]                                                   1,398 kB/s 1min 18s
+                                                                                              
+Get:9 http://archive.ubuntu.com/ubuntu noble/universe amd64 libdav1d7 amd64 1.4.1-1build1 [604 kB]
+
+7% [9 libdav1d7 3,784 B/604 kB 1%]                                         1,398 kB/s 1min 18s
+7% [Working]                                                               1,398 kB/s 1min 17s
+                                                                                              
+Get:10 http://archive.ubuntu.com/ubuntu noble/universe amd64 libgsm1 amd64 1.0.22-1build1 [27.8 kB]
+
+7% [10 libgsm1 13.7 kB/27.8 kB 49%]                                        1,398 kB/s 1min 17s
+8% [Working]                                                               1,398 kB/s 1min 17s
+                                                                                              
+Get:11 http://archive.ubuntu.com/ubuntu noble/universe amd64 libhwy1t64 amd64 1.0.7-8.1build1 [584 kB]
+
+8% [11 libhwy1t64 2,508 B/584 kB 0%]                                       1,398 kB/s 1min 17s
+8% [11 libhwy1t64 140 kB/584 kB 24%]                                       1,398 kB/s 1min 17s
+8% [11 libhwy1t64 339 kB/584 kB 58%]                                       1,398 kB/s 1min 17s
+8% [Working]                                                               1,398 kB/s 1min 17s
+                                                                                              
+Get:12 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libjxl0.7 amd64 0.7.0-10.2ubuntu6.1 [1,001 kB]
+
+8% [12 libjxl0.7 1,107 B/1,001 kB 0%]                                      1,398 kB/s 1min 17s
+9% [12 libjxl0.7 686 kB/1,001 kB 68%]                                      1,398 kB/s 1min 16s
+9% [Working]                                                               1,398 kB/s 1min 16s
+                                                                                              
+Get:13 http://archive.ubuntu.com/ubuntu noble/universe amd64 librav1e0 amd64 0.7.1-2 [1,022 kB]
+
+9% [13 librav1e0 8,107 B/1,022 kB 1%]                                      1,398 kB/s 1min 16s
+9% [13 librav1e0 337 kB/1,022 kB 33%]                                      1,398 kB/s 1min 16s
+10% [Working]                                                              1,398 kB/s 1min 15s
+                                                                                              
+Get:14 http://archive.ubuntu.com/ubuntu noble/universe amd64 libshine3 amd64 3.1.1-2build1 [23.2 kB]
+
+10% [14 libshine3 0 B/23.2 kB 0%]                                          1,398 kB/s 1min 15s
+10% [Waiting for headers]                                                  1,398 kB/s 1min 15s
+                                                                                              
+Get:15 http://archive.ubuntu.com/ubuntu noble/main amd64 libsnappy1v5 amd64 1.1.10-1build1 [28.6 kB]
+
+10% [15 libsnappy1v5 2,510 B/28.6 kB 9%]                                   1,398 kB/s 1min 15s
+11% [Working]                                                              1,398 kB/s 1min 15s
+                                                                                              
+Get:16 http://archive.ubuntu.com/ubuntu noble/universe amd64 libsvtav1enc1d1 amd64 1.7.0+dfsg-2build1 [2,425 kB]
+
+11% [16 libsvtav1enc1d1 3,906 B/2,425 kB 0%]                               1,398 kB/s 1min 15s
+11% [16 libsvtav1enc1d1 588 kB/2,425 kB 24%]                               1,398 kB/s 1min 15s
+12% [16 libsvtav1enc1d1 1,482 kB/2,425 kB 61%]                                827 kB/s 2min 6s
+12% [Working]                                                                 827 kB/s 2min 5s
+                                                                                              
+Get:17 http://archive.ubuntu.com/ubuntu noble/universe amd64 libsoxr0 amd64 0.1.3-4build3 [80.0 kB]
+
+13% [17 libsoxr0 10.9 kB/80.0 kB 14%]                                         827 kB/s 2min 5s
+13% [Working]                                                                 827 kB/s 2min 4s
+                                                                                              
+Get:18 http://archive.ubuntu.com/ubuntu noble/universe amd64 libswresample4 amd64 7:6.1.1-3ubuntu5 [63.8 kB]
+
+13% [18 libswresample4 0 B/63.8 kB 0%]                                        827 kB/s 2min 4s
+13% [Working]                                                                 827 kB/s 2min 4s
+13% [Waiting for headers]                                                     827 kB/s 2min 4s
+                                                                                              
+Get:19 http://archive.ubuntu.com/ubuntu noble/universe amd64 libx264-164 amd64 2:0.164.3108+git31e19f9-1 [604 kB]
+
+13% [19 libx264-164 6,708 B/604 kB 1%]                                        827 kB/s 2min 4s
+14% [Working]                                                                 827 kB/s 2min 4s
+                                                                                              
+Get:20 http://archive.ubuntu.com/ubuntu noble/universe amd64 libx265-199 amd64 3.5-2build1 [1,226 kB]
+
+14% [20 libx265-199 2,506 B/1,226 kB 0%]                                      827 kB/s 2min 4s
+14% [20 libx265-199 609 kB/1,226 kB 50%]                                      827 kB/s 2min 3s
+14% [20 libx265-199 1,162 kB/1,226 kB 95%]                                    827 kB/s 2min 2s
+15% [Working]                                                                 827 kB/s 2min 2s
+                                                                                              
+Get:21 http://archive.ubuntu.com/ubuntu noble/universe amd64 libxvidcore4 amd64 2:1.3.7-1build1 [219 kB]
+
+15% [21 libxvidcore4 2,508 B/219 kB 1%]                                       827 kB/s 2min 2s
+15% [Working]                                                                 827 kB/s 2min 2s
+                                                                                              
+Get:22 http://archive.ubuntu.com/ubuntu noble/universe amd64 libzvbi-common all 0.2.42-2 [42.4 kB]
+
+15% [22 libzvbi-common 0 B/42.4 kB 0%]                                        827 kB/s 2min 2s
+15% [Working]                                                                 827 kB/s 2min 2s
+                                                                                              
+Get:23 http://archive.ubuntu.com/ubuntu noble/universe amd64 libzvbi0t64 amd64 0.2.42-2 [261 kB]
+
+15% [23 libzvbi0t64 0 B/261 kB 0%]                                            827 kB/s 2min 2s
+16% [Working]                                                                 827 kB/s 2min 2s
+                                                                                              
+Get:24 http://archive.ubuntu.com/ubuntu noble/universe amd64 libavcodec60 amd64 7:6.1.1-3ubuntu5 [5,851 kB]
+
+16% [24 libavcodec60 2,506 B/5,851 kB 0%]                                     827 kB/s 2min 2s
+16% [24 libavcodec60 439 kB/5,851 kB 8%]                                      827 kB/s 2min 1s
+16% [24 libavcodec60 1,016 kB/5,851 kB 17%]                                   827 kB/s 2min 0s
+17% [24 libavcodec60 1,573 kB/5,851 kB 27%]                                   780 kB/s 2min 7s
+17% [24 libavcodec60 2,019 kB/5,851 kB 34%]                                   780 kB/s 2min 6s
+17% [24 libavcodec60 2,476 kB/5,851 kB 42%]                                   780 kB/s 2min 6s
+18% [24 libavcodec60 2,808 kB/5,851 kB 48%]                                   780 kB/s 2min 5s
+18% [24 libavcodec60 3,669 kB/5,851 kB 63%]                                   780 kB/s 2min 4s
+19% [24 libavcodec60 4,138 kB/5,851 kB 71%]                                   780 kB/s 2min 4s
+19% [24 libavcodec60 4,729 kB/5,851 kB 81%]                                   780 kB/s 2min 3s
+20% [24 libavcodec60 5,521 kB/5,851 kB 94%]                                   780 kB/s 2min 2s
+20% [24 libavcodec60 5,851 kB/5,851 kB 100%]                                  780 kB/s 2min 1s
+20% [Working]                                                                 780 kB/s 2min 1s
+                                                                                              
+Get:25 http://archive.ubuntu.com/ubuntu noble/universe amd64 libunibreak5 amd64 5.1-2build1 [25.0 kB]
+
+20% [25 libunibreak5 8,110 B/25.0 kB 32%]                                     780 kB/s 2min 1s
+20% [Working]                                                                 780 kB/s 2min 1s
+                                                                                              
+Get:26 http://archive.ubuntu.com/ubuntu noble/universe amd64 libass9 amd64 1:0.17.1-2build1 [104 kB]
+
+20% [26 libass9 1,108 B/104 kB 1%]                                            780 kB/s 2min 1s
+20% [26 libass9 92.1 kB/104 kB 89%]                                           780 kB/s 2min 1s
+21% [Working]                                                                 780 kB/s 2min 1s
+                                                                                              
+Get:27 http://archive.ubuntu.com/ubuntu noble/universe amd64 libudfread0 amd64 1.1.2-1build1 [19.0 kB]
+
+21% [27 libudfread0 6,710 B/19.0 kB 35%]                                      780 kB/s 2min 1s
+21% [Working]                                                                 780 kB/s 2min 1s
+                                                                                              
+Get:28 http://archive.ubuntu.com/ubuntu noble/universe amd64 libbluray2 amd64 1:1.3.4-1build1 [159 kB]
+
+21% [28 libbluray2 2,489 B/159 kB 2%]                                         780 kB/s 2min 1s
+21% [28 libbluray2 142 kB/159 kB 89%]                                        714 kB/s 2min 12s
+21% [Working]                                                                714 kB/s 2min 12s
+                                                                                              
+Get:29 http://archive.ubuntu.com/ubuntu noble/universe amd64 libchromaprint1 amd64 1.5.1-5 [30.5 kB]
+
+21% [29 libchromaprint1 10.9 kB/30.5 kB 36%]                                 714 kB/s 2min 12s
+21% [Working]                                                                714 kB/s 2min 12s
+                                                                                              
+Get:30 http://archive.ubuntu.com/ubuntu noble/universe amd64 libgme0 amd64 0.6.3-7build1 [134 kB]
+
+21% [30 libgme0 2,508 B/134 kB 2%]                                           714 kB/s 2min 12s
+22% [Working]                                                                714 kB/s 2min 12s
+                                                                                              
+Get:31 http://archive.ubuntu.com/ubuntu noble/universe amd64 libopenmpt0t64 amd64 0.7.3-1.1build3 [647 kB]
+
+22% [31 libopenmpt0t64 2,508 B/647 kB 0%]                                    714 kB/s 2min 12s
+22% [31 libopenmpt0t64 535 kB/647 kB 83%]                                    714 kB/s 2min 11s
+22% [Working]                                                                714 kB/s 2min 11s
+                                                                                              
+Get:32 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 librabbitmq4 amd64 0.11.0-1ubuntu0.2 [38.3 kB]
+
+22% [32 librabbitmq4 5,310 B/38.3 kB 14%]                                    714 kB/s 2min 11s
+23% [Working]                                                                714 kB/s 2min 11s
+                                                                                              
+Get:33 http://archive.ubuntu.com/ubuntu noble/universe amd64 libcjson1 amd64 1.7.17-1 [24.8 kB]
+
+23% [33 libcjson1 3,910 B/24.8 kB 16%]                                       714 kB/s 2min 11s
+23% [Working]                                                                714 kB/s 2min 11s
+                                                                                              
+Get:34 http://archive.ubuntu.com/ubuntu noble/universe amd64 libmbedcrypto7t64 amd64 2.28.8-1 [209 kB]
+
+23% [34 libmbedcrypto7t64 0 B/209 kB 0%]                                     714 kB/s 2min 11s
+23% [Working]                                                                714 kB/s 2min 11s
+                                                                                              
+Get:35 http://archive.ubuntu.com/ubuntu noble/universe amd64 librist4 amd64 0.2.10+dfsg-2 [74.9 kB]
+
+23% [35 librist4 16.4 kB/74.9 kB 22%]                                        714 kB/s 2min 11s
+23% [Working]                                                                714 kB/s 2min 11s
+                                                                                              
+Get:36 http://archive.ubuntu.com/ubuntu noble/universe amd64 libsrt1.5-gnutls amd64 1.5.3-1build2 [316 kB]
+
+23% [36 libsrt1.5-gnutls 1,108 B/316 kB 0%]                                  714 kB/s 2min 11s
+24% [Working]                                                                714 kB/s 2min 10s
+                                                                                              
+Get:37 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libssh-gcrypt-4 amd64 0.10.6-2ubuntu0.6 [227 kB]
+
+24% [37 libssh-gcrypt-4 5,308 B/227 kB 2%]                                   714 kB/s 2min 10s
+24% [Working]                                                                714 kB/s 2min 10s
+                                                                                              
+Get:38 http://archive.ubuntu.com/ubuntu noble/universe amd64 libnorm1t64 amd64 1.5.9+dfsg-3.1build1 [154 kB]
+
+24% [38 libnorm1t64 1,108 B/154 kB 1%]                                       714 kB/s 2min 10s
+25% [Working]                                                                714 kB/s 2min 10s
+25% [Waiting for headers]                                                    714 kB/s 2min 10s
+                                                                                              
+Get:39 http://archive.ubuntu.com/ubuntu noble/universe amd64 libpgm-5.3-0t64 amd64 5.3.128~dfsg-2.1build1 [167 kB]
+
+25% [39 libpgm-5.3-0t64 3,908 B/167 kB 2%]                                   714 kB/s 2min 10s
+25% [Working]                                                                 714 kB/s 2min 9s
+25% [Waiting for headers]                                                     714 kB/s 2min 9s
+25% [Waiting for headers]                                                    339 kB/s 4min 33s
+25% [Waiting for headers]                                                    339 kB/s 4min 33s
+25% [Waiting for headers]                                                    339 kB/s 4min 33s
+25% [Waiting for headers]                                                    339 kB/s 4min 33s
+25% [Waiting for headers]                                                    339 kB/s 4min 33s
+25% [Waiting for headers]                                                    339 kB/s 4min 33s
+25% [Waiting for headers]                                                    339 kB/s 4min 33s
+25% [Waiting for headers]                                                    339 kB/s 4min 33s
+25% [Waiting for headers]                                                    339 kB/s 4min 33s
+25% [Waiting for headers]                                                    339 kB/s 4min 33s
+25% [Waiting for headers]                                                    339 kB/s 4min 33s
+25% [Waiting for headers]                                                    339 kB/s 4min 33s
+                                                                                              
+25% [Waiting for headers]
+25% [Waiting for headers]
+25% [Waiting for headers]
+                         
+Get:40 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libsodium23 amd64 1.0.18-1ubuntu0.24.04.1 [161 kB]
+
+25% [40 libsodium23 2,508 B/161 kB 2%]
+                                      
+25% [Waiting for headers]
+                         
+Get:41 http://archive.ubuntu.com/ubuntu noble/universe amd64 libzmq5 amd64 4.3.5-1build2 [260 kB]
+
+25% [41 libzmq5 2,508 B/260 kB 1%]
+                                  
+26% [Working]
+             
+Get:42 http://archive.ubuntu.com/ubuntu noble/universe amd64 libavformat60 amd64 7:6.1.1-3ubuntu5 [1,153 kB]
+
+26% [42 libavformat60 3,906 B/1,153 kB 0%]
+26% [42 libavformat60 323 kB/1,153 kB 28%]
+26% [42 libavformat60 390 kB/1,153 kB 34%]
+26% [42 libavformat60 390 kB/1,153 kB 34%]
+26% [42 libavformat60 390 kB/1,153 kB 34%]
+26% [42 libavformat60 735 kB/1,153 kB 64%]
+26% [42 libavformat60 1,005 kB/1,153 kB 87%]
+                                            
+27% [Waiting for headers]
+                         
+Get:43 http://archive.ubuntu.com/ubuntu noble/universe amd64 libbs2b0 amd64 3.1.0+dfsg-7build1 [10.6 kB]
+
+27% [43 libbs2b0 10.6 kB/10.6 kB 100%]
+                                      
+27% [Working]
+             
+Get:44 http://archive.ubuntu.com/ubuntu noble/universe amd64 libflite1 amd64 2.2-6build3 [13.6 MB]
+
+27% [44 libflite1 5,286 B/13.6 MB 0%]
+27% [44 libflite1 338 kB/13.6 MB 2%]                                         312 kB/s 4min 51s
+27% [44 libflite1 725 kB/13.6 MB 5%]                                         312 kB/s 4min 50s
+28% [44 libflite1 1,187 kB/13.6 MB 9%]                                       312 kB/s 4min 48s
+28% [44 libflite1 1,694 kB/13.6 MB 12%]                                      312 kB/s 4min 47s
+28% [44 libflite1 2,198 kB/13.6 MB 16%]                                      312 kB/s 4min 45s
+29% [44 libflite1 2,690 kB/13.6 MB 20%]                                      312 kB/s 4min 44s
+29% [44 libflite1 2,930 kB/13.6 MB 22%]                                      312 kB/s 4min 43s
+29% [44 libflite1 3,698 kB/13.6 MB 27%]                                      312 kB/s 4min 40s
+30% [44 libflite1 4,152 kB/13.6 MB 31%]                                      312 kB/s 4min 39s
+30% [44 libflite1 4,753 kB/13.6 MB 35%]                                      312 kB/s 4min 37s
+30% [44 libflite1 5,188 kB/13.6 MB 38%]                                      312 kB/s 4min 35s
+31% [44 libflite1 5,497 kB/13.6 MB 40%]                                      312 kB/s 4min 34s
+31% [44 libflite1 5,937 kB/13.6 MB 44%]                                      931 kB/s 1min 31s
+31% [44 libflite1 6,573 kB/13.6 MB 48%]                                      931 kB/s 1min 30s
+32% [44 libflite1 7,113 kB/13.6 MB 52%]                                      931 kB/s 1min 30s
+32% [44 libflite1 7,730 kB/13.6 MB 57%]                                      931 kB/s 1min 29s
+33% [44 libflite1 8,345 kB/13.6 MB 61%]                                      931 kB/s 1min 28s
+33% [44 libflite1 8,929 kB/13.6 MB 66%]                                      931 kB/s 1min 28s
+34% [44 libflite1 9,979 kB/13.6 MB 73%]                                      931 kB/s 1min 27s
+34% [44 libflite1 10.4 MB/13.6 MB 77%]                                       931 kB/s 1min 26s
+35% [44 libflite1 11.5 MB/13.6 MB 84%]                                       931 kB/s 1min 25s
+35% [44 libflite1 12.3 MB/13.6 MB 90%]                                       931 kB/s 1min 24s
+35% [44 libflite1 12.4 MB/13.6 MB 91%]                                       931 kB/s 1min 24s
+36% [44 libflite1 12.9 MB/13.6 MB 95%]                                       931 kB/s 1min 24s
+36% [44 libflite1 13.5 MB/13.6 MB 99%]                                      1,249 kB/s 1min 2s
+36% [Connecting to archive.ubuntu.com (185.125.190.83)]                     1,249 kB/s 1min 2s
+                                                                                              
+Get:45 http://archive.ubuntu.com/ubuntu noble/universe amd64 libserd-0-0 amd64 0.32.2-1 [43.6 kB]
+
+36% [45 libserd-0-0 12.3 kB/43.6 kB 28%]                                    1,249 kB/s 1min 2s
+37% [Working]                                                               1,249 kB/s 1min 2s
+37% [Waiting for headers]                                                   1,249 kB/s 1min 2s
+37% [Waiting for headers]                                                   1,249 kB/s 1min 2s
+37% [Waiting for headers]                                                   1,249 kB/s 1min 2s
+37% [Waiting for headers]                                                   1,249 kB/s 1min 2s
+                                                                                              
+Get:46 http://archive.ubuntu.com/ubuntu noble/universe amd64 libzix-0-0 amd64 0.4.2-2build1 [23.6 kB]
+
+37% [46 libzix-0-0 2,510 B/23.6 kB 11%]                                     1,249 kB/s 1min 2s
+37% [Working]                                                               1,249 kB/s 1min 2s
+                                                                                              
+Get:47 http://archive.ubuntu.com/ubuntu noble/universe amd64 libsord-0-0 amd64 0.16.16-2build1 [15.8 kB]
+
+37% [47 libsord-0-0 2,510 B/15.8 kB 16%]                                    1,249 kB/s 1min 2s
+37% [Working]                                                               1,249 kB/s 1min 2s
+                                                                                              
+Get:48 http://archive.ubuntu.com/ubuntu noble/universe amd64 libsratom-0-0 amd64 0.6.16-1build1 [17.3 kB]
+
+37% [48 libsratom-0-0 2,510 B/17.3 kB 14%]                                  1,249 kB/s 1min 2s
+37% [Working]                                                               1,249 kB/s 1min 2s
+                                                                                              
+Get:49 http://archive.ubuntu.com/ubuntu noble/universe amd64 liblilv-0-0 amd64 0.24.22-1build1 [41.0 kB]
+
+37% [49 liblilv-0-0 2,510 B/41.0 kB 6%]                                     1,249 kB/s 1min 2s
+38% [Working]                                                               1,249 kB/s 1min 1s
+                                                                                              
+Get:50 http://archive.ubuntu.com/ubuntu noble/universe amd64 libmysofa1 amd64 1.3.2+dfsg-2ubuntu2 [1,158 kB]
+
+38% [50 libmysofa1 5,306 B/1,158 kB 0%]                                     1,249 kB/s 1min 1s
+38% [50 libmysofa1 154 kB/1,158 kB 13%]                                     1,249 kB/s 1min 1s
+38% [50 libmysofa1 574 kB/1,158 kB 50%]                                     1,249 kB/s 1min 1s
+39% [Working]                                                                236 kB/s 5min 22s
+39% [Waiting for headers]                                                    236 kB/s 5min 22s
+                                                                                              
+Get:51 http://archive.ubuntu.com/ubuntu noble/universe amd64 libplacebo338 amd64 6.338.2-2build1 [2,654 kB]
+
+39% [51 libplacebo338 2,506 B/2,654 kB 0%]                                   236 kB/s 5min 22s
+39% [51 libplacebo338 1,104 kB/2,654 kB 42%]                                 236 kB/s 5min 18s
+40% [51 libplacebo338 2,223 kB/2,654 kB 84%]                                 236 kB/s 5min 13s
+41% [Working]                                                                236 kB/s 5min 11s
+                                                                                              
+Get:52 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libblas3 amd64 3.12.0-3build1.1 [238 kB]
+
+41% [52 libblas3 1,108 B/238 kB 0%]                                          236 kB/s 5min 11s
+41% [Working]                                                                236 kB/s 5min 10s
+41% [Waiting for headers]                                                    236 kB/s 5min 10s
+41% [Waiting for headers]                                                    236 kB/s 5min 10s
+41% [Waiting for headers]                                                    236 kB/s 5min 10s
+41% [Waiting for headers]                                                    236 kB/s 5min 10s
+41% [Waiting for headers]                                                    236 kB/s 5min 10s
+41% [Waiting for headers]                                                    236 kB/s 5min 10s
+41% [Waiting for headers]                                                    236 kB/s 5min 10s
+41% [Waiting for headers]                                                    454 kB/s 2min 41s
+41% [Waiting for headers]                                                    454 kB/s 2min 41s
+41% [Waiting for headers]                                                    454 kB/s 2min 41s
+41% [Waiting for headers]                                                    454 kB/s 2min 41s
+41% [Waiting for headers]                                                    454 kB/s 2min 41s
+41% [Waiting for headers]                                                    454 kB/s 2min 41s
+41% [Waiting for headers]                                                    454 kB/s 2min 41s
+41% [Waiting for headers]                                                    454 kB/s 2min 41s
+41% [Waiting for headers]                                                    454 kB/s 2min 41s
+41% [Waiting for headers]                                                    454 kB/s 2min 41s
+41% [Waiting for headers]                                                    454 kB/s 2min 41s
+41% [Waiting for headers]                                                    454 kB/s 2min 41s
+                                                                                              
+41% [Waiting for headers]
+41% [Waiting for headers]
+41% [Waiting for headers]
+41% [Waiting for headers]
+41% [Waiting for headers]
+41% [Waiting for headers]
+41% [Waiting for headers]
+41% [Waiting for headers]
+41% [Waiting for headers]
+41% [Waiting for headers]
+41% [Waiting for headers]
+                         
+Get:53 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgfortran5 amd64 14.2.0-4ubuntu2~24.04.1 [916 kB]
+
+41% [53 libgfortran5 0 B/916 kB 0%]
+41% [53 libgfortran5 66.9 kB/916 kB 7%]
+41% [53 libgfortran5 318 kB/916 kB 35%]                                    49.3 kB/s 24min 41s
+41% [53 libgfortran5 581 kB/916 kB 63%]                                    49.3 kB/s 24min 35s
+42% [Working]                                                              49.3 kB/s 24min 28s
+                                                                                              
+Get:54 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 liblapack3 amd64 3.12.0-3build1.1 [2,646 kB]
+
+42% [54 liblapack3 0 B/2,646 kB 0%]                                        49.3 kB/s 24min 28s
+42% [54 liblapack3 354 kB/2,646 kB 13%]                                    49.3 kB/s 24min 21s
+42% [54 liblapack3 845 kB/2,646 kB 32%]                                    49.3 kB/s 24min 11s
+43% [54 liblapack3 1,055 kB/2,646 kB 40%]                                   49.3 kB/s 24min 7s
+43% [54 liblapack3 1,467 kB/2,646 kB 55%]                                  49.3 kB/s 23min 59s
+43% [54 liblapack3 1,725 kB/2,646 kB 65%]                                  49.3 kB/s 23min 54s
+43% [54 liblapack3 2,296 kB/2,646 kB 87%]                                  49.3 kB/s 23min 42s
+44% [Working]                                                              49.3 kB/s 23min 35s
+44% [Waiting for headers]                                                  49.3 kB/s 23min 35s
+                                                                                              
+Get:55 http://archive.ubuntu.com/ubuntu noble/universe amd64 libsphinxbase3t64 amd64 0.8+5prealpha+1-17build2 [126 kB]
+
+44% [55 libsphinxbase3t64 13.7 kB/126 kB 11%]                              49.3 kB/s 23min 35s
+44% [55 libsphinxbase3t64 41.7 kB/126 kB 33%]                              49.3 kB/s 23min 34s
+44% [Working]                                                                 559 kB/s 2min 4s
+                                                                                              
+Get:56 http://archive.ubuntu.com/ubuntu noble/universe amd64 libpocketsphinx3 amd64 0.8.0+real5prealpha+1-15ubuntu5 [133 kB]
+
+44% [56 libpocketsphinx3 4,870 B/133 kB 4%]                                   559 kB/s 2min 4s
+45% [Working]                                                                 559 kB/s 2min 4s
+                                                                                              
+Get:57 http://archive.ubuntu.com/ubuntu noble/universe amd64 libpostproc57 amd64 7:6.1.1-3ubuntu5 [49.9 kB]
+
+45% [57 libpostproc57 5,310 B/49.9 kB 11%]                                    559 kB/s 2min 4s
+45% [Working]                                                                 559 kB/s 2min 4s
+                                                                                              
+Get:58 http://archive.ubuntu.com/ubuntu noble/main amd64 libfftw3-double3 amd64 3.3.10-1ubuntu3 [838 kB]
+
+45% [58 libfftw3-double3 3,908 B/838 kB 0%]                                   559 kB/s 2min 4s
+45% [58 libfftw3-double3 264 kB/838 kB 32%]                                   559 kB/s 2min 3s
+45% [58 libfftw3-double3 796 kB/838 kB 95%]                                   559 kB/s 2min 2s
+46% [Working]                                                                 559 kB/s 2min 2s
+                                                                                              
+Get:59 http://archive.ubuntu.com/ubuntu noble/universe amd64 librubberband2 amd64 3.3.0+dfsg-2build1 [130 kB]
+
+46% [59 librubberband2 19.3 kB/130 kB 15%]                                    559 kB/s 2min 2s
+46% [Working]                                                                 559 kB/s 2min 2s
+                                                                                              
+Get:60 http://archive.ubuntu.com/ubuntu noble/universe amd64 libswscale7 amd64 7:6.1.1-3ubuntu5 [193 kB]
+
+46% [60 libswscale7 5,308 B/193 kB 3%]                                        559 kB/s 2min 2s
+46% [Working]                                                                 559 kB/s 2min 2s
+46% [Waiting for headers]                                                     559 kB/s 2min 2s
+46% [Waiting for headers]                                                     559 kB/s 2min 2s
+                                                                                              
+Get:61 http://archive.ubuntu.com/ubuntu noble/universe amd64 libvidstab1.1 amd64 1.1.0-2build1 [38.5 kB]
+
+46% [61 libvidstab1.1 2,510 B/38.5 kB 7%]                                     559 kB/s 2min 2s
+47% [Working]                                                                 559 kB/s 2min 2s
+                                                                                              
+Get:62 http://archive.ubuntu.com/ubuntu noble/universe amd64 libzimg2 amd64 3.0.5+ds1-1build1 [254 kB]
+
+47% [62 libzimg2 2,508 B/254 kB 1%]                                           559 kB/s 2min 2s
+47% [Working]                                                                 559 kB/s 2min 1s
+                                                                                              
+Get:63 http://archive.ubuntu.com/ubuntu noble/universe amd64 libavfilter9 amd64 7:6.1.1-3ubuntu5 [4,235 kB]
+
+47% [63 libavfilter9 2,506 B/4,235 kB 0%]                                     559 kB/s 2min 1s
+47% [63 libavfilter9 208 kB/4,235 kB 5%]                                     306 kB/s 3min 41s
+47% [63 libavfilter9 628 kB/4,235 kB 15%]                                    306 kB/s 3min 40s
+48% [63 libavfilter9 1,120 kB/4,235 kB 26%]                                  306 kB/s 3min 38s
+48% [63 libavfilter9 1,268 kB/4,235 kB 30%]                                  306 kB/s 3min 37s
+48% [63 libavfilter9 1,733 kB/4,235 kB 41%]                                  306 kB/s 3min 36s
+48% [63 libavfilter9 1,858 kB/4,235 kB 44%]                                  306 kB/s 3min 36s
+49% [63 libavfilter9 2,353 kB/4,235 kB 56%]                                  306 kB/s 3min 34s
+49% [63 libavfilter9 2,826 kB/4,235 kB 67%]                                  306 kB/s 3min 32s
+49% [63 libavfilter9 2,909 kB/4,235 kB 69%]                                  306 kB/s 3min 32s
+49% [63 libavfilter9 3,738 kB/4,235 kB 88%]                                  306 kB/s 3min 29s
+50% [63 libavfilter9 4,221 kB/4,235 kB 100%]                                 306 kB/s 3min 28s
+50% [Working]                                                                306 kB/s 3min 28s
+                                                                                              
+Get:64 http://archive.ubuntu.com/ubuntu noble/universe amd64 libdc1394-25 amd64 2.2.6-4build1 [90.1 kB]
+
+50% [64 libdc1394-25 9,509 B/90.1 kB 11%]                                    306 kB/s 3min 28s
+50% [64 libdc1394-25 9,509 B/90.1 kB 11%]                                    306 kB/s 3min 28s
+50% [Working]                                                                686 kB/s 1min 32s
+                                                                                              
+Get:65 http://archive.ubuntu.com/ubuntu noble/main amd64 libjack-jackd2-0 amd64 1.9.21~dfsg-3ubuntu3 [289 kB]
+
+50% [65 libjack-jackd2-0 13.7 kB/289 kB 5%]                                  686 kB/s 1min 32s
+50% [65 libjack-jackd2-0 113 kB/289 kB 39%]                                  686 kB/s 1min 32s
+51% [Working]                                                                686 kB/s 1min 32s
+                                                                                              
+Get:66 http://archive.ubuntu.com/ubuntu noble/universe amd64 libopenal-data all 1:1.23.1-4build1 [161 kB]
+
+51% [66 libopenal-data 1,108 B/161 kB 1%]                                    686 kB/s 1min 32s
+51% [Working]                                                                686 kB/s 1min 32s
+51% [Waiting for headers]                                                    686 kB/s 1min 32s
+51% [Waiting for headers]                                                    686 kB/s 1min 32s
+                                                                                              
+Get:67 http://archive.ubuntu.com/ubuntu noble/universe amd64 libsndio7.0 amd64 1.9.0-0.3build3 [29.6 kB]
+
+51% [67 libsndio7.0 12.9 kB/29.6 kB 44%]                                     686 kB/s 1min 32s
+51% [Working]                                                                686 kB/s 1min 32s
+                                                                                              
+Get:68 http://archive.ubuntu.com/ubuntu noble/universe amd64 libopenal1 amd64 1:1.23.1-4build1 [540 kB]
+
+51% [68 libopenal1 1,108 B/540 kB 0%]                                        686 kB/s 1min 32s
+52% [68 libopenal1 434 kB/540 kB 80%]                                        686 kB/s 1min 31s
+52% [68 libopenal1 434 kB/540 kB 80%]                                        686 kB/s 1min 31s
+52% [Working]                                                                686 kB/s 1min 31s
+                                                                                              
+Get:69 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgl1-mesa-dri amd64 25.2.8-0ubuntu0.24.04.5 [38.0 kB]
+
+52% [69 libgl1-mesa-dri 2,510 B/38.0 kB 7%]                                  686 kB/s 1min 31s
+52% [Working]                                                                686 kB/s 1min 31s
+                                                                                              
+Get:70 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libglx-mesa0 amd64 25.2.8-0ubuntu0.24.04.5 [110 kB]
+
+52% [70 libglx-mesa0 5,308 B/110 kB 5%]                                      686 kB/s 1min 31s
+52% [70 libglx-mesa0 80.9 kB/110 kB 73%]                                     686 kB/s 1min 31s
+52% [Working]                                                                686 kB/s 1min 31s
+                                                                                              
+Get:71 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libegl-mesa0 amd64 25.2.8-0ubuntu0.24.04.5 [117 kB]
+
+52% [71 libegl-mesa0 5,308 B/117 kB 5%]                                      686 kB/s 1min 31s
+53% [71 libegl-mesa0 57.1 kB/117 kB 49%]                                     194 kB/s 5min 21s
+53% [71 libegl-mesa0 57.1 kB/117 kB 49%]                                     194 kB/s 5min 21s
+53% [Working]                                                                194 kB/s 5min 21s
+53% [Waiting for headers]                                                    194 kB/s 5min 21s
+                                                                                              
+Get:72 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgbm1 amd64 25.2.8-0ubuntu0.24.04.5 [34.2 kB]
+
+53% [72 libgbm1 28.3 kB/34.2 kB 83%]                                         194 kB/s 5min 21s
+53% [Working]                                                                194 kB/s 5min 20s
+                                                                                              
+Get:73 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 mesa-libgallium amd64 25.2.8-0ubuntu0.24.04.5 [10.8 MB]
+
+53% [73 mesa-libgallium 5,305 B/10.8 MB 0%]                                  194 kB/s 5min 20s
+53% [73 mesa-libgallium 133 kB/10.8 MB 1%]                                   194 kB/s 5min 20s
+54% [73 mesa-libgallium 945 kB/10.8 MB 9%]                                   194 kB/s 5min 16s
+54% [73 mesa-libgallium 1,736 kB/10.8 MB 16%]                                194 kB/s 5min 12s
+54% [73 mesa-libgallium 1,800 kB/10.8 MB 17%]                                194 kB/s 5min 11s
+55% [73 mesa-libgallium 2,419 kB/10.8 MB 22%]                                 194 kB/s 5min 8s
+55% [73 mesa-libgallium 2,840 kB/10.8 MB 26%]                                 194 kB/s 5min 6s
+56% [73 mesa-libgallium 3,679 kB/10.8 MB 34%]                                 194 kB/s 5min 2s
+56% [73 mesa-libgallium 4,135 kB/10.8 MB 38%]                                194 kB/s 4min 59s
+56% [73 mesa-libgallium 4,729 kB/10.8 MB 44%]                                781 kB/s 1min 13s
+56% [73 mesa-libgallium 4,988 kB/10.8 MB 46%]                                781 kB/s 1min 13s
+57% [73 mesa-libgallium 5,505 kB/10.8 MB 51%]                                781 kB/s 1min 12s
+57% [73 mesa-libgallium 6,146 kB/10.8 MB 57%]                                781 kB/s 1min 12s
+58% [73 mesa-libgallium 6,888 kB/10.8 MB 64%]                                781 kB/s 1min 11s
+58% [73 mesa-libgallium 7,325 kB/10.8 MB 68%]                                781 kB/s 1min 10s
+58% [73 mesa-libgallium 7,983 kB/10.8 MB 74%]                                 781 kB/s 1min 9s
+59% [73 mesa-libgallium 8,756 kB/10.8 MB 81%]                                 781 kB/s 1min 8s
+59% [73 mesa-libgallium 9,262 kB/10.8 MB 86%]                                 781 kB/s 1min 8s
+59% [73 mesa-libgallium 9,488 kB/10.8 MB 88%]                                 781 kB/s 1min 7s
+60% [73 mesa-libgallium 10.5 MB/10.8 MB 98%]                                  781 kB/s 1min 6s
+60% [73 mesa-libgallium 10.6 MB/10.8 MB 99%]                                  781 kB/s 1min 6s
+60% [73 mesa-libgallium 10.6 MB/10.8 MB 99%]                                      981 kB/s 52s
+61% [Working]                                                                     981 kB/s 52s
+                                                                                              
+Get:74 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libsdl2-2.0-0 amd64 2.30.0+dfsg-1ubuntu3.1 [686 kB]
+
+61% [74 libsdl2-2.0-0 0 B/686 kB 0%]                                              981 kB/s 52s
+61% [74 libsdl2-2.0-0 340 kB/686 kB 50%]                                          981 kB/s 52s
+61% [Waiting for headers]                                                         981 kB/s 51s
+                                                                                              
+Get:75 http://archive.ubuntu.com/ubuntu noble/universe amd64 libavdevice60 amd64 7:6.1.1-3ubuntu5 [82.3 kB]
+
+61% [75 libavdevice60 1,109 B/82.3 kB 1%]                                         981 kB/s 51s
+62% [Working]                                                                     981 kB/s 51s
+                                                                                              
+Get:76 http://archive.ubuntu.com/ubuntu noble/universe amd64 ffmpeg amd64 7:6.1.1-3ubuntu5 [1,879 kB]
+
+62% [76 ffmpeg 4,096 B/1,879 kB 0%]                                               981 kB/s 51s
+62% [76 ffmpeg 504 kB/1,879 kB 27%]                                               981 kB/s 51s
+62% [76 ffmpeg 1,149 kB/1,879 kB 61%]                                             981 kB/s 50s
+63% [76 ffmpeg 1,645 kB/1,879 kB 88%]                                             981 kB/s 50s
+63% [76 ffmpeg 1,645 kB/1,879 kB 88%]                                             981 kB/s 50s
+63% [76 ffmpeg 1,645 kB/1,879 kB 88%]                                             981 kB/s 50s
+63% [Working]                                                                     981 kB/s 49s
+                                                                                              
+Get:77 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libigdgmm12 amd64 22.3.17+ds1-1ubuntu1 [145 kB]
+
+63% [77 libigdgmm12 2,508 B/145 kB 2%]                                            981 kB/s 49s
+63% [Working]                                                                     981 kB/s 49s
+63% [Waiting for headers]                                                         981 kB/s 49s
+                                                                                              
+Get:78 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 intel-media-va-driver amd64 24.1.0+dfsg1-1ubuntu0.2 [3,163 kB]
+
+63% [78 intel-media-va-driver 15.1 kB/3,163 kB 0%]                                981 kB/s 49s
+64% [78 intel-media-va-driver 344 kB/3,163 kB 11%]                           508 kB/s 1min 35s
+64% [78 intel-media-va-driver 1,099 kB/3,163 kB 35%]                         508 kB/s 1min 33s
+65% [78 intel-media-va-driver 2,090 kB/3,163 kB 66%]                         508 kB/s 1min 31s
+65% [78 intel-media-va-driver 2,650 kB/3,163 kB 84%]                         508 kB/s 1min 30s
+66% [Working]                                                                508 kB/s 1min 29s
+                                                                                              
+Get:79 http://archive.ubuntu.com/ubuntu noble/universe amd64 libaacs0 amd64 0.11.1-2build1 [62.9 kB]
+
+66% [79 libaacs0 6,710 B/62.9 kB 11%]                                        508 kB/s 1min 29s
+66% [Working]                                                                508 kB/s 1min 29s
+                                                                                              
+Get:80 http://archive.ubuntu.com/ubuntu noble/universe amd64 libbdplus0 amd64 0.2.0-3build1 [52.2 kB]
+
+66% [80 libbdplus0 0 B/52.2 kB 0%]                                           508 kB/s 1min 29s
+66% [Working]                                                                508 kB/s 1min 29s
+                                                                                              
+Get:81 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 mesa-va-drivers amd64 25.2.8-0ubuntu0.24.04.5 [6,790 B]
+
+66% [81 mesa-va-drivers 0 B/6,790 B 0%]                                      508 kB/s 1min 29s
+67% [Working]                                                                508 kB/s 1min 29s
+                                                                                              
+Get:82 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 mesa-vdpau-drivers amd64 25.2.8-0ubuntu0.24.04.5 [23.5 kB]
+
+67% [82 mesa-vdpau-drivers 3,910 B/23.5 kB 17%]                              508 kB/s 1min 29s
+67% [Working]                                                                508 kB/s 1min 29s
+                                                                                              
+Get:83 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 mesa-vulkan-drivers amd64 25.2.8-0ubuntu0.24.04.5 [17.5 MB]
+
+67% [83 mesa-vulkan-drivers 10.2 kB/17.5 MB 0%]                              508 kB/s 1min 29s
+67% [83 mesa-vulkan-drivers 347 kB/17.5 MB 2%]                               508 kB/s 1min 28s
+67% [83 mesa-vulkan-drivers 1,009 kB/17.5 MB 6%]                             508 kB/s 1min 27s
+68% [83 mesa-vulkan-drivers 1,250 kB/17.5 MB 7%]                             508 kB/s 1min 27s
+68% [83 mesa-vulkan-drivers 1,859 kB/17.5 MB 11%]                            508 kB/s 1min 25s
+69% [83 mesa-vulkan-drivers 2,612 kB/17.5 MB 15%]                                 920 kB/s 46s
+69% [83 mesa-vulkan-drivers 3,369 kB/17.5 MB 19%]                                 920 kB/s 45s
+70% [83 mesa-vulkan-drivers 4,485 kB/17.5 MB 26%]                                 920 kB/s 44s
+70% [83 mesa-vulkan-drivers 4,791 kB/17.5 MB 27%]                                 920 kB/s 44s
+71% [83 mesa-vulkan-drivers 5,992 kB/17.5 MB 34%]                                 920 kB/s 42s
+71% [83 mesa-vulkan-drivers 6,861 kB/17.5 MB 39%]                                 920 kB/s 42s
+72% [83 mesa-vulkan-drivers 7,823 kB/17.5 MB 45%]                                 920 kB/s 40s
+73% [83 mesa-vulkan-drivers 9,096 kB/17.5 MB 52%]                                 920 kB/s 39s
+73% [83 mesa-vulkan-drivers 9,535 kB/17.5 MB 54%]                                 920 kB/s 39s
+74% [83 mesa-vulkan-drivers 10.4 MB/17.5 MB 60%]                                  920 kB/s 38s
+75% [83 mesa-vulkan-drivers 11.6 MB/17.5 MB 67%]                                  920 kB/s 36s
+75% [83 mesa-vulkan-drivers 11.8 MB/17.5 MB 67%]                                  920 kB/s 36s
+75% [83 mesa-vulkan-drivers 11.8 MB/17.5 MB 67%]                                1,524 kB/s 22s
+75% [83 mesa-vulkan-drivers 12.0 MB/17.5 MB 68%]                                1,524 kB/s 22s
+76% [83 mesa-vulkan-drivers 13.2 MB/17.5 MB 76%]                                1,524 kB/s 21s
+76% [83 mesa-vulkan-drivers 13.5 MB/17.5 MB 77%]                                1,524 kB/s 21s
+77% [83 mesa-vulkan-drivers 14.6 MB/17.5 MB 83%]                                1,524 kB/s 20s
+77% [83 mesa-vulkan-drivers 15.3 MB/17.5 MB 87%]                                1,524 kB/s 19s
+78% [83 mesa-vulkan-drivers 16.7 MB/17.5 MB 95%]                                1,524 kB/s 18s
+78% [83 mesa-vulkan-drivers 17.0 MB/17.5 MB 97%]                                1,524 kB/s 18s
+79% [Waiting for headers]                                                       1,524 kB/s 18s
+                                                                                              
+Get:84 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 i965-va-driver amd64 2.4.1+dfsg1-1ubuntu0.2 [332 kB]
+
+79% [84 i965-va-driver 0 B/332 kB 0%]                                           1,524 kB/s 18s
+79% [84 i965-va-driver 246 kB/332 kB 74%]                                       1,524 kB/s 18s
+79% [Working]                                                                   1,524 kB/s 18s
+                                                                                              
+Get:85 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 va-driver-all amd64 2.20.0-2ubuntu0.2 [5,014 B]
+
+79% [85 va-driver-all 4,096 B/5,014 B 82%]                                      1,524 kB/s 18s
+79% [Working]                                                                   1,524 kB/s 18s
+                                                                                              
+Get:86 http://archive.ubuntu.com/ubuntu noble/main amd64 vdpau-driver-all amd64 1.5-2build1 [4,414 B]
+
+79% [86 vdpau-driver-all 1,111 B/4,414 B 25%]                                   1,524 kB/s 18s
+80% [Working]                                                                   1,524 kB/s 18s
+                                                                                              
+Get:87 http://archive.ubuntu.com/ubuntu noble/universe amd64 pocketsphinx-en-us all 0.8.0+real5prealpha+1-15ubuntu5 [27.4 MB]
+
+80% [87 pocketsphinx-en-us 2,504 B/27.4 MB 0%]                                  1,524 kB/s 18s
+80% [87 pocketsphinx-en-us 329 kB/27.4 MB 1%]                                   1,062 kB/s 25s
+81% [87 pocketsphinx-en-us 1,379 kB/27.4 MB 5%]                                 1,062 kB/s 24s
+81% [87 pocketsphinx-en-us 2,173 kB/27.4 MB 8%]                                 1,062 kB/s 24s
+82% [87 pocketsphinx-en-us 3,417 kB/27.4 MB 12%]                                1,062 kB/s 22s
+83% [87 pocketsphinx-en-us 4,229 kB/27.4 MB 15%]                                1,062 kB/s 22s
+83% [87 pocketsphinx-en-us 4,513 kB/27.4 MB 16%]                                1,062 kB/s 21s
+84% [87 pocketsphinx-en-us 6,447 kB/27.4 MB 24%]                                1,062 kB/s 20s
+84% [87 pocketsphinx-en-us 6,716 kB/27.4 MB 24%]                                1,062 kB/s 19s
+85% [87 pocketsphinx-en-us 7,151 kB/27.4 MB 26%]                                1,062 kB/s 19s
+86% [87 pocketsphinx-en-us 9,504 kB/27.4 MB 35%]                                1,062 kB/s 17s
+86% [87 pocketsphinx-en-us 10.1 MB/27.4 MB 37%]                                 1,062 kB/s 16s
+86% [87 pocketsphinx-en-us 10.1 MB/27.4 MB 37%]                                 1,062 kB/s 16s
+88% [87 pocketsphinx-en-us 12.4 MB/27.4 MB 45%]                                  2,007 kB/s 7s
+89% [87 pocketsphinx-en-us 13.3 MB/27.4 MB 49%]                                  2,007 kB/s 7s
+89% [87 pocketsphinx-en-us 13.3 MB/27.4 MB 49%]                                  2,007 kB/s 7s
+89% [87 pocketsphinx-en-us 13.3 MB/27.4 MB 49%]                                  2,007 kB/s 7s
+89% [87 pocketsphinx-en-us 13.3 MB/27.4 MB 49%]                                  2,007 kB/s 7s
+89% [87 pocketsphinx-en-us 13.3 MB/27.4 MB 49%]                                  2,007 kB/s 7s
+90% [87 pocketsphinx-en-us 15.1 MB/27.4 MB 55%]                                  2,007 kB/s 6s
+90% [87 pocketsphinx-en-us 15.8 MB/27.4 MB 57%]                                  2,007 kB/s 5s
+91% [87 pocketsphinx-en-us 16.0 MB/27.4 MB 58%]                                  2,007 kB/s 5s
+91% [87 pocketsphinx-en-us 16.4 MB/27.4 MB 60%]                                  2,007 kB/s 5s
+91% [87 pocketsphinx-en-us 16.9 MB/27.4 MB 61%]                                  2,007 kB/s 5s
+91% [87 pocketsphinx-en-us 17.4 MB/27.4 MB 63%]                                  2,007 kB/s 5s
+92% [87 pocketsphinx-en-us 18.0 MB/27.4 MB 65%]                                   923 kB/s 10s
+92% [87 pocketsphinx-en-us 18.5 MB/27.4 MB 67%]                                    923 kB/s 9s
+93% [87 pocketsphinx-en-us 19.1 MB/27.4 MB 70%]                                    923 kB/s 9s
+93% [87 pocketsphinx-en-us 19.9 MB/27.4 MB 73%]                                    923 kB/s 8s
+93% [87 pocketsphinx-en-us 20.2 MB/27.4 MB 74%]                                    923 kB/s 8s
+94% [87 pocketsphinx-en-us 21.1 MB/27.4 MB 77%]                                    923 kB/s 7s
+94% [87 pocketsphinx-en-us 21.5 MB/27.4 MB 78%]                                    923 kB/s 6s
+94% [87 pocketsphinx-en-us 21.5 MB/27.4 MB 78%]                                    923 kB/s 6s
+94% [87 pocketsphinx-en-us 21.5 MB/27.4 MB 78%]                                    923 kB/s 6s
+95% [87 pocketsphinx-en-us 22.0 MB/27.4 MB 80%]                                    923 kB/s 6s
+95% [87 pocketsphinx-en-us 22.2 MB/27.4 MB 81%]                                    923 kB/s 5s
+95% [87 pocketsphinx-en-us 22.8 MB/27.4 MB 83%]                                    923 kB/s 5s
+95% [87 pocketsphinx-en-us 22.8 MB/27.4 MB 83%]                                    810 kB/s 5s
+95% [87 pocketsphinx-en-us 23.2 MB/27.4 MB 84%]                                    810 kB/s 5s
+95% [87 pocketsphinx-en-us 23.2 MB/27.4 MB 84%]                                    810 kB/s 5s
+95% [87 pocketsphinx-en-us 23.2 MB/27.4 MB 84%]                                    810 kB/s 5s
+96% [87 pocketsphinx-en-us 24.6 MB/27.4 MB 90%]                                    810 kB/s 3s
+97% [87 pocketsphinx-en-us 25.3 MB/27.4 MB 92%]                                    810 kB/s 3s
+97% [87 pocketsphinx-en-us 25.3 MB/27.4 MB 92%]                                    810 kB/s 3s
+97% [87 pocketsphinx-en-us 25.3 MB/27.4 MB 92%]                                    810 kB/s 3s
+97% [87 pocketsphinx-en-us 25.3 MB/27.4 MB 92%]                                    810 kB/s 3s
+97% [87 pocketsphinx-en-us 25.3 MB/27.4 MB 92%]                                    810 kB/s 3s
+97% [87 pocketsphinx-en-us 25.3 MB/27.4 MB 92%]                                    810 kB/s 3s
+97% [87 pocketsphinx-en-us 25.3 MB/27.4 MB 92%]                                    810 kB/s 3s
+97% [87 pocketsphinx-en-us 25.3 MB/27.4 MB 92%]                                    402 kB/s 6s
+97% [87 pocketsphinx-en-us 25.3 MB/27.4 MB 92%]                                    402 kB/s 6s
+98% [87 pocketsphinx-en-us 26.7 MB/27.4 MB 97%]                                    402 kB/s 2s
+98% [87 pocketsphinx-en-us 26.7 MB/27.4 MB 97%]                                    402 kB/s 2s
+98% [Working]                                                                      402 kB/s 0s
+98% [Waiting for headers]                                                          402 kB/s 0s
+                                                                                              
+Get:1 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libva2 amd64 2.20.0-2ubuntu0.2 [66.4 kB]
+
+98% [1 libva2 1,109 B/66.4 kB 2%]                                                  402 kB/s 0s
+98% [1 libva2 3,909 B/66.4 kB 6%]                                                  402 kB/s 0s
+98% [1 libva2 36.1 kB/66.4 kB 54%]                                                 402 kB/s 0s
+99% [Working]                                                                      402 kB/s 0s
+                                                                                              
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libva-drm2 amd64 2.20.0-2ubuntu0.2 [7,124 B]
+
+99% [2 libva-drm2 5,311 B/7,124 B 75%]                                             402 kB/s 0s
+99% [Working]                                                                      402 kB/s 0s
+                                                                                              
+Get:3 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libva-x11-2 amd64 2.20.0-2ubuntu0.2 [12.0 kB]
+
+99% [3 libva-x11-2 8,110 B/12.0 kB 67%]                                            402 kB/s 0s
+99% [Waiting for headers]                                                          402 kB/s 0s
+                                                                                              
+Get:4 http://archive.ubuntu.com/ubuntu noble/main amd64 libvdpau1 amd64 1.5-2build1 [27.8 kB]
+
+99% [4 libvdpau1 1,110 B/27.8 kB 4%]                                               402 kB/s 0s
+99% [Working]                                                                      402 kB/s 0s
+                                                                                              
+Get:5 http://archive.ubuntu.com/ubuntu noble/universe amd64 libvpl2 amd64 2023.3.0-1build1 [99.8 kB]
+
+99% [5 libvpl2 1,109 B/99.8 kB 1%]                                                 402 kB/s 0s
+99% [5 libvpl2 68.3 kB/99.8 kB 68%]                                                402 kB/s 0s
+100% [Working]                                                                     402 kB/s 0s
+                                                                                              
+Get:6 http://archive.ubuntu.com/ubuntu noble/universe amd64 ocl-icd-libopencl1 amd64 2.3.2-1build1 [38.5 kB]
+
+100% [6 ocl-icd-libopencl1 0 B/38.5 kB 0%]                                         395 kB/s 0s
+100% [Working]                                                                     395 kB/s 0s
+                                                                                              
+Fetched 119 MB in 5min 18s (372 kB/s)
+
+Extracting templates from packages: 34%
+Extracting templates from packages: 68%
+Extracting templates from packages: 100%
+
+78Selecting previously unselected package libva2:amd64.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 204075 files and directories currently installed.)
+Preparing to unpack .../00-libva2_2.20.0-2ubuntu0.2_amd64.deb ...
+7Progress: [  0%] [.........................................................................] 8Unpacking libva2:amd64 (2.20.0-2ubuntu0.2) ...
+Selecting previously unselected package libva-drm2:amd64.
+Preparing to unpack .../01-libva-drm2_2.20.0-2ubuntu0.2_amd64.deb ...
+Unpacking libva-drm2:amd64 (2.20.0-2ubuntu0.2) ...
+7Progress: [  1%] [.........................................................................] 8Selecting previously unselected package libva-x11-2:amd64.
+Preparing to unpack .../02-libva-x11-2_2.20.0-2ubuntu0.2_amd64.deb ...
+Unpacking libva-x11-2:amd64 (2.20.0-2ubuntu0.2) ...
+Selecting previously unselected package libvdpau1:amd64.
+Preparing to unpack .../03-libvdpau1_1.5-2build1_amd64.deb ...
+7Progress: [  2%] [#........................................................................] 8Unpacking libvdpau1:amd64 (1.5-2build1) ...
+Selecting previously unselected package libvpl2.
+Preparing to unpack .../04-libvpl2_2023.3.0-1build1_amd64.deb ...
+Unpacking libvpl2 (2023.3.0-1build1) ...
+Selecting previously unselected package ocl-icd-libopencl1:amd64.
+Preparing to unpack .../05-ocl-icd-libopencl1_2.3.2-1build1_amd64.deb ...
+7Progress: [  3%] [##.......................................................................] 8Unpacking ocl-icd-libopencl1:amd64 (2.3.2-1build1) ...
+Selecting previously unselected package libavutil58:amd64.
+Preparing to unpack .../06-libavutil58_7%3a6.1.1-3ubuntu5_amd64.deb ...
+Unpacking libavutil58:amd64 (7:6.1.1-3ubuntu5) ...
+7Progress: [  4%] [##.......................................................................] 8Selecting previously unselected package libcodec2-1.2:amd64.
+Preparing to unpack .../07-libcodec2-1.2_1.2.0-2build1_amd64.deb ...
+Unpacking libcodec2-1.2:amd64 (1.2.0-2build1) ...
+Selecting previously unselected package libdav1d7:amd64.
+Preparing to unpack .../08-libdav1d7_1.4.1-1build1_amd64.deb ...
+Unpacking libdav1d7:amd64 (1.4.1-1build1) ...
+7Progress: [  5%] [###......................................................................] 8Selecting previously unselected package libgsm1:amd64.
+Preparing to unpack .../09-libgsm1_1.0.22-1build1_amd64.deb ...
+Unpacking libgsm1:amd64 (1.0.22-1build1) ...
+Selecting previously unselected package libhwy1t64:amd64.
+Preparing to unpack .../10-libhwy1t64_1.0.7-8.1build1_amd64.deb ...
+7Progress: [  6%] [####.....................................................................] 8Unpacking libhwy1t64:amd64 (1.0.7-8.1build1) ...
+Selecting previously unselected package libjxl0.7:amd64.
+Preparing to unpack .../11-libjxl0.7_0.7.0-10.2ubuntu6.1_amd64.deb ...
+Unpacking libjxl0.7:amd64 (0.7.0-10.2ubuntu6.1) ...
+Selecting previously unselected package librav1e0:amd64.
+Preparing to unpack .../12-librav1e0_0.7.1-2_amd64.deb ...
+7Progress: [  7%] [#####....................................................................] 8Unpacking librav1e0:amd64 (0.7.1-2) ...
+Selecting previously unselected package libshine3:amd64.
+Preparing to unpack .../13-libshine3_3.1.1-2build1_amd64.deb ...
+Unpacking libshine3:amd64 (3.1.1-2build1) ...
+7Progress: [  8%] [#####....................................................................] 8Selecting previously unselected package libsnappy1v5:amd64.
+Preparing to unpack .../14-libsnappy1v5_1.1.10-1build1_amd64.deb ...
+Unpacking libsnappy1v5:amd64 (1.1.10-1build1) ...
+Selecting previously unselected package libsvtav1enc1d1:amd64.
+Preparing to unpack .../15-libsvtav1enc1d1_1.7.0+dfsg-2build1_amd64.deb ...
+Unpacking libsvtav1enc1d1:amd64 (1.7.0+dfsg-2build1) ...
+7Progress: [  9%] [######...................................................................] 8Selecting previously unselected package libsoxr0:amd64.
+Preparing to unpack .../16-libsoxr0_0.1.3-4build3_amd64.deb ...
+Unpacking libsoxr0:amd64 (0.1.3-4build3) ...
+Selecting previously unselected package libswresample4:amd64.
+Preparing to unpack .../17-libswresample4_7%3a6.1.1-3ubuntu5_amd64.deb ...
+7Progress: [ 10%] [#######..................................................................] 8Unpacking libswresample4:amd64 (7:6.1.1-3ubuntu5) ...
+Selecting previously unselected package libx264-164:amd64.
+Preparing to unpack .../18-libx264-164_2%3a0.164.3108+git31e19f9-1_amd64.deb ...
+Unpacking libx264-164:amd64 (2:0.164.3108+git31e19f9-1) ...
+Selecting previously unselected package libx265-199:amd64.
+Preparing to unpack .../19-libx265-199_3.5-2build1_amd64.deb ...
+7Progress: [ 11%] [########.................................................................] 8Unpacking libx265-199:amd64 (3.5-2build1) ...
+Selecting previously unselected package libxvidcore4:amd64.
+Preparing to unpack .../20-libxvidcore4_2%3a1.3.7-1build1_amd64.deb ...
+Unpacking libxvidcore4:amd64 (2:1.3.7-1build1) ...
+7Progress: [ 12%] [########.................................................................] 8Selecting previously unselected package libzvbi-common.
+Preparing to unpack .../21-libzvbi-common_0.2.42-2_all.deb ...
+Unpacking libzvbi-common (0.2.42-2) ...
+Selecting previously unselected package libzvbi0t64:amd64.
+Preparing to unpack .../22-libzvbi0t64_0.2.42-2_amd64.deb ...
+Unpacking libzvbi0t64:amd64 (0.2.42-2) ...
+7Progress: [ 13%] [#########................................................................] 8Selecting previously unselected package libavcodec60:amd64.
+Preparing to unpack .../23-libavcodec60_7%3a6.1.1-3ubuntu5_amd64.deb ...
+Unpacking libavcodec60:amd64 (7:6.1.1-3ubuntu5) ...
+Selecting previously unselected package libunibreak5:amd64.
+Preparing to unpack .../24-libunibreak5_5.1-2build1_amd64.deb ...
+7Progress: [ 14%] [##########...............................................................] 8Unpacking libunibreak5:amd64 (5.1-2build1) ...
+Selecting previously unselected package libass9:amd64.
+Preparing to unpack .../25-libass9_1%3a0.17.1-2build1_amd64.deb ...
+Unpacking libass9:amd64 (1:0.17.1-2build1) ...
+Selecting previously unselected package libudfread0:amd64.
+Preparing to unpack .../26-libudfread0_1.1.2-1build1_amd64.deb ...
+7Progress: [ 15%] [###########..............................................................] 8Unpacking libudfread0:amd64 (1.1.2-1build1) ...
+Selecting previously unselected package libbluray2:amd64.
+Preparing to unpack .../27-libbluray2_1%3a1.3.4-1build1_amd64.deb ...
+Unpacking libbluray2:amd64 (1:1.3.4-1build1) ...
+7Progress: [ 16%] [###########..............................................................] 8Selecting previously unselected package libchromaprint1:amd64.
+Preparing to unpack .../28-libchromaprint1_1.5.1-5_amd64.deb ...
+Unpacking libchromaprint1:amd64 (1.5.1-5) ...
+Selecting previously unselected package libgme0:amd64.
+Preparing to unpack .../29-libgme0_0.6.3-7build1_amd64.deb ...
+Unpacking libgme0:amd64 (0.6.3-7build1) ...
+7Progress: [ 17%] [############.............................................................] 8Selecting previously unselected package libopenmpt0t64:amd64.
+Preparing to unpack .../30-libopenmpt0t64_0.7.3-1.1build3_amd64.deb ...
+Unpacking libopenmpt0t64:amd64 (0.7.3-1.1build3) ...
+Selecting previously unselected package librabbitmq4:amd64.
+Preparing to unpack .../31-librabbitmq4_0.11.0-1ubuntu0.2_amd64.deb ...
+7Progress: [ 18%] [#############............................................................] 8Unpacking librabbitmq4:amd64 (0.11.0-1ubuntu0.2) ...
+Selecting previously unselected package libcjson1:amd64.
+Preparing to unpack .../32-libcjson1_1.7.17-1_amd64.deb ...
+Unpacking libcjson1:amd64 (1.7.17-1) ...
+Selecting previously unselected package libmbedcrypto7t64:amd64.
+Preparing to unpack .../33-libmbedcrypto7t64_2.28.8-1_amd64.deb ...
+7Progress: [ 19%] [##############...........................................................] 8Unpacking libmbedcrypto7t64:amd64 (2.28.8-1) ...
+Selecting previously unselected package librist4:amd64.
+Preparing to unpack .../34-librist4_0.2.10+dfsg-2_amd64.deb ...
+Unpacking librist4:amd64 (0.2.10+dfsg-2) ...
+7Progress: [ 20%] [##############...........................................................] 8Selecting previously unselected package libsrt1.5-gnutls:amd64.
+Preparing to unpack .../35-libsrt1.5-gnutls_1.5.3-1build2_amd64.deb ...
+Unpacking libsrt1.5-gnutls:amd64 (1.5.3-1build2) ...
+Selecting previously unselected package libssh-gcrypt-4:amd64.
+Preparing to unpack .../36-libssh-gcrypt-4_0.10.6-2ubuntu0.6_amd64.deb ...
+Unpacking libssh-gcrypt-4:amd64 (0.10.6-2ubuntu0.6) ...
+7Progress: [ 21%] [###############..........................................................] 8Selecting previously unselected package libnorm1t64:amd64.
+Preparing to unpack .../37-libnorm1t64_1.5.9+dfsg-3.1build1_amd64.deb ...
+Unpacking libnorm1t64:amd64 (1.5.9+dfsg-3.1build1) ...
+Selecting previously unselected package libpgm-5.3-0t64:amd64.
+Preparing to unpack .../38-libpgm-5.3-0t64_5.3.128~dfsg-2.1build1_amd64.deb ...
+7Progress: [ 22%] [################.........................................................] 8Unpacking libpgm-5.3-0t64:amd64 (5.3.128~dfsg-2.1build1) ...
+Selecting previously unselected package libsodium23:amd64.
+Preparing to unpack .../39-libsodium23_1.0.18-1ubuntu0.24.04.1_amd64.deb ...
+Unpacking libsodium23:amd64 (1.0.18-1ubuntu0.24.04.1) ...
+Selecting previously unselected package libzmq5:amd64.
+Preparing to unpack .../40-libzmq5_4.3.5-1build2_amd64.deb ...
+7Progress: [ 23%] [################.........................................................] 8Unpacking libzmq5:amd64 (4.3.5-1build2) ...
+Selecting previously unselected package libavformat60:amd64.
+Preparing to unpack .../41-libavformat60_7%3a6.1.1-3ubuntu5_amd64.deb ...
+Unpacking libavformat60:amd64 (7:6.1.1-3ubuntu5) ...
+7Progress: [ 24%] [#################........................................................] 8Selecting previously unselected package libbs2b0:amd64.
+Preparing to unpack .../42-libbs2b0_3.1.0+dfsg-7build1_amd64.deb ...
+Unpacking libbs2b0:amd64 (3.1.0+dfsg-7build1) ...
+Selecting previously unselected package libflite1:amd64.
+Preparing to unpack .../43-libflite1_2.2-6build3_amd64.deb ...
+Unpacking libflite1:amd64 (2.2-6build3) ...
+7Progress: [ 25%] [##################.......................................................] 8Selecting previously unselected package libserd-0-0:amd64.
+Preparing to unpack .../44-libserd-0-0_0.32.2-1_amd64.deb ...
+Unpacking libserd-0-0:amd64 (0.32.2-1) ...
+Selecting previously unselected package libzix-0-0:amd64.
+Preparing to unpack .../45-libzix-0-0_0.4.2-2build1_amd64.deb ...
+7Progress: [ 26%] [###################......................................................] 8Unpacking libzix-0-0:amd64 (0.4.2-2build1) ...
+Selecting previously unselected package libsord-0-0:amd64.
+Preparing to unpack .../46-libsord-0-0_0.16.16-2build1_amd64.deb ...
+Unpacking libsord-0-0:amd64 (0.16.16-2build1) ...
+Selecting previously unselected package libsratom-0-0:amd64.
+Preparing to unpack .../47-libsratom-0-0_0.6.16-1build1_amd64.deb ...
+7Progress: [ 27%] [###################......................................................] 8Unpacking libsratom-0-0:amd64 (0.6.16-1build1) ...
+Selecting previously unselected package liblilv-0-0:amd64.
+Preparing to unpack .../48-liblilv-0-0_0.24.22-1build1_amd64.deb ...
+Unpacking liblilv-0-0:amd64 (0.24.22-1build1) ...
+7Progress: [ 28%] [####################.....................................................] 8Selecting previously unselected package libmysofa1:amd64.
+Preparing to unpack .../49-libmysofa1_1.3.2+dfsg-2ubuntu2_amd64.deb ...
+Unpacking libmysofa1:amd64 (1.3.2+dfsg-2ubuntu2) ...
+Selecting previously unselected package libplacebo338:amd64.
+Preparing to unpack .../50-libplacebo338_6.338.2-2build1_amd64.deb ...
+Unpacking libplacebo338:amd64 (6.338.2-2build1) ...
+7Progress: [ 29%] [#####################....................................................] 8Selecting previously unselected package libblas3:amd64.
+Preparing to unpack .../51-libblas3_3.12.0-3build1.1_amd64.deb ...
+Unpacking libblas3:amd64 (3.12.0-3build1.1) ...
+Selecting previously unselected package libgfortran5:amd64.
+Preparing to unpack .../52-libgfortran5_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+7Progress: [ 30%] [#####################....................................................] 8Unpacking libgfortran5:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package liblapack3:amd64.
+Preparing to unpack .../53-liblapack3_3.12.0-3build1.1_amd64.deb ...
+Unpacking liblapack3:amd64 (3.12.0-3build1.1) ...
+Selecting previously unselected package libsphinxbase3t64:amd64.
+Preparing to unpack .../54-libsphinxbase3t64_0.8+5prealpha+1-17build2_amd64.deb ...
+7Progress: [ 31%] [######################...................................................] 8Unpacking libsphinxbase3t64:amd64 (0.8+5prealpha+1-17build2) ...
+Selecting previously unselected package libpocketsphinx3:amd64.
+Preparing to unpack .../55-libpocketsphinx3_0.8.0+real5prealpha+1-15ubuntu5_amd64.deb ...
+Unpacking libpocketsphinx3:amd64 (0.8.0+real5prealpha+1-15ubuntu5) ...
+7Progress: [ 32%] [#######################..................................................] 8Selecting previously unselected package libpostproc57:amd64.
+Preparing to unpack .../56-libpostproc57_7%3a6.1.1-3ubuntu5_amd64.deb ...
+Unpacking libpostproc57:amd64 (7:6.1.1-3ubuntu5) ...
+Selecting previously unselected package libfftw3-double3:amd64.
+Preparing to unpack .../57-libfftw3-double3_3.3.10-1ubuntu3_amd64.deb ...
+Unpacking libfftw3-double3:amd64 (3.3.10-1ubuntu3) ...
+7Progress: [ 33%] [########################.................................................] 8Selecting previously unselected package librubberband2:amd64.
+Preparing to unpack .../58-librubberband2_3.3.0+dfsg-2build1_amd64.deb ...
+Unpacking librubberband2:amd64 (3.3.0+dfsg-2build1) ...
+Selecting previously unselected package libswscale7:amd64.
+Preparing to unpack .../59-libswscale7_7%3a6.1.1-3ubuntu5_amd64.deb ...
+7Progress: [ 34%] [########################.................................................] 8Unpacking libswscale7:amd64 (7:6.1.1-3ubuntu5) ...
+Selecting previously unselected package libvidstab1.1:amd64.
+Preparing to unpack .../60-libvidstab1.1_1.1.0-2build1_amd64.deb ...
+Unpacking libvidstab1.1:amd64 (1.1.0-2build1) ...
+Selecting previously unselected package libzimg2:amd64.
+Preparing to unpack .../61-libzimg2_3.0.5+ds1-1build1_amd64.deb ...
+7Progress: [ 35%] [#########################................................................] 8Unpacking libzimg2:amd64 (3.0.5+ds1-1build1) ...
+Selecting previously unselected package libavfilter9:amd64.
+Preparing to unpack .../62-libavfilter9_7%3a6.1.1-3ubuntu5_amd64.deb ...
+Unpacking libavfilter9:amd64 (7:6.1.1-3ubuntu5) ...
+7Progress: [ 36%] [##########################...............................................] 8Selecting previously unselected package libdc1394-25:amd64.
+Preparing to unpack .../63-libdc1394-25_2.2.6-4build1_amd64.deb ...
+Unpacking libdc1394-25:amd64 (2.2.6-4build1) ...
+Selecting previously unselected package libjack-jackd2-0:amd64.
+Preparing to unpack .../64-libjack-jackd2-0_1.9.21~dfsg-3ubuntu3_amd64.deb ...
+Unpacking libjack-jackd2-0:amd64 (1.9.21~dfsg-3ubuntu3) ...
+7Progress: [ 37%] [###########################..............................................] 8Selecting previously unselected package libopenal-data.
+Preparing to unpack .../65-libopenal-data_1%3a1.23.1-4build1_all.deb ...
+Unpacking libopenal-data (1:1.23.1-4build1) ...
+Selecting previously unselected package libsndio7.0:amd64.
+Preparing to unpack .../66-libsndio7.0_1.9.0-0.3build3_amd64.deb ...
+7Progress: [ 38%] [###########################..............................................] 8Unpacking libsndio7.0:amd64 (1.9.0-0.3build3) ...
+Selecting previously unselected package libopenal1:amd64.
+Preparing to unpack .../67-libopenal1_1%3a1.23.1-4build1_amd64.deb ...
+Unpacking libopenal1:amd64 (1:1.23.1-4build1) ...
+Preparing to unpack .../68-libgl1-mesa-dri_25.2.8-0ubuntu0.24.04.5_amd64.deb ...
+7Progress: [ 39%] [############################.............................................] 8Unpacking libgl1-mesa-dri:amd64 (25.2.8-0ubuntu0.24.04.5) over (25.2.8-0ubuntu0.24.04.2) ...
+Preparing to unpack .../69-libglx-mesa0_25.2.8-0ubuntu0.24.04.5_amd64.deb ...
+Unpacking libglx-mesa0:amd64 (25.2.8-0ubuntu0.24.04.5) over (25.2.8-0ubuntu0.24.04.2) ...
+7Progress: [ 40%] [#############################............................................] 8Preparing to unpack .../70-libegl-mesa0_25.2.8-0ubuntu0.24.04.5_amd64.deb ...
+Unpacking libegl-mesa0:amd64 (25.2.8-0ubuntu0.24.04.5) over (25.2.8-0ubuntu0.24.04.2) ...
+Preparing to unpack .../71-libgbm1_25.2.8-0ubuntu0.24.04.5_amd64.deb ...
+Unpacking libgbm1:amd64 (25.2.8-0ubuntu0.24.04.5) over (25.2.8-0ubuntu0.24.04.2) ...
+7Progress: [ 41%] [##############################...........................................] 8Preparing to unpack .../72-mesa-libgallium_25.2.8-0ubuntu0.24.04.5_amd64.deb ...
+Unpacking mesa-libgallium:amd64 (25.2.8-0ubuntu0.24.04.5) over (25.2.8-0ubuntu0.24.04.2) ...
+Selecting previously unselected package libsdl2-2.0-0:amd64.
+Preparing to unpack .../73-libsdl2-2.0-0_2.30.0+dfsg-1ubuntu3.1_amd64.deb ...
+7Progress: [ 42%] [##############################...........................................] 8Unpacking libsdl2-2.0-0:amd64 (2.30.0+dfsg-1ubuntu3.1) ...
+Selecting previously unselected package libavdevice60:amd64.
+Preparing to unpack .../74-libavdevice60_7%3a6.1.1-3ubuntu5_amd64.deb ...
+Unpacking libavdevice60:amd64 (7:6.1.1-3ubuntu5) ...
+Selecting previously unselected package ffmpeg.
+Preparing to unpack .../75-ffmpeg_7%3a6.1.1-3ubuntu5_amd64.deb ...
+7Progress: [ 43%] [###############################..........................................] 8Unpacking ffmpeg (7:6.1.1-3ubuntu5) ...
+Selecting previously unselected package libigdgmm12:amd64.
+Preparing to unpack .../76-libigdgmm12_22.3.17+ds1-1ubuntu1_amd64.deb ...
+Unpacking libigdgmm12:amd64 (22.3.17+ds1-1ubuntu1) ...
+7Progress: [ 44%] [################################.........................................] 8Selecting previously unselected package intel-media-va-driver:amd64.
+Preparing to unpack .../77-intel-media-va-driver_24.1.0+dfsg1-1ubuntu0.2_amd64.deb ...
+Unpacking intel-media-va-driver:amd64 (24.1.0+dfsg1-1ubuntu0.2) ...
+Selecting previously unselected package libaacs0:amd64.
+Preparing to unpack .../78-libaacs0_0.11.1-2build1_amd64.deb ...
+Unpacking libaacs0:amd64 (0.11.1-2build1) ...
+7Progress: [ 45%] [#################################........................................] 8Selecting previously unselected package libbdplus0:amd64.
+Preparing to unpack .../79-libbdplus0_0.2.0-3build1_amd64.deb ...
+Unpacking libbdplus0:amd64 (0.2.0-3build1) ...
+Selecting previously unselected package mesa-va-drivers:amd64.
+Preparing to unpack .../80-mesa-va-drivers_25.2.8-0ubuntu0.24.04.5_amd64.deb ...
+7Progress: [ 46%] [#################################........................................] 8Unpacking mesa-va-drivers:amd64 (25.2.8-0ubuntu0.24.04.5) ...
+Selecting previously unselected package mesa-vdpau-drivers:amd64.
+Preparing to unpack .../81-mesa-vdpau-drivers_25.2.8-0ubuntu0.24.04.5_amd64.deb ...
+Unpacking mesa-vdpau-drivers:amd64 (25.2.8-0ubuntu0.24.04.5) ...
+Preparing to unpack .../82-mesa-vulkan-drivers_25.2.8-0ubuntu0.24.04.5_amd64.deb ...
+7Progress: [ 47%] [##################################.......................................] 8Unpacking mesa-vulkan-drivers:amd64 (25.2.8-0ubuntu0.24.04.5) over (25.2.8-0ubuntu0.24.04.2) ...
+Selecting previously unselected package i965-va-driver:amd64.
+Preparing to unpack .../83-i965-va-driver_2.4.1+dfsg1-1ubuntu0.2_amd64.deb ...
+Unpacking i965-va-driver:amd64 (2.4.1+dfsg1-1ubuntu0.2) ...
+7Progress: [ 48%] [###################################......................................] 8Selecting previously unselected package va-driver-all:amd64.
+Preparing to unpack .../84-va-driver-all_2.20.0-2ubuntu0.2_amd64.deb ...
+Unpacking va-driver-all:amd64 (2.20.0-2ubuntu0.2) ...
+Selecting previously unselected package vdpau-driver-all:amd64.
+Preparing to unpack .../85-vdpau-driver-all_1.5-2build1_amd64.deb ...
+Unpacking vdpau-driver-all:amd64 (1.5-2build1) ...
+7Progress: [ 49%] [###################################......................................] 8Selecting previously unselected package pocketsphinx-en-us.
+Preparing to unpack .../86-pocketsphinx-en-us_0.8.0+real5prealpha+1-15ubuntu5_all.deb ...
+Unpacking pocketsphinx-en-us (0.8.0+real5prealpha+1-15ubuntu5) ...
+Setting up libgme0:amd64 (0.6.3-7build1) ...
+7Progress: [ 50%] [####################################.....................................] 8Setting up libchromaprint1:amd64 (1.5.1-5) ...
+7Progress: [ 51%] [#####################################....................................] 8Setting up libssh-gcrypt-4:amd64 (0.10.6-2ubuntu0.6) ...
+Setting up libhwy1t64:amd64 (1.0.7-8.1build1) ...
+7Progress: [ 52%] [######################################...................................] 8Setting up mesa-vulkan-drivers:amd64 (25.2.8-0ubuntu0.24.04.5) ...
+Setting up libudfread0:amd64 (1.1.2-1build1) ...
+7Progress: [ 53%] [######################################...................................] 8Setting up libnorm1t64:amd64 (1.5.9+dfsg-3.1build1) ...
+Setting up mesa-libgallium:amd64 (25.2.8-0ubuntu0.24.04.5) ...
+7Progress: [ 54%] [#######################################..................................] 8Setting up librabbitmq4:amd64 (0.11.0-1ubuntu0.2) ...
+7Progress: [ 55%] [########################################.................................] 8Setting up libsodium23:amd64 (1.0.18-1ubuntu0.24.04.1) ...
+Setting up libshine3:amd64 (3.1.1-2build1) ...
+7Progress: [ 56%] [########################################.................................] 8Setting up libvpl2 (2023.3.0-1build1) ...
+Setting up libx264-164:amd64 (2:0.164.3108+git31e19f9-1) ...
+7Progress: [ 57%] [#########################################................................] 8Setting up libmbedcrypto7t64:amd64 (2.28.8-1) ...
+Setting up libgbm1:amd64 (25.2.8-0ubuntu0.24.04.5) ...
+7Progress: [ 58%] [##########################################...............................] 8Setting up libgsm1:amd64 (1.0.22-1build1) ...
+7Progress: [ 59%] [###########################################..............................] 8Setting up libsoxr0:amd64 (0.1.3-4build3) ...
+Setting up libzix-0-0:amd64 (0.4.2-2build1) ...
+7Progress: [ 60%] [###########################################..............................] 8Setting up libcodec2-1.2:amd64 (1.2.0-2build1) ...
+Setting up libgl1-mesa-dri:amd64 (25.2.8-0ubuntu0.24.04.5) ...
+7Progress: [ 61%] [############################################.............................] 8Setting up libmysofa1:amd64 (1.3.2+dfsg-2ubuntu2) ...
+Setting up libsvtav1enc1d1:amd64 (1.7.0+dfsg-2build1) ...
+7Progress: [ 62%] [#############################################............................] 8Setting up libigdgmm12:amd64 (22.3.17+ds1-1ubuntu1) ...
+7Progress: [ 63%] [##############################################...........................] 8Setting up libcjson1:amd64 (1.7.17-1) ...
+Setting up libxvidcore4:amd64 (2:1.3.7-1build1) ...
+7Progress: [ 64%] [##############################################...........................] 8Setting up librav1e0:amd64 (0.7.1-2) ...
+Setting up libsnappy1v5:amd64 (1.1.10-1build1) ...
+7Progress: [ 65%] [###############################################..........................] 8Setting up librist4:amd64 (0.2.10+dfsg-2) ...
+Setting up libpgm-5.3-0t64:amd64 (5.3.128~dfsg-2.1build1) ...
+7Progress: [ 66%] [################################################.........................] 8Setting up libblas3:amd64 (3.12.0-3build1.1) ...
+update-alternatives: using /usr/lib/x86_64-linux-gnu/blas/libblas.so.3 to provide /usr/lib/x86_64-linux-gnu/libblas.so.3 (libblas.so.3-x86_64-linux-gnu) in auto mode
+7Progress: [ 67%] [################################################.........................] 8Setting up libegl-mesa0:amd64 (25.2.8-0ubuntu0.24.04.5) ...
+Setting up libplacebo338:amd64 (6.338.2-2build1) ...
+7Progress: [ 68%] [#################################################........................] 8Setting up libva2:amd64 (2.20.0-2ubuntu0.2) ...
+Setting up libdc1394-25:amd64 (2.2.6-4build1) ...
+7Progress: [ 69%] [##################################################.......................] 8Setting up intel-media-va-driver:amd64 (24.1.0+dfsg1-1ubuntu0.2) ...
+Setting up libunibreak5:amd64 (5.1-2build1) ...
+7Progress: [ 70%] [###################################################......................] 8Setting up libaacs0:amd64 (0.11.1-2build1) ...
+7Progress: [ 71%] [###################################################......................] 8Setting up libjxl0.7:amd64 (0.7.0-10.2ubuntu6.1) ...
+Setting up pocketsphinx-en-us (0.8.0+real5prealpha+1-15ubuntu5) ...
+7Progress: [ 72%] [####################################################.....................] 8Setting up libfftw3-double3:amd64 (3.3.10-1ubuntu3) ...
+Setting up libgfortran5:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+7Progress: [ 73%] [#####################################################....................] 8Setting up libx265-199:amd64 (3.5-2build1) ...
+Setting up librubberband2:amd64 (3.3.0+dfsg-2build1) ...
+7Progress: [ 74%] [######################################################...................] 8Setting up libsndio7.0:amd64 (1.9.0-0.3build3) ...
+7Progress: [ 75%] [######################################################...................] 8Setting up libbdplus0:amd64 (0.2.0-3build1) ...
+Setting up libjack-jackd2-0:amd64 (1.9.21~dfsg-3ubuntu3) ...
+7Progress: [ 76%] [#######################################################..................] 8Setting up libvidstab1.1:amd64 (1.1.0-2build1) ...
+Setting up libsrt1.5-gnutls:amd64 (1.5.3-1build2) ...
+7Progress: [ 77%] [########################################################.................] 8Setting up libflite1:amd64 (2.2-6build3) ...
+Setting up libdav1d7:amd64 (1.4.1-1build1) ...
+7Progress: [ 78%] [#########################################################................] 8Setting up libva-drm2:amd64 (2.20.0-2ubuntu0.2) ...
+7Progress: [ 79%] [#########################################################................] 8Setting up ocl-icd-libopencl1:amd64 (2.3.2-1build1) ...
+Setting up libvdpau1:amd64 (1.5-2build1) ...
+7Progress: [ 80%] [##########################################################...............] 8Setting up libbs2b0:amd64 (3.1.0+dfsg-7build1) ...
+Setting up libzimg2:amd64 (3.0.5+ds1-1build1) ...
+7Progress: [ 81%] [###########################################################..............] 8Setting up libopenal-data (1:1.23.1-4build1) ...
+Setting up mesa-va-drivers:amd64 (25.2.8-0ubuntu0.24.04.5) ...
+7Progress: [ 82%] [############################################################.............] 8Setting up libbluray2:amd64 (1:1.3.4-1build1) ...
+7Progress: [ 83%] [############################################################.............] 8Setting up libsdl2-2.0-0:amd64 (2.30.0+dfsg-1ubuntu3.1) ...
+Setting up libva-x11-2:amd64 (2.20.0-2ubuntu0.2) ...
+7Progress: [ 84%] [#############################################################............] 8Setting up libopenmpt0t64:amd64 (0.7.3-1.1build3) ...
+Setting up libzvbi-common (0.2.42-2) ...
+7Progress: [ 85%] [##############################################################...........] 8Setting up i965-va-driver:amd64 (2.4.1+dfsg1-1ubuntu0.2) ...
+Setting up libserd-0-0:amd64 (0.32.2-1) ...
+7Progress: [ 86%] [##############################################################...........] 8Setting up mesa-vdpau-drivers:amd64 (25.2.8-0ubuntu0.24.04.5) ...
+7Progress: [ 87%] [###############################################################..........] 8Setting up liblapack3:amd64 (3.12.0-3build1.1) ...
+update-alternatives: using /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3 to provide /usr/lib/x86_64-linux-gnu/liblapack.so.3 (liblapack.so.3-x86_64-linux-gnu) in auto mode
+Setting up libglx-mesa0:amd64 (25.2.8-0ubuntu0.24.04.5) ...
+7Progress: [ 88%] [################################################################.........] 8Setting up libzmq5:amd64 (4.3.5-1build2) ...
+Setting up libzvbi0t64:amd64 (0.2.42-2) ...
+7Progress: [ 89%] [#################################################################........] 8Setting up libavutil58:amd64 (7:6.1.1-3ubuntu5) ...
+Setting up libopenal1:amd64 (1:1.23.1-4build1) ...
+7Progress: [ 90%] [#################################################################........] 8Setting up libsphinxbase3t64:amd64 (0.8+5prealpha+1-17build2) ...
+7Progress: [ 91%] [##################################################################.......] 8Setting up libass9:amd64 (1:0.17.1-2build1) ...
+Setting up libswresample4:amd64 (7:6.1.1-3ubuntu5) ...
+7Progress: [ 92%] [###################################################################......] 8Setting up va-driver-all:amd64 (2.20.0-2ubuntu0.2) ...
+Setting up libavcodec60:amd64 (7:6.1.1-3ubuntu5) ...
+7Progress: [ 93%] [###################################################################......] 8Setting up vdpau-driver-all:amd64 (1.5-2build1) ...
+Setting up libsord-0-0:amd64 (0.16.16-2build1) ...
+7Progress: [ 94%] [####################################################################.....] 8Setting up libpostproc57:amd64 (7:6.1.1-3ubuntu5) ...
+7Progress: [ 95%] [#####################################################################....] 8Setting up libsratom-0-0:amd64 (0.6.16-1build1) ...
+Setting up liblilv-0-0:amd64 (0.24.22-1build1) ...
+7Progress: [ 96%] [######################################################################...] 8Setting up libswscale7:amd64 (7:6.1.1-3ubuntu5) ...
+Setting up libavformat60:amd64 (7:6.1.1-3ubuntu5) ...
+7Progress: [ 97%] [######################################################################...] 8Setting up libpocketsphinx3:amd64 (0.8.0+real5prealpha+1-15ubuntu5) ...
+Setting up libavfilter9:amd64 (7:6.1.1-3ubuntu5) ...
+7Progress: [ 98%] [#######################################################################..] 8Setting up libavdevice60:amd64 (7:6.1.1-3ubuntu5) ...
+7Progress: [ 99%] [########################################################################.] 8Setting up ffmpeg (7:6.1.1-3ubuntu5) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+
+78paul-in-defense@Ubuntu:~/AICS204$ ffprobe -v error -show_streams casefiles/audio_reference.wav | grep -E "codec_name|sample_rate|channels|duration"
+
+codec_name=pcm_s16le
+sample_rate=16000
+channels=1
+duration_ts=48000
+duration=3.000000
+paul-in-defense@Ubuntu:~/AICS204$ ffprobe -v error -show_streams casefiles/audio_spliced.wav | grep -E "codec_name|sample_rate|chffprobe -v error -show_streams casefiles/audio_spliced.wav | grep -E "codec_name|sample_rate|channels|duration"
+
+codec_name=pcm_s16le
+sample_rate=16000
+channels=1
+duration_ts=48000
+duration=3.000000
+paul-in-defense@Ubuntu:~/AICS204$ python labtools/audio_triage.py --output results/lab3_audio_metrics.json
+paul-in-defense@Ubuntu:~/AICS204$ python labtools/audio_triage.py --output results/lab3_audio_metrics.json
+
+{
+  "start_seconds": 1.75,
+  "rms_reference_difference": 0.292973
+}
+paul-in-defense@Ubuntu:~/AICS204$ python - <<'EOF' | tee results/lab3_audio_windows.txt
+
+import json
+
+m = json.load(open('results/lab3_audio_metrics.json'))
+
+for w in m['windows']:
+
+    print(f"{w['start_seconds']:5.2f}s  rms_diff={w['rms_reference_difference']:.6f}")
+
+EOF
+paul-in-defense@Ubuntu:~/AICS204$ python - <<'EOF' | tee results/lab3_audio_windows.txt
+
+import json
+
+m = json.load(open('results/lab3_audio_metrics.json'))
+
+for w in m['windows']:
+
+    print(f"{w['start_seconds']:5.2f}s  rms_diff={w['rms_reference_difference']:.6f}")
+
+EOF
+
+ 0.00s  rms_diff=0.000000
+ 0.25s  rms_diff=0.000000
+ 0.50s  rms_diff=0.000000
+ 0.75s  rms_diff=0.000000
+ 1.00s  rms_diff=0.000000
+ 1.25s  rms_diff=0.000000
+ 1.50s  rms_diff=0.262043
+ 1.75s  rms_diff=0.292973
+ 2.00s  rms_diff=0.154208
+ 2.25s  rms_diff=0.000000
+ 2.50s  rms_diff=0.000000
+ 2.75s  rms_diff=0.000000
+paul-in-defense@Ubuntu:~/AICS204$ grep -n -i "splice" labtools/generate_casefiles.py
+grep -n -i "splice" labtools/generate_casefiles.py
+
+40:# splice frequency shift in synthetic tone after 1.55 seconds; discontinuous by design
+50:save_wav(OUT/'audio_spliced.wav',edit)
+66:labels={'image_reference.png':'original synthetic reference','image_clean_recompressed.jpg':'benign re-encoding control','image_edited.png':'synthetically composited edit','image_benign_adjustment.png':'benign processing control','audio_reference.wav':'original synthetic test tone','audio_spliced.wav':'synthetically altered test tone','video_reference.mp4':'original synthetic video','video_temporal_edit.mp4':'video with deliberate repeated frames','synthetic_detector_scores.csv':'hypothetical classifier scores (teaching only)'}
+paul-in-defense@Ubuntu:~/AICS204$ sed -n 38,44p labtools/generate_casefiles.py
+sed -n 38,44p labtools/generate_casefiles.py
+
+    return 0.34*math.sin(2*math.pi*hz*t)+0.09*math.sin(2*math.pi*2*hz*t)
+base=[tone(i/RATE) for i in range(n)]
+# splice frequency shift in synthetic tone after 1.55 seconds; discontinuous by design
+edit=base.copy()
+for i in range(int(1.55*RATE),int(2.07*RATE)):
+    edit[i]=0.32*math.sin(2*math.pi*520*(i/RATE))+0.04
+
+paul-in-defense@Ubuntu:~/AICS204$ clear
+
+paul-in-defense@Ubuntu:~/AICS204$ ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,avg_frame_rate -of default=nw=1 casefiles/video_reference.mp4
+ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,avg_frame_rate -of default=nw=1 casefiles/video_reference.mp4
+
+codec_name=h264
+width=800
+height=480
+avg_frame_rate=6/1
+duration=6.000000
+paul-in-defense@Ubuntu:~/AICS204$ ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,avg_frame_rate -of default=nw=1 casefiles/video_temporal_edit.mp4
+ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,avg_frame_rate -of default=nw=1 casefiles/video_temporal_edit.mp4
+
+codec_name=h264
+width=800
+height=480
+avg_frame_rate=6/1
+duration=6.000000
+paul-in-defense@Ubuntu:~/AICS204$ python labtools/video_triage.py --output results/lab3_video_metrics.json
+paul-in-defense@Ubuntu:~/AICS204$ python labtools/video_triage.py --output results/lab3_video_metrics.json
+
+{"reference_frames": 36, "query_frames": 36, "different": 35}
+paul-in-defense@Ubuntu:~/AICS204$ clear
+
+paul-in-defense@Ubuntu:~/AICS204$ python - <<'EOF' | tee results/lab3_video_perframe.txt
+
+import subprocess, os, shutil
+
+from PIL import Image, ImageChops, ImageStat
+
+base = '/tmp/lab3_frames'
+
+shutil.rmtree(base, ignore_errors=True)
+
+for tag, f in [('ref','video_reference'), ('qry','video_temporal_edit')]:
+
+    os.makedirs(f'{base}/{tag}')
+
+    subprocess.run(['ffmpeg','-v','error','-i',f'casefiles/{f}.mp4',f'{base}/{tag}/f_%03d.png'], check=True)
+
+n = len(os.listdir(f'{base}/ref'))
+
+print("frame  mean_diff_vs_reference  flag(>0.02)")
+
+for i in range(1, n+1):
+
+    a = Image.open(f'{base}/ref/f_{i:03d}.png').convert('RGB')
+
+    b = Image.open(f'{base}/qry/f_{i:03d}.png').convert('RGB')
+
+    m = sum(ImageStat.Stat(ImageChops.difference(a, b)).mean) / 3
+
+    print(f"{i-1:5d}  {m:8.3f}  {'<<<' if m > 0.02 else ''}")
+
+EOF
+
+rm -rf /tmp/lab3_frames
+paul-in-defense@Ubuntu:~/AICS204$ python - <<'EOF' | tee results/lab3_video_perframe.txt
+
+import subprocess, os, shutil
+
+from PIL import Image, ImageChops, ImageStat
+
+base = '/tmp/lab3_frames'
+
+shutil.rmtree(base, ignore_errors=True)
+
+for tag, f in [('ref','video_reference'), ('qry','video_temporal_edit')]:
+
+    os.makedirs(f'{base}/{tag}')
+
+    subprocess.run(['ffmpeg','-v','error','-i',f'casefiles/{f}.mp4',f'{base}/{tag}/f_%03d.png'], check=True)
+
+n = len(os.listdir(f'{base}/ref'))
+
+print("frame  mean_diff_vs_reference  flag(>0.02)")
+
+for i in range(1, n+1):
+
+    a = Image.open(f'{base}/ref/f_{i:03d}.png').convert('RGB')
+
+    b = Image.open(f'{base}/qry/f_{i:03d}.png').convert('RGB')
+
+    m = sum(ImageStat.Stat(ImageChops.difference(a, b)).mean) / 3
+
+    print(f"{i-1:5d}  {m:8.3f}  {'<<<' if m > 0.02 else ''}")
+
+EOF
+
+rm -rf /tmp/lab3_frames
+
+frame  mean_diff_vs_reference  flag(>0.02)
+    0     0.000  
+    1     0.002  
+    2     0.002  
+    3     0.004  
+    4     0.003  
+    5     0.002  
+    6     0.002  
+    7     0.003  
+    8     0.002  
+    9     0.004  
+   10     0.004  
+   11     0.004  
+   12     0.006  
+   13     0.007  
+   14     0.005  
+   15     0.041  <<<
+   16     0.041  <<<
+   17     0.038  <<<
+   18     0.008  
+   19     0.009  
+   20     0.010  
+   21     0.009  
+   22     0.009  
+   23     0.010  
+   24     0.010  
+   25     0.010  
+   26     0.009  
+   27     0.010  
+   28     0.011  
+   29     0.010  
+   30     0.011  
+   31     0.010  
+   32     0.011  
+   33     0.011  
+   34     0.011  
+   35     0.011  
+paul-in-defense@Ubuntu:~/AICS204$ python - <<'EOF'
+
+import subprocess, os, shutil
+
+from PIL import Image, ImageDraw
+
+base = '/tmp/lab3_strip'
+
+shutil.rmtree(base, ignore_errors=True)
+
+rows = []
+
+for tag, f in [('reference','video_reference'), ('edited','video_temporal_edit')]:
+
+    os.makedirs(f'{base}/{tag}')
+
+    subprocess.run(['ffmpeg','-v','error','-i',f'casefiles/{f}.mp4','-vf',"select='between(n,13,19)'",'-fps_mode','passthrough',f'{base}/{tag}/f_%02d.png'], check=True)
+
+    rows.append((tag, sorted(os.listdir(f'{base}/{tag}'))))
+
+cw, ch = 170, 40
+
+sheet = Image.new('RGB', (120+cw*7, (ch+4)*2+30), 'white')
+
+d = ImageDraw.Draw(sheet)
+
+for c in range(7):
+
+    d.text((120+c*cw+5, 2), f'frame {13+c}', fill='black')
+
+for r, (tag, files) in enumerate(rows):
+
+    d.text((5, 30+r*(ch+4)+10), tag, fill='black')
+
+    for c, fn in enumerate(files):
+
+        im = Image.open(f'{base}/{tag}/{fn}').convert('RGB').crop((568,298,738,338))
+
+        sheet.paste(im, (120+c*cw, 24+r*(ch+4)))
+
+sheet.save('results/lab3_counter_strip.png')
+
+print('saved results/lab3_counter_strip.png', sheet.size)
+
+EOF
+
+rm -rf /tmp/lab3_strip
+paul-in-defense@Ubuntu:~/AICS204$ python - <<'EOF'
+
+import subprocess, os, shutil
+
+from PIL import Image, ImageDraw
+
+base = '/tmp/lab3_strip'
+
+shutil.rmtree(base, ignore_errors=True)
+
+rows = []
+
+for tag, f in [('reference','video_reference'), ('edited','video_temporal_edit')]:
+
+    os.makedirs(f'{base}/{tag}')
+
+    subprocess.run(['ffmpeg','-v','error','-i',f'casefiles/{f}.mp4','-vf',"select='between(n,13,19)'",'-fps_mode','passthrough',f'{base}/{tag}/f_%02d.png'], check=True)
+
+    rows.append((tag, sorted(os.listdir(f'{base}/{tag}'))))
+
+cw, ch = 170, 40
+
+sheet = Image.new('RGB', (120+cw*7, (ch+4)*2+30), 'white')
+
+d = ImageDraw.Draw(sheet)
+
+for c in range(7):
+
+    d.text((120+c*cw+5, 2), f'frame {13+c}', fill='black')
+
+for r, (tag, files) in enumerate(rows):
+
+    d.text((5, 30+r*(ch+4)+10), tag, fill='black')
+
+    for c, fn in enumerate(files):
+
+        im = Image.open(f'{base}/{tag}/{fn}').convert('RGB').crop((568,298,738,338))
+
+        sheet.paste(im, (120+c*cw, 24+r*(ch+4)))
+
+sheet.save('results/lab3_counter_strip.png')
+
+print('saved results/lab3_counter_strip.png', sheet.size)
+
+EOF
+
+rm -rf /tmp/lab3_strip
+
+saved results/lab3_counter_strip.png (1310, 118)
+paul-in-defense@Ubuntu:~/AICS204$ scp paul-in-defense@192.168.138.128:~/AICS204/results/lab3_counter_strip.png ~/lab2_maps/
+paul-in-defense@Ubuntu:~/AICS204$ scp paul-in-defense@192.168.138.128:~/AICS204/results/lab3_counter_strip.png ~/lab2_maps/
+
+
+paul-in-defense@192.168.138.128's password: 
+scp: open local "/home/paul-in-defense/lab2_maps/": Is a directory
+
+paul-in-defense@Ubuntu:~/AICS204$ clear
+
+paul-in-defense@Ubuntu:~/AICS204$ cd ~/AICS204
+
+[ -f worksheets/Media_Analysis_Matrix_after_lab2.csv ] || cp worksheets/Media_Analysis_Matrix_completed.csv worksheets/Media_Analysis_Matrix_after_lab2.csv
+
+python - <<'EOF'
+
+import csv
+
+path = "worksheets/Media_Analysis_Matrix_completed.csv"
+
+rows = list(csv.reader(open(path)))
+
+assert rows[2][0].startswith("E02") and not rows[2][2], "audio row not blank"
+
+assert rows[3][0].startswith("E03") and not rows[3][2], "video row not blank"
+
+
+audio = [
+
+ "E02 (audio set: E03 questioned; E02 reference)",
+
+ "audio",
+
+ "audio_reference.wav (E02): controlled baseline listed in training_manifest.json (E11) as an original synthetic test tone. The manifest is an unsigned local inventory, so the reference is trusted only on that basis.",
+
+ "provenance_check.py PASSED at the start of the Lab 3 session on 2026-12-08 (results/provenance_check_lab3.json). E02 d72ba7c9..., E03 48fe4613... (full values in results/hash_inventory.csv).",
+
+ "ffprobe: both files pcm_s16le (uncompressed PCM), 16000 Hz, mono, 3.0 s, 48000 samples, identical size 96044 bytes. Matching format does not indicate authenticity; a splice does not change the container. Training tone only, no speech.",
+
+ "audio_triage.py, 0.25 s windows, RMS difference vs E02: 0.000000 for windows starting 0.00 to 1.25 s and 2.25 to 2.75 s; 0.262043 at 1.50 s, 0.292973 at 1.75 s (largest), 0.154208 at 2.00 s. The generator's known splice interval is 1.55 to 2.07 s (260 Hz tone replaced by 520 Hz). Partial overlap of the first and last windows explains their smaller values (about 80% and 28% of the window inside the splice).",
+
+ "(1) A legitimate edit by the originator, such as a replaced or corrected segment, would give the same localised difference. (2) A capture or processing fault in that segment. (3) The reference may not be the true original, so the result shows E03 differs from E02, not which one is authentic. (4) The exact zeros outside the splice depend on both files being lossless and sample-aligned. After lossy re-encoding every window would differ and localisation would be lost.",
+ "High that E03 differs from E02 in the 1.50 to 2.25 s windows, consistent with the known 1.55 
+to 2.07 s interval. Low to none for any claim about how or why it was made. Not assessed: voice
+ cloning or AI generation (no speech was involved).",
+ "E03 contains a localised alteration relative to the supplied reference E02, matching the docu
+mented splice interval. This establishes a difference, not synthetic generation. A reference-ba
+sed comparison cannot be done without the source recording, and would not survive re-encoding. 
+Limitations: synthetic lossless tones, one reference, 0.25 s time resolution.",
+]
+video = [
+ "E03 (video set: E09 questioned; E08 reference)",
+ "video",
+ "video_reference.mp4 (E08): controlled baseline listed in training_manifest.json (E11) as an o
+riginal synthetic video. Trusted only on the strength of that unsigned inventory.",
+ "provenance_check.py PASSED at the start of the Lab 3 session on 2026-12-08. E08 2baa0764..., 
+E09 68a9d3d5... (full values in results/hash_inventory.csv).",
+ "ffprobe: both files h264, 800x480, 6 fps, 6.0 s, 36 frames. File sizes differ slightly (23360
+ vs 23126 bytes). Matching technical characteristics do not show authenticity.",
+ "video_triage.py (frame MD5): 35 of 36 corresponding frames differ, which overstates the chang
+e: both files are lossy H.264 encodes, so decoded pixels differ almost everywhere. Per-frame me
+an pixel difference (Pillow, 0-255): 0.000 to 0.011 for all frames except 15, 16 and 17 (0.041,
+ 0.041, 0.038); threshold 0.02 chosen by the analyst. At 6 fps this is 2.50 to 3.00 s. The on-f
+rame counter in E09 reads FRAME: 14 for four consecutive frames (positions 14 to 17), then jump
+s to 18, while E08 counts 14, 15, 16, 17, 18.",
+ "(1) Frame-rate conversion, a dropped-frame or capture stall can duplicate frames, but those u
+sually repeat on a regular pattern across the file, whereas this is one isolated block. (2) A l
+egitimate freeze-frame or retiming edit. (3) Lossy re-encoding explains why the MD5 count is in
+flated but not the repeated counter. (4) The reference may not be the true original.",
+ "High that E09 differs from E08 in a three-frame block (frames 15 to 17) and that those frames
+ repeat frame 14. Low to none for any claim about cause or intent. Not assessed: any real perso
+n, face or AI generation.",
+ "E09 contains a temporal anomaly (three repeated frames) relative to the supplied reference E0
+8, visible on the frame counter and in the per-frame differences. This establishes a difference
+, not synthetic generation. Frame MD5 comparison alone is unreliable on lossy video. Without an
+ original, stronger validation would need timestamp analysis, other copies, signed credentials 
+and corroborating context. Audio and video findings are from separate files and are not cross-c
+orroboration.",
+]
+rows[2], rows[3] = audio, video
+csv.writer(open(path, "w", newline="")).writerows(rows)
+EOF
+python -c "import csv;[print(len(r), r[0][:45]) for r in csv.reader(open('worksheets/Media_Anal
+ysis_Matrix_completed.csv'))]"
+riginal synthetic video. Trusted only on the strength of that unsigned inventory.",
+ "provenance_check.py PASSED at the start of the Lab 3 session on 2026-12-08. E08 2baa0764..., 
+E09 68a9d3d5... (full values in results/hash_inventory.csv).",
+ "ffprobe: both files h264, 800x480, 6 fps, 6.0 s, 36 frames. File sizes differ slightly (23360
+ vs 23126 bytes). Matching technical characteristics do not show authenticity.",
+ "video_triage.py (frame MD5): 35 of 36 corresponding frames differ, which overstates the chang
+e: both files are lossy H.264 encodes, so decoded pixels differ almost everywhere. Per-frame me
+an pixel difference (Pillow, 0-255): 0.000 to 0.011 for all frames except 15, 16 and 17 (0.041,
+ 0.041, 0.038); threshold 0.02 chosen by the analyst. At 6 fps this is 2.50 to 3.00 s. The on-f
+rame counter in E09 reads FRAME: 14 for four consecutive frames (positions 14 to 17), then jump
+s to 18, while E08 counts 14, 15, 16, 17, 18.",
+ "(1) Frame-rate conversion, a dropped-frame or capture stall can duplicate frames, but those u
+sually repeat on a regular pattern across the file, whereas this is one isolated block. (2) A l
+egitimate freeze-frame or retiming edit. (3) Lossy re-encoding explains why the MD5 count is in
+flated but not the repeated counter. (4) The reference may not be the true original.",
+ "High that E09 differs from E08 in a three-frame block (frames 15 to 17) and that those frames
+ repeat frame 14. Low to none for any claim about cause or intent. Not assessed: any real perso
+n, face or AI generation.",
+ "E09 contains a temporal anomaly (three repeated frames) relative to the supplied reference E0
+8, visible on the frame counter and in the per-frame differences. This establishes a difference
+, not synthetic generation. Frame MD5 comparison alone is unreliable on lossy video. Without an
+ original, stronger validation would need timestamp analysis, other copies, signed credentials 
+and corroborating context. Audio and video findings are from separate files and are not cross-c
+orroboration.",
+]
+rows[2], rows[3] = audio, video
+csv.writer(open(path, "w", newline="")).writerows(rows)
+EOF
+python -c "import csv;[print(len(r), r[0][:45]) for r in csv.reader(open('worksheets/Media_Anal
+ysis_Matrix_completed.csv'))]"
+
+9 Evidence_ID
+9 E01 (image set: E05 questioned; E04 reference
+9 E02 (audio set: E03 questioned; E02 reference
+9 E03 (video set: E09 questioned; E08 reference
+paul-in-defense@Ubuntu:~/AICS204$ exit
+
+exit
+
+Script done on 2026-12-08 14:47:24+01:00 [COMMAND_EXIT_CODE="0"]

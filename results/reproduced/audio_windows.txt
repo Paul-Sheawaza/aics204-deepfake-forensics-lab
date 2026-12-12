@@ -1,0 +1,12 @@
+ 0.00s  rms_diff=0.000000
+ 0.25s  rms_diff=0.000000
+ 0.50s  rms_diff=0.000000
+ 0.75s  rms_diff=0.000000
+ 1.00s  rms_diff=0.000000
+ 1.25s  rms_diff=0.000000
+ 1.50s  rms_diff=0.262043
+ 1.75s  rms_diff=0.292973
+ 2.00s  rms_diff=0.154208
+ 2.25s  rms_diff=0.000000
+ 2.50s  rms_diff=0.000000
+ 2.75s  rms_diff=0.000000

@@ -1,0 +1,640 @@
+Script started on 2026-12-10 04:26:45+01:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="94" LINES="28"]
+paul-in-defense@Ubuntu:~/AICS204$ date -u
+
+Thu Dec 10 03:26:54 AM UTC 2026
+paul-in-defense@Ubuntu:~/AICS204$ rm -rf /tmp/lab4_tamper && cp -r casefiles /tmp/lab4_tamper
+rm -rf /tmp/lab4_tamper && cp -r casefiles /tmp/lab4_tamper
+
+paul-in-defense@Ubuntu:~/AICS204$ sha256sum casefiles/image_reference.png /tmp/lab4_tamper/image_reference.png
+paul-in-defense@Ubuntu:~/AICS204$ sha256sum casefiles/image_reference.png /tmp/lab4_tamper/image_reference.png
+
+746d8a6050aa4d0a9d7c7e8261fccef18e54e91b4406057ec3bd137bb84f4189  casefiles/image_reference.png
+746d8a6050aa4d0a9d7c7e8261fccef18e54e91b4406057ec3bd137bb84f4189  /tmp/lab4_tamper/image_reference.png
+paul-in-defense@Ubuntu:~/AICS204$ python - <<'EOF'
+
+from PIL import Image
+
+p = '/tmp/lab4_tamper/image_reference.png'
+
+im = Image.open(p).convert('RGB'); px = im.load()
+
+r, g, b = px[0, 0]; px[0, 0] = (r, g, (b + 1) % 256)
+
+im.save(p)
+
+print('pixel (0,0) blue channel', b, '->', (b + 1) % 256)
+
+EOF
+
+sha256sum casefiles/image_reference.png /tmp/lab4_tamper/image_reference.png
+python - <<'EOF'
+
+from PIL import Image
+
+p = '/tmp/lab4_tamper/image_reference.png'
+
+im = Image.open(p).convert('RGB'); px = im.load()
+
+r, g, b = px[0, 0]; px[0, 0] = (r, g, (b + 1) % 256)
+
+im.save(p)
+
+print('pixel (0,0) blue channel', b, '->', (b + 1) % 256)
+
+EOF
+
+sha256sum casefiles/image_reference.png /tmp/lab4_tamper/image_reference.png
+
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/home/paul-in-defense/AICS204/.venv/lib/python3.12/site-packages/PIL/Image.py", line 2706, in save
+    fp = builtins.open(filename, "w+b")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/tmp/lab4_tamper/image_reference.png'
+746d8a6050aa4d0a9d7c7e8261fccef18e54e91b4406057ec3bd137bb84f4189  casefiles/image_reference.png
+746d8a6050aa4d0a9d7c7e8261fccef18e54e91b4406057ec3bd137bb84f4189  /tmp/lab4_tamper/image_reference.png
+paul-in-defense@Ubuntu:~/AICS204$ chmod u+w /tmp/lab4_tamper/image_reference.png
+
+ls -l casefiles/image_reference.png /tmp/lab4_tamper/image_reference.png
+chmod u+w /tmp/lab4_tamper/image_reference.png
+
+ls -l casefiles/image_reference.png /tmp/lab4_tamper/image_reference.png
+
+-r--r--r-- 1 paul-in-defense paul-in-defense 17489 Nov  7 10:53 casefiles/image_reference.png
+-rw-r--r-- 1 paul-in-defense paul-in-defense 17489 Dec 10 04:27 /tmp/lab4_tamper/image_reference.png
+paul-in-defense@Ubuntu:~/AICS204$ python - <<'EOF'
+
+from PIL import Image
+
+p = '/tmp/lab4_tamper/image_reference.png'
+
+im = Image.open(p).convert('RGB'); px = im.load()
+
+r, g, b = px[0, 0]; px[0, 0] = (r, g, (b + 1) % 256)
+
+im.save(p)
+
+print('pixel (0,0) blue channel', b, '->', (b + 1) % 256)
+
+EOF
+
+sha256sum casefiles/image_reference.png /tmp/lab4_tamper/image_reference.png
+python - <<'EOF'
+
+from PIL import Image
+
+p = '/tmp/lab4_tamper/image_reference.png'
+
+im = Image.open(p).convert('RGB'); px = im.load()
+
+r, g, b = px[0, 0]; px[0, 0] = (r, g, (b + 1) % 256)
+
+im.save(p)
+
+print('pixel (0,0) blue channel', b, '->', (b + 1) % 256)
+
+EOF
+
+sha256sum casefiles/image_reference.png /tmp/lab4_tamper/image_reference.png
+
+pixel (0,0) blue channel 101 -> 102
+746d8a6050aa4d0a9d7c7e8261fccef18e54e91b4406057ec3bd137bb84f4189  casefiles/image_reference.png
+b0a9661e8d6aca68d88bfe07aa28017000fe4c1e4eb895150d2c74b73dbaad23  /tmp/lab4_tamper/image_reference.png
+paul-in-defense@Ubuntu:~/AICS204$ python labtools/provenance_check.py --directory /tmp/lab4_tamper --output results/lab4_tampered_check.json
+
+python labtools/provenance_check.py --output results/lab4_original_check.json
+
+python - <<'EOF'
+
+import json
+
+for f in ['results/lab4_tampered_check.json', 'results/lab4_original_check.json']:
+
+    d = json.load(open(f))
+
+    print(f, 'pass =', d['pass'], 'mismatches =', [c['file'] for c in d['checks'] if not c['match']])
+
+EOF
+
+rm -rf /tmp/lab4_tamper
+paul-in-defense@Ubuntu:~/AICS204$ python labtools/provenance_check.py --directory /tmp/lab4_tamper --output results/lab4_tampered_check.json
+
+python labtools/provenance_check.py --output results/lab4_original_check.json
+
+python - <<'EOF'
+
+import json
+
+for f in ['results/lab4_tampered_check.json', 'results/lab4_original_check.json']:
+
+    d = json.load(open(f))
+
+    print(f, 'pass =', d['pass'], 'mismatches =', [c['file'] for c in d['checks'] if not c['match']])
+
+EOF
+
+rm -rf /tmp/lab4_tamper
+
+Hash verification FAILED 9 records
+Hash verification PASSED 9 records
+results/lab4_tampered_check.json pass = False mismatches = ['image_reference.png']
+results/lab4_original_check.json pass = True mismatches = []
+paul-in-defense@Ubuntu:~/AICS204$ cd ~/AICS204
+
+cat casefiles/synthetic_detector_scd ~/AICS204
+
+cat casefiles/synthetic_detector_scores.csv
+
+case_id,edited_ground_truth,simulated_detector_score,notes
+T01,0,0.12,unedited reference
+T02,0,0.63,benign recompression false positive
+T03,0,0.22,unedited sample
+T04,0,0.44,benign processing
+T05,0,0.72,benign colour changes false positive
+T06,0,0.31,unedited sample
+T07,1,0.91,known altered region
+T08,1,0.82,controlled splice
+T09,1,0.17,subtle edit false negative
+T10,1,0.56,known manipulation
+T11,1,0.34,video edit false negative
+T12,1,0.74,known manipulation
+paul-in-defense@Ubuntu:~/AICS204$ python labtools/validation_metrics.py --threshold 0.5 --output results/lab4_validation_t050.json
+
+python labtools/validation_metrics.py --threshold 0.3 --output results/lab4_validation_t030.json
+
+python labtools/validation_metrics.py --threshold 0.7 --output results/lab4_validation_t070.json
+paul-in-defense@Ubuntu:~/AICS204$ python labtools/validation_metrics.py --threshold 0.5 --output results/lab4_validation_t050.json
+
+python labtools/validation_metrics.py --threshold 0.3 --output results/lab4_validation_t030.json
+
+python labtools/validation_metrics.py --threshold 0.7 --output results/lab4_validation_t070.json
+
+{
+  "threshold": 0.5,
+  "sample_count": 12,
+  "true_positive": 4,
+  "false_positive": 2,
+  "true_negative": 4,
+  "false_negative": 2,
+  "precision": 0.6667,
+  "recall": 0.6667,
+  "false_positive_rate": 0.3333,
+  "accuracy": 0.6667,
+  "caveat": "These are instructor-authored synthetic scores for EDIT classification, NOT a functioning deepfake detection model."
+}
+{
+  "threshold": 0.3,
+  "sample_count": 12,
+  "true_positive": 5,
+  "false_positive": 4,
+  "true_negative": 2,
+  "false_negative": 1,
+  "precision": 0.5556,
+  "recall": 0.8333,
+  "false_positive_rate": 0.6667,
+  "accuracy": 0.5833,
+  "caveat": "These are instructor-authored synthetic scores for EDIT classification, NOT a functioning deepfake detection model."
+}
+{
+  "threshold": 0.7,
+  "sample_count": 12,
+  "true_positive": 3,
+  "false_positive": 1,
+  "true_negative": 5,
+  "false_negative": 3,
+  "precision": 0.75,
+  "recall": 0.5,
+  "false_positive_rate": 0.1667,
+  "accuracy": 0.6667,
+  "caveat": "These are instructor-authored synthetic scores for EDIT classification, NOT a functioning deepfake detection model."
+}
+paul-in-defense@Ubuntu:~/AICS204$ python labtools/validation_metrics.py --threshold 0.7 --output results/lab4_validation_t070.json3
+
+30.json5
+
+50.jscat casefiles/synthetic_detector_scores.csv
+
+
+python labtools/validation_metrics.py --threshold 0.5 --output results/lab4_validation_t050.json
+
+{
+  "threshold": 0.5,
+  "sample_count": 12,
+  "true_positive": 4,
+  "false_positive": 2,
+  "true_negative": 4,
+  "false_negative": 2,
+  "precision": 0.6667,
+  "recall": 0.6667,
+  "false_positive_rate": 0.3333,
+  "accuracy": 0.6667,
+  "caveat": "These are instructor-authored synthetic scores for EDIT classification, NOT a functioning deepfake detection model."
+}
+paul-in-defense@Ubuntu:~/AICS204$ python labtools/validation_metrics.py --threshold 0.5 --output results/lab4_validation_t050.json7
+
+70.json3
+
+30.json5
+
+50.jscat casefiles/synthetic_detector_scores.csv
+
+
+python labtools/validation_metrics.py --threshold 0.5 --output results/lab4_validation_t050.json3
+
+30.json
+
+{
+  "threshold": 0.3,
+  "sample_count": 12,
+  "true_positive": 5,
+  "false_positive": 4,
+  "true_negative": 2,
+  "false_negative": 1,
+  "precision": 0.5556,
+  "recall": 0.8333,
+  "false_positive_rate": 0.6667,
+  "accuracy": 0.5833,
+  "caveat": "These are instructor-authored synthetic scores for EDIT classification, NOT a functioning deepfake detection model."
+}
+paul-in-defense@Ubuntu:~/AICS204$ python labtools/validation_metrics.py --threshold 0.3 --output results/lab4_validation_t030.json5
+
+50.json7
+
+70.json
+
+{
+  "threshold": 0.7,
+  "sample_count": 12,
+  "true_positive": 3,
+  "false_positive": 1,
+  "true_negative": 5,
+  "false_negative": 3,
+  "precision": 0.75,
+  "recall": 0.5,
+  "false_positive_rate": 0.1667,
+  "accuracy": 0.6667,
+  "caveat": "These are instructor-authored synthetic scores for EDIT classification, NOT a functioning deepfake detection model."
+}
+paul-in-defense@Ubuntu:~/AICS204$ cd ~/AICS204_regen_copy
+
+~/AICS204/.venv/bin/python -m unittest discover -s tests -v 2>&1 | tee ~/AICS204_evidence/logs/lab4_unittest.log
+
+cd ~/AICS204
+
+python labtools/provenance_check.py --output results/lab4_post_tests_check.json
+cd ~/AICS204_regen_copy
+
+~/AICS204/.venv/bin/python -m unittest discover -s tests -v 2>&1 | tee ~/AICS204_evidence/logs/lab4_unittest.log
+
+cd ~/AICS204
+
+python labtools/provenance_check.py --output results/lab4_post_tests_check.json
+
+Generated 9 casefiles in /home/paul-in-defense/AICS204_regen_copy/casefiles
+test_audio (test_labs.LabSmokeTests.test_audio) ... ok
+test_casefiles_and_hash (test_labs.LabSmokeTests.test_casefiles_and_hash) ... ok
+test_image (test_labs.LabSmokeTests.test_image) ... ok
+test_validation_metrics (test_labs.LabSmokeTests.test_validation_metrics) ... ok
+test_video_if_available (test_labs.LabSmokeTests.test_video_if_available) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 6.240s
+
+OK
+Hash verification PASSED 9 records
+paul-in-defense@Ubuntu:~/AICS204$ cd ~
+
+mkdir -p aics204-lab-repo/{docs,scripts,worksheets,results,evidence/{hashes,logs,screenshots/{lab1,lab2,lab3,lab4}}}
+
+cd ~/AICS204
+
+cp -r results/lab2_* results/lab3_* results/lab4_* results/provenance_check*.json ~/aics204-lab-repo/results/
+
+cp worksheets/Chain_of_Custody_completed.csv worksheets/Media_Analysis_Matrix_completed.csv ~/aics204-lab-repo/worksheets/
+
+cp ~/baseline_hashes.txt results/hash_inventory.csv ~/AICS204_evidence/logs/regen_hashes.txt ~/AICS204_evidence/logs/baseline_hashes_in_log.txt ~/aics204-lab-repo/evidence/hashes/
+cd ~
+
+mkdir -p aics204-lab-repo/{docs,scripts,worksheets,results,evidence/{hashes,logs,screenshots/{lab1,lab2,lab3,lab4}}}
+
+cd ~/AICS204
+
+cp -r results/lab2_* results/lab3_* results/lab4_* results/provenance_check*.json ~/aics204-lab-repo/results/
+
+cp worksheets/Chain_of_Custody_completed.csv worksheets/Media_Analysis_Matrix_completed.csv ~/aics204-lab-repo/worksheets/
+
+cp ~/baseline_hashes.txt results/hash_inventory.csv ~/AICS204_evidence/logs/regen_hashes.txt ~/AICS204_evidence/logs/baseline_hashes_in_log.txt ~/aics204-lab-repo/evidence/hashes/
+
+paul-in-defense@Ubuntu:~/AICS204$ cat > ~/aics204-lab-repo/.gitignore << 'EOF'
+
+.venv/
+
+__pycache__/
+
+*.pyc
+
+# never commit keys, credentials or the Academy package
+
+id_*
+
+*.pem
+
+*.key
+
+.env
+
+*.zip
+
+casefiles/
+
+EOF
+
+find ~/aics204-lab-repo -type f | cat > ~/aics204-lab-repo/.gitignore << 'EOF'
+
+.venv/
+
+__pycache__/
+
+*.pyc
+
+# never commit keys, credentials or the Academy package
+
+id_*
+
+*.pem
+
+*.key
+
+.env
+
+*.zip
+
+casefiles/
+
+EOF
+
+find ~/aics204-lab-repo -type f | sort
+
+/home/paul-in-defense/aics204-lab-repo/evidence/hashes/baseline_hashes_in_log.txt
+/home/paul-in-defense/aics204-lab-repo/evidence/hashes/baseline_hashes.txt
+/home/paul-in-defense/aics204-lab-repo/evidence/hashes/hash_inventory.csv
+/home/paul-in-defense/aics204-lab-repo/evidence/hashes/regen_hashes.txt
+/home/paul-in-defense/aics204-lab-repo/.gitignore
+/home/paul-in-defense/aics204-lab-repo/results/lab2_benign/compression_residual_illustration.png
+/home/paul-in-defense/aics204-lab-repo/results/lab2_benign/image_metrics.json
+/home/paul-in-defense/aics204-lab-repo/results/lab2_benign/reference_difference.png
+/home/paul-in-defense/aics204-lab-repo/results/lab2_edited/compression_residual_illustration.png
+/home/paul-in-defense/aics204-lab-repo/results/lab2_edited/image_metrics.json
+/home/paul-in-defense/aics204-lab-repo/results/lab2_edited/reference_difference.png
+/home/paul-in-defense/aics204-lab-repo/results/lab2_jpeg/compression_residual_illustration.png
+/home/paul-in-defense/aics204-lab-repo/results/lab2_jpeg/image_metrics.json
+/home/paul-in-defense/aics204-lab-repo/results/lab2_jpeg/reference_difference.png
+/home/paul-in-defense/aics204-lab-repo/results/lab2_localisation.txt
+/home/paul-in-defense/aics204-lab-repo/results/lab3_audio_metrics.json
+/home/paul-in-defense/aics204-lab-repo/results/lab3_audio_windows.txt
+/home/paul-in-defense/aics204-lab-repo/results/lab3_counter_strip.png
+/home/paul-in-defense/aics204-lab-repo/results/lab3_video_metrics.json
+/home/paul-in-defense/aics204-lab-repo/results/lab3_video_perframe.txt
+/home/paul-in-defense/aics204-lab-repo/results/lab4_original_check.json
+/home/paul-in-defense/aics204-lab-repo/results/lab4_post_tests_check.json
+/home/paul-in-defense/aics204-lab-repo/results/lab4_tampered_check.json
+/home/paul-in-defense/aics204-lab-repo/results/lab4_validation_t030.json
+/home/paul-in-defense/aics204-lab-repo/results/lab4_validation_t050.json
+/home/paul-in-defense/aics204-lab-repo/results/lab4_validation_t070.json
+/home/paul-in-defense/aics204-lab-repo/results/provenance_check.json
+/home/paul-in-defense/aics204-lab-repo/results/provenance_check_lab2.json
+/home/paul-in-defense/aics204-lab-repo/results/provenance_check_lab3.json
+/home/paul-in-defense/aics204-lab-repo/worksheets/Chain_of_Custody_completed.csv
+/home/paul-in-defense/aics204-lab-repo/worksheets/Media_Analysis_Matrix_completed.csv
+paul-in-defense@Ubuntu:~/AICS204$ for f in lab1_session lab2_session lab3_session lab4_session lab4_unittest; do
+
+  [ -f ~/AICS204_evidence/logs/$f.log ] && sed -r 's/\x1B\[[0-9;?]*[ -\/]*[@-~]//g' ~/AICS204_evidence/logs/$f.log | tr -d '\r' | sed -e ':a' -e 's/[^\x08]\x08//' -e 'ta' > ~/aics204-lab-repo/evidence/logs/$f.txt
+
+done
+
+ls -la ~/aics204-lab-repo/evidencefor f in lab1_session lab2_session lab3_session lab4_session lab4_unittest; do
+
+  [ -f ~/AICS204_evidence/logs/$f.log ] && sed -r 's/\x1B\[[0-9;?]*[ -\/]*[@-~]//g' ~/AICS204_evidence/logs/$f.log | tr -d '\r' | sed -e ':a' -e 's/[^\x08]\x08//' -e 'ta' > ~/aics204-lab-repo/evidence/logs/$f.txt
+
+done
+
+ls -la ~/aics204-lab-repo/evidence/logs
+
+total 392
+drwxrwxr-x 2 paul-in-defense paul-in-defense   4096 Dec 10 04:53 .
+drwxrwxr-x 5 paul-in-defense paul-in-defense   4096 Dec 10 04:48 ..
+-rw-rw-r-- 1 paul-in-defense paul-in-defense 204972 Dec 10 04:53 lab1_session.txt
+-rw-rw-r-- 1 paul-in-defense paul-in-defense  20809 Dec 10 04:53 lab2_session.txt
+-rw-rw-r-- 1 paul-in-defense paul-in-defense 132131 Dec 10 04:53 lab3_session.txt
+-rw-rw-r-- 1 paul-in-defense paul-in-defense  20021 Dec 10 04:53 lab4_session.txt
+-rw-rw-r-- 1 paul-in-defense paul-in-defense    527 Dec 10 04:53 lab4_unittest.txt
+paul-in-defense@Ubuntu:~/AICS204$ grep -rn -i -E "passphrase|password|PRIVATE KEY|token|secret|api[_-]?key|ssh-ed25519 AAAA" ~/aics204-lab-repo --include="*.txt" --include="*.json" --include="*.csv"
+paul-in-defense@Ubuntu:~/AICS204$ grep -rn -i -E "passphrase|password|PRIVATE KEY|token|secret|api[_-]?key|ssh-ed25519 AAAA" ~/aics204-lab-repo --include="*.txt" --include="*.json" --include="*.csv"
+
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab3_session.txt:10:[sudo] password for paul-in-defense: 
+grep: /home/paul-in-defense/aics204-lab-repo/evidence/logs/lab3_session.txt: binary file matches
+paul-in-defense@Ubuntu:~/AICS204$ sed -n 7,14p ~/aics204-lab-repo/evidence/logs/lab3_session.txt | cat -v
+paul-in-defense@Ubuntu:~/AICS204$ sed -n 7,14p ~/aics204-lab-repo/evidence/logs/lab3_session.txt | cat -v
+
+^[[?2004lCommand 'ffprobe' not found, but can be installed with:
+sudo apt install ffmpeg
+^[[?2004h^[]0;paul-in-defense@Ubuntu: ~/AICS204^G^[[01;32mpaul-in-defense@Ubuntu^[[00m:^[[01;34m~/AICS204^[[00m$ sudo apt install ffmpeg
+^[[?2004l[sudo] password for paul-in-defense: 
+Reading package lists... 0%Reading package lists... 100%Reading package lists... Done
+Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 50%Building dependency tree... 50%Building dependency tree... Done
+Reading state information... 0% Reading state information... 0%Reading state information... Done
+The following additional packages will be installed:
+paul-in-defense@Ubuntu:~/AICS204$ cd ~/aics204-lab-repo/evidence/logs
+
+LC_ALL=C tr -cd '\11\12\40-\176' < lab3_session.txt > lab3_session.clean && mv lab3_session.clean lab3_session.txt
+
+wc -c lab3_session.txt
+paul-in-defense@Ubuntu:~/AICS204$ cd ~/aics204-lab-repo/evidence/logs
+
+LC_ALL=C tr -cd '\11\12\40-\176' < lab3_session.txt > lab3_session.clean && mv lab3_session.clean lab3_session.txt
+
+wc -c lab3_session.txt
+
+129238 lab3_session.txt
+paul-in-defense@Ubuntu:~/aics204-lab-repo/evidence/logs$ grep -a -rn -i -E "passphrase|password|PRIVATE KEY|token|secret|api[_-]?key|ssh-ed25519 AAAA" ~/aics204-lab-repo --include="*.txt" --include="*.json" --include="*.csv"
+paul-in-defense@Ubuntu:~/aics204-lab-repo/evidence/logs$ grep -a -rn -i -E "passphrase|password|PRIVATE KEY|token|secret|api[_-]?key|ssh-ed25519 AAAA" ~/aics204-lab-repo --include="*.txt" --include="*.json" --include="*.csv"
+
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab3_session.txt:10:[?2004l[sudo] password for paul-in-defense: 
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab3_session.txt:684:[?2004lpaul-in-defense@192.168.138.128's password: 
+paul-in-defense@Ubuntu:~/aics204-lab-repo/evidence/logs$ sed -n 680,688p ~/aics204-lab-repo/evidence/logs/lab3_session.txt | cat -v
+paul-in-defense@Ubuntu:~/aics204-lab-repo/evidence/logs$ sed -n 680,688p ~/aics204-lab-repo/evidence/logs/lab3_session.txt | cat -v
+
+EOF
+rm -rf /tmp/lab3_strip
+[?2004lsaved results/lab3_counter_strip.png (1310, 118)
+[?2004h]0;paul-in-defense@Ubuntu: ~/AICS204[01;32mpaul-in-defense@Ubuntu[00m:[01;34m~/AICS204[00m$ [7mscp paul-in-defense@192.168.138.128:~/AICS204/results/lab3_co[27m[7mu[27m[7mnter_strip.png ~/lab2_maps/[27m[A]0;paul-in-defense@Ubuntu: ~/AICS204[01;32mpaul-in-defense@Ubuntu[00m:[01;34m~/AICS204[00m$ scp paul-in-defense@192.168.138.128:~/AICS204/results/lab3_counter_strip.png ~/lab2_maps/
+[?2004lpaul-in-defense@192.168.138.128's password: 
+scp: open local "/home/paul-in-defense/lab2_maps/": Is a directory
+[?2004h]0;paul-in-defense@Ubuntu: ~/AICS204[01;32mpaul-in-defense@Ubuntu[00m:[01;34m~/AICS204[00m$ clear
+[?2004l[H[2J[3J[?2004h]0;paul-in-defense@Ubuntu: ~/AICS204[01;32mpaul-in-defense@Ubuntu[00m:[01;34m~/AICS204[00m$ cd ~/AICS204
+[ -f worksheets/Media_Analysis_Matrix_after_lab2.csv ] || cp worksheets/Media_Analysis_Matrix_completed.csv worksheets/Media_Analysis_Matrix_after_lab2.csv
+paul-in-defense@Ubuntu:~/aics204-lab-repo/evidence/logs$ cat > ~/aics204-lab-repo/scripts/clean_script_log.py << 'EOF'
+
+#!/usr/bin/env python3
+
+"""Turn a `script` terminal log into readable text: strips ANSI/OSC escape
+
+sequences, carriage returns and backspace edits. Raw logs are never modified."""
+
+import re, sys
+
+from pathlib import Path
+
+
+ANSI = re.compile(r'\x1b(?:\][^\x07\x1b]*(?:\x07|\x1b\\)|\[[0-?]*[ -/]*[@-~]|[@-Z\\-_])')
+
+
+def clean(text: str) -> str:
+
+    text = ANSI.sub('', text)
+
+    text = text.replace('\r\n', '\n').replace('\r', '')
+
+    while '\x08' in text:
+
+        new = re.sub(r'[^\x08\n]\x08', '', text)
+
+        if new == text:
+
+            new = text.replace('\x08', '')
+
+        text = new
+
+    return ''.join(ch for ch in text if ch in '\n\t' or ' ' <= ch <= '~')
+
+
+if __name__ == '__main__':
+
+    src, dst = Path(sys.argv[1]), Path(sys.argv[2])
+
+    dst.write_text(clean(src.read_text(errors='ignore')))
+
+    print(f'{src.name} -> {dst} ({dst.stat().st_size} bytes)')
+
+EOF
+
+cd ~
+
+for f in lab1_session lab2_session lab3_session lab4_session lab4_unittest; do
+
+  [ -f ~/AICS204_evidence/logs/$f.log ] && python3 ~/aics204-lab-repo/scripts/clean_script_log.py ~/AICS204_evidence/logs/$f.log ~/aics204-lab-repo/evidence/logs/$f.txt
+done
+grep -a -c -E '2004[hl]|\]0;' ~/aics204-lab-repo/evidence/logs/*.txt
+"""Turn a `script` terminal log into readable text: strips ANSI/OSC escape
+
+sequences, carriage returns and backspace edits. Raw logs are never modified."""
+
+import re, sys
+
+from pathlib import Path
+
+
+ANSI = re.compile(r'\x1b(?:\][^\x07\x1b]*(?:\x07|\x1b\\)|\[[0-?]*[ -/]*[@-~]|[@-Z\\-_])')
+
+
+def clean(text: str) -> str:
+
+    text = ANSI.sub('', text)
+
+    text = text.replace('\r\n', '\n').replace('\r', '')
+
+    while '\x08' in text:
+
+        new = re.sub(r'[^\x08\n]\x08', '', text)
+
+        if new == text:
+
+            new = text.replace('\x08', '')
+
+        text = new
+
+    return ''.join(ch for ch in text if ch in '\n\t' or ' ' <= ch <= '~')
+
+
+if __name__ == '__main__':
+
+    src, dst = Path(sys.argv[1]), Path(sys.argv[2])
+
+    dst.write_text(clean(src.read_text(errors='ignore')))
+
+    print(f'{src.name} -> {dst} ({dst.stat().st_size} bytes)')
+
+EOF
+
+cd ~
+
+for f in lab1_session lab2_session lab3_session lab4_session lab4_unittest; do
+
+  [ -f ~/AICS204_evidence/logs/$f.log ] && python3 ~/aics204-lab-repo/scripts/clean_script_log.py ~/AICS204_evidence/logs/$f.log ~/aics204-lab-repo/evidence/logs/$f.txt
+done
+grep -a -c -E '2004[hl]|\]0;' ~/aics204-lab-repo/evidence/logs/*.txt
+
+lab1_session.log -> /home/paul-in-defense/aics204-lab-repo/evidence/logs/lab1_session.txt (104677 bytes)
+lab2_session.log -> /home/paul-in-defense/aics204-lab-repo/evidence/logs/lab2_session.txt (13237 bytes)
+lab3_session.log -> /home/paul-in-defense/aics204-lab-repo/evidence/logs/lab3_session.txt (119729 bytes)
+lab4_session.log -> /home/paul-in-defense/aics204-lab-repo/evidence/logs/lab4_session.txt (20830 bytes)
+lab4_unittest.log -> /home/paul-in-defense/aics204-lab-repo/evidence/logs/lab4_unittest.txt (527 bytes)
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab1_session.txt:0
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab2_session.txt:0
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab3_session.txt:0
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab4_session.txt:11
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab4_unittest.txt:0
+paul-in-defense@Ubuntu:~$ grep -a -rn -i -E "passphrase|password|PRIVATE KEY|token|secret|api[_-]?key|ssh-ed25519 AAAA" ~/aics204-lab-repo --include="*.txt" --include="*.json" --include="*.csv"
+paul-in-defense@Ubuntu:~$ grep -a -rn -i -E "passphrase|password|PRIVATE KEY|token|secret|api[_-]?key|ssh-ed25519 AAAA" ~/aics204-lab-repo --include="*.txt" --include="*.json" --include="*.csv"
+
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab4_session.txt:431:paul-in-defense@Ubuntu:~/AICS204$ grep -rn -i -E "passphrase|password|PRIVATE KEY|token|secret|api[_-]?key|ssh-ed25519 AAAA" ~/aics204-lab-repo --include="*.txt" --include="*.json" --include="*.csv"
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab4_session.txt:432:paul-in-defense@Ubuntu:~/AICS204$ grep -rn -i -E "passphrase|password|PRIVATE KEY|token|secret|api[_-]?key|ssh-ed25519 AAAA" ~/aics204-lab-repo --include="*.txt" --include="*.json" --include="*.csv"
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab4_session.txt:434:/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab3_session.txt:10:[sudo] password for paul-in-defense: 
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab4_session.txt:442:^[[?2004l[sudo] password for paul-in-defense: 
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab4_session.txt:459:paul-in-defense@Ubuntu:~/aics204-lab-repo/evidence/logs$ grep -a -rn -i -E "passphrase|password|PRIVATE KEY|token|secret|api[_-]?key|ssh-ed25519 AAAA" ~/aics204-lab-repo --include="*.txt" --include="*.json" --include="*.csv"
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab4_session.txt:460:paul-in-defense@Ubuntu:~/aics204-lab-repo/evidence/logs$ grep -a -rn -i -E "passphrase|password|PRIVATE KEY|token|secret|api[_-]?key|ssh-ed25519 AAAA" ~/aics204-lab-repo --include="*.txt" --include="*.json" --include="*.csv"
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab4_session.txt:462:/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab3_session.txt:10:[?2004l[sudo] password for paul-in-defense: 
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab4_session.txt:463:/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab3_session.txt:684:[?2004lpaul-in-defense@192.168.138.128's password: 
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab4_session.txt:471:[?2004lpaul-in-defense@192.168.138.128's password: 
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab3_session.txt:15:[sudo] password for paul-in-defense: 
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab3_session.txt:1790:paul-in-defense@192.168.138.128's password: 
+paul-in-defense@Ubuntu:~$ grep -c -P '\x1b' ~/aics204-lab-repo/evidence/logs/*.txt
+grep -c -P '\x1b' ~/aics204-lab-repo/evidence/logs/*.txt
+
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab1_session.txt:0
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab2_session.txt:0
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab3_session.txt:0
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab4_session.txt:0
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab4_unittest.txt:0
+paul-in-defense@Ubuntu:~$ pgrep -af "script -a"
+
+4228 script -a /home/paul-in-defense/AICS204_evidence/logs/lab4_session.log
+paul-in-defense@Ubuntu:~$ python3 ~/aics204-lab-repo/scripts/clean_script_log.py ~/AICS204_evidence/logs/lab4_session.log ~/aics204-lab-repo/evidence/logs/lab4_session.txt
+
+grep -c -P '\x1b' ~/aics204-lab-repo/evidence/logs/*.txt
+python3 ~/aics204-lab-repo/scripts/clean_script_log.py ~/AICS204_evidence/logs/lab4_session.log ~/aics204-lab-repo/evidence/logs/lab4_session.txt
+
+grep -c -P '\x1b' ~/aics204-lab-repo/evidence/logs/*.txt
+
+lab4_session.log -> /home/paul-in-defense/aics204-lab-repo/evidence/logs/lab4_session.txt (23950 bytes)
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab1_session.txt:0
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab2_session.txt:0
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab3_session.txt:0
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab4_session.txt:0
+/home/paul-in-defense/aics204-lab-repo/evidence/logs/lab4_unittest.txt:0
+paul-in-defense@Ubuntu:~$ ps -o pid,tty,etime,cmd -p 4228
+ps -o pid,tty,etime,cmd -p 4228
+
+    PID TT           ELAPSED CMD
+   4228 pts/0          38:37 script -a /home/paul-in-defense/AICS204_evidence/logs/lab4_sessio
+paul-in-defense@Ubuntu:~$ kill 4228
+
+sleep 1
+
+pgrep -af "script -a" || ekill 4228
+
+sleep 1
+
+pgrep -af "script -a" || echo "no recording running"
+
+Script done on 2026-12-10 05:05:51+01:00 [COMMAND_EXIT_CODE="0"]

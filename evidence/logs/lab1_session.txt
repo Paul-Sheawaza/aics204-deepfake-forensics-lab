@@ -1,0 +1,1948 @@
+Script started on 2026-12-07 04:47:45+01:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="95" LINES="25"]
+paul-in-defense@Ubuntu:~/AICS204$ clear
+
+paul-in-defense@Ubuntu:~/AICS204$ pwd
+
+/home/paul-in-defense/AICS204
+paul-in-defense@Ubuntu:~/AICS204$ ls -la
+
+total 132
+drwxrwxr-x  8 paul-in-defense paul-in-defense  4096 Dec  7 04:42 .
+drwxr-x--- 22 paul-in-defense paul-in-defense  4096 Dec  7 04:47 ..
+drwxrwxrwx  2 paul-in-defense paul-in-defense  4096 Nov  7 10:53 casefiles
+-rw-rw-rw-  1 paul-in-defense paul-in-defense 40769 Nov  7 10:53 ICDFA_AICS204_Practical_Laboratory_Assessment_Brief.docx
+-rw-rw-rw-  1 paul-in-defense paul-in-defense 50484 Nov  7 10:53 ICDFA_AICS204_Student_Training_Manual.docx
+drwxrwxrwx  2 paul-in-defense paul-in-defense  4096 Nov  7 10:53 labtools
+-rw-rw-rw-  1 paul-in-defense paul-in-defense  2242 Nov  7 10:53 README.md
+drwxrwxrwx  2 paul-in-defense paul-in-defense  4096 Nov  7 10:53 references
+-rw-rw-rw-  1 paul-in-defense paul-in-defense    15 Nov  7 10:53 requirements.txt
+drwxrwxrwx  3 paul-in-defense paul-in-defense  4096 Nov  7 10:53 results
+drwxrwxrwx  2 paul-in-defense paul-in-defense  4096 Nov  7 10:53 tests
+drwxrwxrwx  2 paul-in-defense paul-in-defense  4096 Nov  7 10:53 worksheets
+paul-in-defense@Ubuntu:~/AICS204$ sha256sum casefiles/* | tee ~/AICS204_evidence/logs/baseline_hashes_in_log.txt
+paul-in-defense@Ubuntu:~/AICS204$ sha256sum casefiles/* | tee ~/AICS204_evidence/logs/baseline_hashes_in_log.txt
+
+d72ba7c99418eacd46100c64326498f0e2161d60f0ea9d9cb9b319823dfad162  casefiles/audio_reference.wav
+48fe4613c9a6811b25a3eef73dda6f54e820eb698aff98616dd4bc11eaedb94f  casefiles/audio_spliced.wav
+d1475eb4824d0246e215e2d96945c75c7908e89c983612e84f85058e845d1a52  casefiles/image_benign_adjustment.png
+104822e55416a4c9a4d33a0c4a32a50810464f134b45cb167a27211043279424  casefiles/image_clean_recompressed.jpg
+e5bde3b4868d9d9d0a527b472fda45b8bddc6a159860ea7da73ade6dc9954b41  casefiles/image_edited.png
+746d8a6050aa4d0a9d7c7e8261fccef18e54e91b4406057ec3bd137bb84f4189  casefiles/image_reference.png
+ebfc544f745c2a511f430ae720f35fc3d1a44d4365e517b97e5a79252c7e8c74  casefiles/synthetic_detector_scores.csv
+5586ab268c6aa450cbf88c38a6837abe3f2649ee3b024e6e42cac2202744fa15  casefiles/training_manifest.json
+2baa0764d43d5986db32ed5d9d41d3c90fb972210226450480af63fd31762ebe  casefiles/video_reference.mp4
+68a9d3d5852823f3726af9d61b6df01a3007bb090554160ec510003a487317a6  casefiles/video_temporal_edit.mp4
+paul-in-defense@Ubuntu:~/AICS204$ diff <(sort ~/baseline_hashes.txt) <(sort ~/AICS204_evidence/logs/baseline_hashes_in_log.txt) &diff <(sort ~/baseline_hashes.txt) <(sort ~/AICS204_evidence/logs/baseline_hashes_in_log.txt) && echo "BASELINE IDENTICAL"
+
+BASELINE IDENTICAL
+paul-in-defense@Ubuntu:~/AICS204$ source ~/AICS204/.venv/bin/activate 2>/dev/null || (python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt)
+
+python labtools/hash_inventory.py
+
+python labtools/provenance_check.py
+
+cat results/provenance_check.json source ~/AICS204/.venv/bin/activate 2>/dev/null || (python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt)
+
+python labtools/hash_inventory.py
+
+python labtools/provenance_check.py
+
+cat results/provenance_check.json | head -30
+
+Collecting Pillow<13,>=10 (from -r requirements.txt (line 1))
+  Downloading pillow-12.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Downloading pillow-12.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+    0.0/6.9 MB ? eta -:--:--
+    0.0/6.9 MB ? eta -:--:--
+    0.0/6.9 MB 465.1 kB/s eta 0:00:15
+    0.0/6.9 MB 465.1 kB/s eta 0:00:15
+    0.0/6.9 MB 465.1 kB/s eta 0:00:15
+    0.1/6.9 MB 320.5 kB/s eta 0:00:22
+    0.1/6.9 MB 320.5 kB/s eta 0:00:22
+    0.1/6.9 MB 434.7 kB/s eta 0:00:16
+    0.1/6.9 MB 401.8 kB/s eta 0:00:17
+    0.2/6.9 MB 484.7 kB/s eta 0:00:14
+    0.2/6.9 MB 484.7 kB/s eta 0:00:14
+    0.2/6.9 MB 476.9 kB/s eta 0:00:15
+    0.2/6.9 MB 555.6 kB/s eta 0:00:13
+    0.3/6.9 MB 601.3 kB/s eta 0:00:12
+    0.3/6.9 MB 655.0 kB/s eta 0:00:11
+    0.4/6.9 MB 683.0 kB/s eta 0:00:10
+    0.4/6.9 MB 756.1 kB/s eta 0:00:09
+    0.5/6.9 MB 789.4 kB/s eta 0:00:09
+    0.5/6.9 MB 816.8 kB/s eta 0:00:08
+    0.6/6.9 MB 851.1 kB/s eta 0:00:08
+    0.6/6.9 MB 880.9 kB/s eta 0:00:08
+    0.7/6.9 MB 880.1 kB/s eta 0:00:08
+    0.7/6.9 MB 924.3 kB/s eta 0:00:07
+    0.8/6.9 MB 935.5 kB/s eta 0:00:07
+    0.8/6.9 MB 953.0 kB/s eta 0:00:07
+    0.9/6.9 MB 951.0 kB/s eta 0:00:07
+    0.9/6.9 MB 979.0 kB/s eta 0:00:07
+    1.0/6.9 MB 1.0 MB/s eta 0:00:06
+    1.1/6.9 MB 1.0 MB/s eta 0:00:06
+    1.1/6.9 MB 1.0 MB/s eta 0:00:06
+    1.2/6.9 MB 1.1 MB/s eta 0:00:06
+    1.2/6.9 MB 1.1 MB/s eta 0:00:06
+    1.3/6.9 MB 1.1 MB/s eta 0:00:06
+    1.3/6.9 MB 1.1 MB/s eta 0:00:06
+    1.4/6.9 MB 1.1 MB/s eta 0:00:06
+    1.5/6.9 MB 1.1 MB/s eta 0:00:05
+    1.5/6.9 MB 1.1 MB/s eta 0:00:05
+    1.5/6.9 MB 1.1 MB/s eta 0:00:05
+    1.6/6.9 MB 1.1 MB/s eta 0:00:05
+    1.7/6.9 MB 1.2 MB/s eta 0:00:05
+    1.7/6.9 MB 1.2 MB/s eta 0:00:05
+    1.7/6.9 MB 1.2 MB/s eta 0:00:05
+    1.7/6.9 MB 1.2 MB/s eta 0:00:05
+    1.7/6.9 MB 1.2 MB/s eta 0:00:05
+    1.7/6.9 MB 1.2 MB/s eta 0:00:05
+    1.7/6.9 MB 1.2 MB/s eta 0:00:05
+    1.7/6.9 MB 1.2 MB/s eta 0:00:05
+    1.7/6.9 MB 1.2 MB/s eta 0:00:05
+    1.7/6.9 MB 1.2 MB/s eta 0:00:05
+    1.7/6.9 MB 1.2 MB/s eta 0:00:05
+    1.7/6.9 MB 1.2 MB/s eta 0:00:05
+    1.7/6.9 MB 1.2 MB/s eta 0:00:05
+    2.2/6.9 MB 1.2 MB/s eta 0:00:05
+    2.2/6.9 MB 1.2 MB/s eta 0:00:05
+    2.2/6.9 MB 1.2 MB/s eta 0:00:05
+    2.2/6.9 MB 1.2 MB/s eta 0:00:05
+    2.2/6.9 MB 1.2 MB/s eta 0:00:05
+    2.2/6.9 MB 1.1 MB/s eta 0:00:05
+    2.3/6.9 MB 1.1 MB/s eta 0:00:05
+    2.3/6.9 MB 1.1 MB/s eta 0:00:05
+    2.4/6.9 MB 1.1 MB/s eta 0:00:05
+    2.4/6.9 MB 1.1 MB/s eta 0:00:05
+    2.5/6.9 MB 1.1 MB/s eta 0:00:05
+    2.5/6.9 MB 1.1 MB/s eta 0:00:05
+    2.5/6.9 MB 1.1 MB/s eta 0:00:05
+    2.5/6.9 MB 1.1 MB/s eta 0:00:05
+    2.5/6.9 MB 1.1 MB/s eta 0:00:05
+    2.5/6.9 MB 1.1 MB/s eta 0:00:05
+    2.6/6.9 MB 1.1 MB/s eta 0:00:05
+    2.6/6.9 MB 1.1 MB/s eta 0:00:05
+    2.6/6.9 MB 1.1 MB/s eta 0:00:05
+    2.8/6.9 MB 1.1 MB/s eta 0:00:04
+    2.8/6.9 MB 1.1 MB/s eta 0:00:04
+    2.8/6.9 MB 1.1 MB/s eta 0:00:04
+    3.1/6.9 MB 1.1 MB/s eta 0:00:04
+    3.1/6.9 MB 1.1 MB/s eta 0:00:04
+    3.1/6.9 MB 1.1 MB/s eta 0:00:04
+    3.1/6.9 MB 1.1 MB/s eta 0:00:04
+    3.1/6.9 MB 1.1 MB/s eta 0:00:04
+    3.1/6.9 MB 1.1 MB/s eta 0:00:04
+    3.2/6.9 MB 1.1 MB/s eta 0:00:04
+    3.3/6.9 MB 1.1 MB/s eta 0:00:04
+    3.3/6.9 MB 1.1 MB/s eta 0:00:04
+    3.3/6.9 MB 1.1 MB/s eta 0:00:04
+    3.3/6.9 MB 1.1 MB/s eta 0:00:04
+    3.4/6.9 MB 1.1 MB/s eta 0:00:04
+    3.4/6.9 MB 1.1 MB/s eta 0:00:04
+    3.5/6.9 MB 1.1 MB/s eta 0:00:04
+    3.5/6.9 MB 1.1 MB/s eta 0:00:04
+    3.5/6.9 MB 1.1 MB/s eta 0:00:04
+    3.5/6.9 MB 1.1 MB/s eta 0:00:04
+    3.5/6.9 MB 1.1 MB/s eta 0:00:04
+    3.6/6.9 MB 1.1 MB/s eta 0:00:04
+    3.6/6.9 MB 1.1 MB/s eta 0:00:04
+    3.7/6.9 MB 1.1 MB/s eta 0:00:04
+    3.7/6.9 MB 1.1 MB/s eta 0:00:04
+    3.7/6.9 MB 1.1 MB/s eta 0:00:04
+    3.8/6.9 MB 1.1 MB/s eta 0:00:03
+    3.8/6.9 MB 1.1 MB/s eta 0:00:03
+    3.8/6.9 MB 1.1 MB/s eta 0:00:03
+    3.9/6.9 MB 1.1 MB/s eta 0:00:03
+    3.9/6.9 MB 1.1 MB/s eta 0:00:03
+    3.9/6.9 MB 1.1 MB/s eta 0:00:03
+    4.0/6.9 MB 1.1 MB/s eta 0:00:03
+    4.0/6.9 MB 1.1 MB/s eta 0:00:03
+    4.0/6.9 MB 1.1 MB/s eta 0:00:03
+    4.0/6.9 MB 1.1 MB/s eta 0:00:03
+    4.0/6.9 MB 1.1 MB/s eta 0:00:03
+    4.0/6.9 MB 1.1 MB/s eta 0:00:03
+    4.1/6.9 MB 1.0 MB/s eta 0:00:03
+    4.2/6.9 MB 1.0 MB/s eta 0:00:03
+    4.2/6.9 MB 1.0 MB/s eta 0:00:03
+    4.2/6.9 MB 1.0 MB/s eta 0:00:03
+    4.2/6.9 MB 1.0 MB/s eta 0:00:03
+    4.2/6.9 MB 1.0 MB/s eta 0:00:03
+    4.2/6.9 MB 1.0 MB/s eta 0:00:03
+    4.2/6.9 MB 1.0 MB/s eta 0:00:03
+    4.2/6.9 MB 1.0 MB/s eta 0:00:03
+    4.4/6.9 MB 1.0 MB/s eta 0:00:03
+    4.4/6.9 MB 1.0 MB/s eta 0:00:03
+    4.4/6.9 MB 1.0 MB/s eta 0:00:03
+    4.4/6.9 MB 998.7 kB/s eta 0:00:03
+    4.4/6.9 MB 998.7 kB/s eta 0:00:03
+    4.4/6.9 MB 990.6 kB/s eta 0:00:03
+    4.4/6.9 MB 984.3 kB/s eta 0:00:03
+    4.5/6.9 MB 980.5 kB/s eta 0:00:03
+    4.5/6.9 MB 979.8 kB/s eta 0:00:03
+    4.5/6.9 MB 975.3 kB/s eta 0:00:03
+    4.5/6.9 MB 973.9 kB/s eta 0:00:03
+    4.5/6.9 MB 968.1 kB/s eta 0:00:03
+    4.5/6.9 MB 963.7 kB/s eta 0:00:03
+    4.6/6.9 MB 960.4 kB/s eta 0:00:03
+    4.6/6.9 MB 958.3 kB/s eta 0:00:03
+    4.6/6.9 MB 956.4 kB/s eta 0:00:03
+    4.6/6.9 MB 956.4 kB/s eta 0:00:03
+    4.6/6.9 MB 956.4 kB/s eta 0:00:03
+    4.6/6.9 MB 956.4 kB/s eta 0:00:03
+    4.6/6.9 MB 956.4 kB/s eta 0:00:03
+    4.6/6.9 MB 956.4 kB/s eta 0:00:03
+    4.7/6.9 MB 935.1 kB/s eta 0:00:03
+    4.7/6.9 MB 930.8 kB/s eta 0:00:03
+    4.7/6.9 MB 926.4 kB/s eta 0:00:03
+    4.8/6.9 MB 920.8 kB/s eta 0:00:03
+    4.8/6.9 MB 920.8 kB/s eta 0:00:03
+    4.8/6.9 MB 920.8 kB/s eta 0:00:03
+    4.8/6.9 MB 920.8 kB/s eta 0:00:03
+    4.8/6.9 MB 920.8 kB/s eta 0:00:03
+    4.8/6.9 MB 900.6 kB/s eta 0:00:03
+    4.8/6.9 MB 900.6 kB/s eta 0:00:03
+    4.8/6.9 MB 894.8 kB/s eta 0:00:03
+    4.8/6.9 MB 894.8 kB/s eta 0:00:03
+    4.9/6.9 MB 885.7 kB/s eta 0:00:03
+    4.9/6.9 MB 880.2 kB/s eta 0:00:03
+    4.9/6.9 MB 880.2 kB/s eta 0:00:03
+    4.9/6.9 MB 880.2 kB/s eta 0:00:03
+    4.9/6.9 MB 880.2 kB/s eta 0:00:03
+    4.9/6.9 MB 880.2 kB/s eta 0:00:03
+    4.9/6.9 MB 880.2 kB/s eta 0:00:03
+    4.9/6.9 MB 858.3 kB/s eta 0:00:03
+    4.9/6.9 MB 858.3 kB/s eta 0:00:03
+    4.9/6.9 MB 849.6 kB/s eta 0:00:03
+    4.9/6.9 MB 849.6 kB/s eta 0:00:03
+    4.9/6.9 MB 849.6 kB/s eta 0:00:03
+    5.0/6.9 MB 837.9 kB/s eta 0:00:03
+    5.0/6.9 MB 833.8 kB/s eta 0:00:03
+    5.0/6.9 MB 833.8 kB/s eta 0:00:03
+    5.0/6.9 MB 833.8 kB/s eta 0:00:03
+    5.0/6.9 MB 821.3 kB/s eta 0:00:03
+    5.0/6.9 MB 821.3 kB/s eta 0:00:03
+    5.0/6.9 MB 815.5 kB/s eta 0:00:03
+    5.0/6.9 MB 815.5 kB/s eta 0:00:03
+    5.0/6.9 MB 806.5 kB/s eta 0:00:03
+    5.0/6.9 MB 806.5 kB/s eta 0:00:03
+    5.0/6.9 MB 800.8 kB/s eta 0:00:03
+    5.0/6.9 MB 800.8 kB/s eta 0:00:03
+    5.0/6.9 MB 800.8 kB/s eta 0:00:03
+    5.1/6.9 MB 792.4 kB/s eta 0:00:03
+    5.1/6.9 MB 792.4 kB/s eta 0:00:03
+    5.1/6.9 MB 786.1 kB/s eta 0:00:03
+    5.1/6.9 MB 786.1 kB/s eta 0:00:03
+    5.1/6.9 MB 779.6 kB/s eta 0:00:03
+    5.1/6.9 MB 779.6 kB/s eta 0:00:03
+    5.1/6.9 MB 772.5 kB/s eta 0:00:03
+    5.1/6.9 MB 770.2 kB/s eta 0:00:03
+    5.1/6.9 MB 770.2 kB/s eta 0:00:03
+    5.1/6.9 MB 763.3 kB/s eta 0:00:03
+    5.1/6.9 MB 763.3 kB/s eta 0:00:03
+    5.2/6.9 MB 757.3 kB/s eta 0:00:03
+    5.2/6.9 MB 757.3 kB/s eta 0:00:03
+    5.2/6.9 MB 751.9 kB/s eta 0:00:03
+    5.2/6.9 MB 751.9 kB/s eta 0:00:03
+    5.2/6.9 MB 744.3 kB/s eta 0:00:03
+    5.2/6.9 MB 744.3 kB/s eta 0:00:03
+    5.2/6.9 MB 741.2 kB/s eta 0:00:03
+    5.2/6.9 MB 741.2 kB/s eta 0:00:03
+    5.2/6.9 MB 735.7 kB/s eta 0:00:03
+    5.2/6.9 MB 735.7 kB/s eta 0:00:03
+    5.2/6.9 MB 730.5 kB/s eta 0:00:03
+    5.2/6.9 MB 730.5 kB/s eta 0:00:03
+    5.3/6.9 MB 725.1 kB/s eta 0:00:03
+    5.3/6.9 MB 725.1 kB/s eta 0:00:03
+    5.3/6.9 MB 721.5 kB/s eta 0:00:03
+    5.3/6.9 MB 721.5 kB/s eta 0:00:03
+    5.3/6.9 MB 716.5 kB/s eta 0:00:03
+    5.3/6.9 MB 716.5 kB/s eta 0:00:03
+    5.3/6.9 MB 711.9 kB/s eta 0:00:03
+    5.3/6.9 MB 710.4 kB/s eta 0:00:03
+    5.3/6.9 MB 710.4 kB/s eta 0:00:03
+    5.3/6.9 MB 710.4 kB/s eta 0:00:03
+    5.3/6.9 MB 710.4 kB/s eta 0:00:03
+    5.3/6.9 MB 710.4 kB/s eta 0:00:03
+    5.3/6.9 MB 710.4 kB/s eta 0:00:03
+    5.3/6.9 MB 692.0 kB/s eta 0:00:03
+    5.4/6.9 MB 693.1 kB/s eta 0:00:03
+    5.4/6.9 MB 693.1 kB/s eta 0:00:03
+    5.4/6.9 MB 689.1 kB/s eta 0:00:03
+    5.4/6.9 MB 689.1 kB/s eta 0:00:03
+    5.4/6.9 MB 689.1 kB/s eta 0:00:03
+    5.4/6.9 MB 681.0 kB/s eta 0:00:03
+    5.4/6.9 MB 681.0 kB/s eta 0:00:03
+    5.4/6.9 MB 675.0 kB/s eta 0:00:03
+    5.4/6.9 MB 675.0 kB/s eta 0:00:03
+    5.4/6.9 MB 675.0 kB/s eta 0:00:03
+    5.4/6.9 MB 668.5 kB/s eta 0:00:03
+    5.4/6.9 MB 668.5 kB/s eta 0:00:03
+    5.4/6.9 MB 668.5 kB/s eta 0:00:03
+    5.4/6.9 MB 662.5 kB/s eta 0:00:03
+    5.4/6.9 MB 662.5 kB/s eta 0:00:03
+    5.5/6.9 MB 658.7 kB/s eta 0:00:03
+    5.5/6.9 MB 658.7 kB/s eta 0:00:03
+    5.5/6.9 MB 658.7 kB/s eta 0:00:03
+    5.5/6.9 MB 653.7 kB/s eta 0:00:03
+    5.5/6.9 MB 653.7 kB/s eta 0:00:03
+    5.5/6.9 MB 648.6 kB/s eta 0:00:03
+    5.5/6.9 MB 648.6 kB/s eta 0:00:03
+    5.5/6.9 MB 645.1 kB/s eta 0:00:03
+    5.5/6.9 MB 645.1 kB/s eta 0:00:03
+    5.5/6.9 MB 640.9 kB/s eta 0:00:03
+    5.5/6.9 MB 640.9 kB/s eta 0:00:03
+    5.5/6.9 MB 637.4 kB/s eta 0:00:03
+    5.5/6.9 MB 637.4 kB/s eta 0:00:03
+    5.6/6.9 MB 633.4 kB/s eta 0:00:03
+    5.6/6.9 MB 633.4 kB/s eta 0:00:03
+    5.6/6.9 MB 630.4 kB/s eta 0:00:03
+    5.6/6.9 MB 630.4 kB/s eta 0:00:03
+    5.6/6.9 MB 626.2 kB/s eta 0:00:03
+    5.6/6.9 MB 626.2 kB/s eta 0:00:03
+    5.6/6.9 MB 622.5 kB/s eta 0:00:03
+    5.6/6.9 MB 622.5 kB/s eta 0:00:03
+    5.6/6.9 MB 619.3 kB/s eta 0:00:03
+    5.6/6.9 MB 619.3 kB/s eta 0:00:03
+    5.6/6.9 MB 617.8 kB/s eta 0:00:03
+    5.6/6.9 MB 617.8 kB/s eta 0:00:03
+    5.7/6.9 MB 612.8 kB/s eta 0:00:03
+    5.7/6.9 MB 612.8 kB/s eta 0:00:03
+    5.7/6.9 MB 610.9 kB/s eta 0:00:03
+    5.7/6.9 MB 608.5 kB/s eta 0:00:03
+    5.7/6.9 MB 608.5 kB/s eta 0:00:03
+    5.7/6.9 MB 608.5 kB/s eta 0:00:03
+    5.7/6.9 MB 605.2 kB/s eta 0:00:03
+    5.7/6.9 MB 605.2 kB/s eta 0:00:03
+    5.7/6.9 MB 603.1 kB/s eta 0:00:03
+    5.7/6.9 MB 599.9 kB/s eta 0:00:03
+    5.7/6.9 MB 599.9 kB/s eta 0:00:03
+    5.7/6.9 MB 599.9 kB/s eta 0:00:03
+    5.8/6.9 MB 597.0 kB/s eta 0:00:02
+    5.8/6.9 MB 597.0 kB/s eta 0:00:02
+    5.8/6.9 MB 593.1 kB/s eta 0:00:02
+    5.8/6.9 MB 592.1 kB/s eta 0:00:02
+    5.8/6.9 MB 592.1 kB/s eta 0:00:02
+    5.8/6.9 MB 590.1 kB/s eta 0:00:02
+    5.8/6.9 MB 590.1 kB/s eta 0:00:02
+    5.8/6.9 MB 587.5 kB/s eta 0:00:02
+    5.8/6.9 MB 587.5 kB/s eta 0:00:02
+    5.8/6.9 MB 585.0 kB/s eta 0:00:02
+    5.8/6.9 MB 585.0 kB/s eta 0:00:02
+    5.8/6.9 MB 581.7 kB/s eta 0:00:02
+    5.8/6.9 MB 581.7 kB/s eta 0:00:02
+    5.9/6.9 MB 579.8 kB/s eta 0:00:02
+    5.9/6.9 MB 579.8 kB/s eta 0:00:02
+    5.9/6.9 MB 577.4 kB/s eta 0:00:02
+    5.9/6.9 MB 576.1 kB/s eta 0:00:02
+    5.9/6.9 MB 576.1 kB/s eta 0:00:02
+    5.9/6.9 MB 574.0 kB/s eta 0:00:02
+    5.9/6.9 MB 572.3 kB/s eta 0:00:02
+    5.9/6.9 MB 572.3 kB/s eta 0:00:02
+    5.9/6.9 MB 572.3 kB/s eta 0:00:02
+    5.9/6.9 MB 569.8 kB/s eta 0:00:02
+    6.0/6.9 MB 567.4 kB/s eta 0:00:02
+    6.0/6.9 MB 567.4 kB/s eta 0:00:02
+    6.0/6.9 MB 567.4 kB/s eta 0:00:02
+    6.0/6.9 MB 564.0 kB/s eta 0:00:02
+    6.0/6.9 MB 562.7 kB/s eta 0:00:02
+    6.0/6.9 MB 562.7 kB/s eta 0:00:02
+    6.0/6.9 MB 562.7 kB/s eta 0:00:02
+    6.0/6.9 MB 559.6 kB/s eta 0:00:02
+    6.0/6.9 MB 558.5 kB/s eta 0:00:02
+    6.0/6.9 MB 558.5 kB/s eta 0:00:02
+    6.0/6.9 MB 556.6 kB/s eta 0:00:02
+    6.0/6.9 MB 556.6 kB/s eta 0:00:02
+    6.1/6.9 MB 554.3 kB/s eta 0:00:02
+    6.1/6.9 MB 554.3 kB/s eta 0:00:02
+    6.1/6.9 MB 552.1 kB/s eta 0:00:02
+    6.1/6.9 MB 552.1 kB/s eta 0:00:02
+    6.1/6.9 MB 549.5 kB/s eta 0:00:02
+    6.1/6.9 MB 549.5 kB/s eta 0:00:02
+    6.1/6.9 MB 549.1 kB/s eta 0:00:02
+    6.1/6.9 MB 549.1 kB/s eta 0:00:02
+    6.1/6.9 MB 546.0 kB/s eta 0:00:02
+    6.1/6.9 MB 546.0 kB/s eta 0:00:02
+    6.1/6.9 MB 544.1 kB/s eta 0:00:02
+    6.2/6.9 MB 543.2 kB/s eta 0:00:02
+    6.2/6.9 MB 543.2 kB/s eta 0:00:02
+    6.2/6.9 MB 541.6 kB/s eta 0:00:02
+    6.2/6.9 MB 541.6 kB/s eta 0:00:02
+    6.2/6.9 MB 540.5 kB/s eta 0:00:02
+    6.2/6.9 MB 540.5 kB/s eta 0:00:02
+    6.2/6.9 MB 538.0 kB/s eta 0:00:02
+    6.2/6.9 MB 536.8 kB/s eta 0:00:02
+    6.2/6.9 MB 536.8 kB/s eta 0:00:02
+    6.2/6.9 MB 535.6 kB/s eta 0:00:02
+    6.2/6.9 MB 535.6 kB/s eta 0:00:02
+    6.2/6.9 MB 535.6 kB/s eta 0:00:02
+    6.2/6.9 MB 535.6 kB/s eta 0:00:02
+    6.2/6.9 MB 535.6 kB/s eta 0:00:02
+    6.2/6.9 MB 535.6 kB/s eta 0:00:02
+    6.3/6.9 MB 529.0 kB/s eta 0:00:02
+    6.3/6.9 MB 529.0 kB/s eta 0:00:02
+    6.3/6.9 MB 528.5 kB/s eta 0:00:02
+    6.3/6.9 MB 528.5 kB/s eta 0:00:02
+    6.3/6.9 MB 525.8 kB/s eta 0:00:02
+    6.3/6.9 MB 525.8 kB/s eta 0:00:02
+    6.3/6.9 MB 524.0 kB/s eta 0:00:02
+    6.3/6.9 MB 524.0 kB/s eta 0:00:02
+    6.3/6.9 MB 524.0 kB/s eta 0:00:02
+    6.4/6.9 MB 520.7 kB/s eta 0:00:02
+    6.4/6.9 MB 519.5 kB/s eta 0:00:02
+    6.4/6.9 MB 519.5 kB/s eta 0:00:02
+    6.4/6.9 MB 519.5 kB/s eta 0:00:02
+    6.4/6.9 MB 516.9 kB/s eta 0:00:02
+    6.4/6.9 MB 516.9 kB/s eta 0:00:02
+    6.4/6.9 MB 514.5 kB/s eta 0:00:02
+    6.4/6.9 MB 514.5 kB/s eta 0:00:02
+    6.4/6.9 MB 513.4 kB/s eta 0:00:02
+    6.4/6.9 MB 513.4 kB/s eta 0:00:02
+    6.4/6.9 MB 513.4 kB/s eta 0:00:02
+    6.4/6.9 MB 511.0 kB/s eta 0:00:01
+    6.5/6.9 MB 509.9 kB/s eta 0:00:01
+    6.5/6.9 MB 509.9 kB/s eta 0:00:01
+    6.5/6.9 MB 509.9 kB/s eta 0:00:01
+    6.5/6.9 MB 507.7 kB/s eta 0:00:01
+    6.5/6.9 MB 506.2 kB/s eta 0:00:01
+    6.5/6.9 MB 506.2 kB/s eta 0:00:01
+    6.5/6.9 MB 505.4 kB/s eta 0:00:01
+    6.5/6.9 MB 505.4 kB/s eta 0:00:01
+    6.5/6.9 MB 504.1 kB/s eta 0:00:01
+    6.5/6.9 MB 504.1 kB/s eta 0:00:01
+    6.5/6.9 MB 501.8 kB/s eta 0:00:01
+    6.5/6.9 MB 501.8 kB/s eta 0:00:01
+    6.6/6.9 MB 500.6 kB/s eta 0:00:01
+    6.6/6.9 MB 499.7 kB/s eta 0:00:01
+    6.6/6.9 MB 499.7 kB/s eta 0:00:01
+    6.6/6.9 MB 499.7 kB/s eta 0:00:01
+    6.6/6.9 MB 498.1 kB/s eta 0:00:01
+    6.6/6.9 MB 497.3 kB/s eta 0:00:01
+    6.6/6.9 MB 497.3 kB/s eta 0:00:01
+    6.6/6.9 MB 495.9 kB/s eta 0:00:01
+    6.6/6.9 MB 495.9 kB/s eta 0:00:01
+    6.6/6.9 MB 494.8 kB/s eta 0:00:01
+    6.6/6.9 MB 494.8 kB/s eta 0:00:01
+    6.6/6.9 MB 492.9 kB/s eta 0:00:01
+    6.7/6.9 MB 492.7 kB/s eta 0:00:01
+    6.7/6.9 MB 492.4 kB/s eta 0:00:01
+    6.7/6.9 MB 492.4 kB/s eta 0:00:01
+    6.7/6.9 MB 490.7 kB/s eta 0:00:01
+    6.7/6.9 MB 490.7 kB/s eta 0:00:01
+    6.7/6.9 MB 489.5 kB/s eta 0:00:01
+    6.7/6.9 MB 489.5 kB/s eta 0:00:01
+    6.7/6.9 MB 488.1 kB/s eta 0:00:01
+    6.7/6.9 MB 488.1 kB/s eta 0:00:01
+    6.7/6.9 MB 488.1 kB/s eta 0:00:01
+    6.8/6.9 MB 487.2 kB/s eta 0:00:01
+    6.8/6.9 MB 487.2 kB/s eta 0:00:01
+    6.8/6.9 MB 485.9 kB/s eta 0:00:01
+    6.8/6.9 MB 485.9 kB/s eta 0:00:01
+    6.8/6.9 MB 484.2 kB/s eta 0:00:01
+    6.8/6.9 MB 484.2 kB/s eta 0:00:01
+    6.8/6.9 MB 483.2 kB/s eta 0:00:01
+    6.8/6.9 MB 483.0 kB/s eta 0:00:01
+    6.8/6.9 MB 483.0 kB/s eta 0:00:01
+    6.9/6.9 MB 481.3 kB/s eta 0:00:01
+    6.9/6.9 MB 481.2 kB/s eta 0:00:01
+    6.9/6.9 MB 481.2 kB/s eta 0:00:01
+    6.9/6.9 MB 479.9 kB/s eta 0:00:01
+    6.9/6.9 MB 479.9 kB/s eta 0:00:01
+    6.9/6.9 MB 478.4 kB/s eta 0:00:01
+    6.9/6.9 MB 478.4 kB/s eta 0:00:01
+    6.9/6.9 MB 478.2 kB/s eta 0:00:01
+    6.9/6.9 MB 478.2 kB/s eta 0:00:01
+    6.9/6.9 MB 478.2 kB/s eta 0:00:01
+    6.9/6.9 MB 475.7 kB/s eta 0:00:01
+    6.9/6.9 MB 475.1 kB/s eta 0:00:00
+Installing collected packages: Pillow
+Successfully installed Pillow-12.3.0
+Command 'python' not found, did you mean:
+  command 'python3' from deb python3
+  command 'python' from deb python-is-python3
+Command 'python' not found, did you mean:
+  command 'python3' from deb python3
+  command 'python' from deb python-is-python3
+{
+  "checks": [
+    {
+      "file": "audio_reference.wav",
+      "match": true,
+      "expected_sha256": "d72ba7c99418eacd46100c64326498f0e2161d60f0ea9d9cb9b319823dfad162",
+      "actual_sha256": "d72ba7c99418eacd46100c64326498f0e2161d60f0ea9d9cb9b319823dfad162"
+    },
+    {
+      "file": "audio_spliced.wav",
+      "match": true,
+      "expected_sha256": "48fe4613c9a6811b25a3eef73dda6f54e820eb698aff98616dd4bc11eaedb94f",
+      "actual_sha256": "48fe4613c9a6811b25a3eef73dda6f54e820eb698aff98616dd4bc11eaedb94f"
+    },
+    {
+      "file": "image_benign_adjustment.png",
+      "match": true,
+      "expected_sha256": "d1475eb4824d0246e215e2d96945c75c7908e89c983612e84f85058e845d1a52",
+      "actual_sha256": "d1475eb4824d0246e215e2d96945c75c7908e89c983612e84f85058e845d1a52"
+    },
+    {
+      "file": "image_clean_recompressed.jpg",
+      "match": true,
+      "expected_sha256": "104822e55416a4c9a4d33a0c4a32a50810464f134b45cb167a27211043279424",
+      "actual_sha256": "104822e55416a4c9a4d33a0c4a32a50810464f134b45cb167a27211043279424"
+    },
+    {
+      "file": "image_edited.png",
+      "match": true,
+      "expected_sha256": "e5bde3b4868d9d9d0a527b472fda45b8bddc6a159860ea7da73ade6dc9954b41",
+paul-in-defense@Ubuntu:~/AICS204$ cat results/provenance_check.json | head -30
+source ~/AICS204/.venv/bin/activate 2>/dev/null || (python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt)
+python labtools/hash_inventory.py
+
+3
+
+Evidence inventory: results/hash_inventory.csv files: 9
+paul-in-defense@Ubuntu:~/AICS204$ cat results/provenance_check.json | head -30
+source ~/AICS204/.venv/bin/activate 2>/dev/null || (python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt)
+python labtools/hash_inventory.py
+
+3
+
+Hash verification PASSED 9 records
+paul-in-defense@Ubuntu:~/AICS204$ cat results/provenance_check.json | head -30
+source ~/AICS204/.venv/bin/activate 2>/dev/null || (python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt)
+python labtools/hash_inventory.py
+
+cat results/provenance_check.json | head -30
+
+{
+  "checks": [
+    {
+      "file": "audio_reference.wav",
+      "match": true,
+      "expected_sha256": "d72ba7c99418eacd46100c64326498f0e2161d60f0ea9d9cb9b319823dfad162",
+      "actual_sha256": "d72ba7c99418eacd46100c64326498f0e2161d60f0ea9d9cb9b319823dfad162"
+    },
+    {
+      "file": "audio_spliced.wav",
+      "match": true,
+      "expected_sha256": "48fe4613c9a6811b25a3eef73dda6f54e820eb698aff98616dd4bc11eaedb94f",
+      "actual_sha256": "48fe4613c9a6811b25a3eef73dda6f54e820eb698aff98616dd4bc11eaedb94f"
+    },
+    {
+      "file": "image_benign_adjustment.png",
+      "match": true,
+      "expected_sha256": "d1475eb4824d0246e215e2d96945c75c7908e89c983612e84f85058e845d1a52",
+      "actual_sha256": "d1475eb4824d0246e215e2d96945c75c7908e89c983612e84f85058e845d1a52"
+    },
+    {
+      "file": "image_clean_recompressed.jpg",
+      "match": true,
+      "expected_sha256": "104822e55416a4c9a4d33a0c4a32a50810464f134b45cb167a27211043279424",
+      "actual_sha256": "104822e55416a4c9a4d33a0c4a32a50810464f134b45cb167a27211043279424"
+    },
+    {
+      "file": "image_edited.png",
+      "match": true,
+      "expected_sha256": "e5bde3b4868d9d9d0a527b472fda45b8bddc6a159860ea7da73ade6dc9954b41",
+paul-in-defense@Ubuntu:~/AICS204$ ^[[200~cd ~
+
+cd: command not found
+paul-in-defense@Ubuntu:~/AICS204$ cp -r ~/AICS204 ~/AICS204_regen_copy
+
+paul-in-defense@Ubuntu:~/AICS204$ cd ~/AICS204_regen_copy
+
+paul-in-defense@Ubuntu:~/AICS204_regen_copy$ ~/AICS204/.venv/bin/python labtools/generate_casefiles.py
+
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=0.833  pts=0.833
+  size=19320
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=1.000  pts=1.000
+  size=19486
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=1.167  pts=1.167
+  size=19251
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=1.333  pts=1.333
+  size=19527
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=1.500  pts=1.500
+  size=19492
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=1.667  pts=1.667
+  size=19176
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=1.833  pts=1.833
+  size=18779
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=2.000  pts=2.000
+  size=19068
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=2.167  pts=2.167
+  size=19136
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=2.333  pts=2.333
+  size=18964
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=2.500  pts=2.500
+  size=19021
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=2.667  pts=2.667
+  size=19194
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=2.833  pts=2.833
+  size=18949
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=3.000  pts=3.000
+  size=19239
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=3.167  pts=3.167
+  size=19197
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=3.333  pts=3.333
+  size=19371
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=3.500  pts=3.500
+  size=19068
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=3.667  pts=3.667
+  size=18994
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=3.833  pts=3.833
+  size=19334
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=4.000  pts=4.000
+  size=19166
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=4.167  pts=4.167
+  size=19225
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=4.333  pts=4.333
+  size=19397
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=4.500  pts=4.500
+  size=19152
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=4.667  pts=4.667
+  size=19429
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=4.833  pts=4.833
+  size=19397
+frame=   26 fps=0.0 q=0.0 10000000000000000000000000000000size=       0kB time=00:00:00.00 bitrate=N/A speed=   0x    
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=5.000  pts=5.000
+  size=19435
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=5.167  pts=5.167
+  size=19134
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=5.333  pts=5.333
+  size=19331
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+[image2 @ 0x59bc45cb79c0] Opening '/home/paul-in-defense/AICS204_regen_copy/casefiles/frames/frame_033.png' for reading
+[file @ 0x59bc45cf7d80] Setting default whitelist 'file,crypto,data'
+[AVIOContext @ 0x59bc45ccb300] Statistics: 19066 bytes read, 0 seeks
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=5.500  pts=5.500
+  size=19066
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+[image2 @ 0x59bc45cb79c0] Opening '/home/paul-in-defense/AICS204_regen_copy/casefiles/frames/frame_034.png' for reading
+[file @ 0x59bc45ccb300] Setting default whitelist 'file,crypto,data'
+[AVIOContext @ 0x59bc45cf7e00] Statistics: 19233 bytes read, 0 seeks
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=5.667  pts=5.667
+  size=19233
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+[image2 @ 0x59bc45cb79c0] Opening '/home/paul-in-defense/AICS204_regen_copy/casefiles/frames/frame_035.png' for reading
+[file @ 0x59bc45ccb340] Setting default whitelist 'file,crypto,data'
+[AVIOContext @ 0x59bc45cbf700] Statistics: 19296 bytes read, 0 seeks
+stream #0:
+  keyframe=1
+  duration=0.167
+  dts=5.833  pts=5.833
+  size=19296
+cur_dts is invalid st:0 (0) [init:1 i_done:0 finish:0] (this is harmless if it occurs once at the start per stream)
+    Last message repeated 1 times
+    Last message repeated 2 times
+    Last message repeated 3 times
+    Last message repeated 4 times
+    Last message repeated 5 times
+    Last message repeated 5 times
+[out_0_0 @ 0x59bc45d039c0] EOF on sink link out_0_0:default.
+No more output streams to write to, finishing.
+[libx264 @ 0x59bc45cea180] frame=   0 QP=8.74 NAL=3 Slice:I Poc:0   I:1500 P:0    SKIP:0    size=16624 bytes
+[libx264 @ 0x59bc45cea180] frame=   1 QP=19.59 NAL=2 Slice:P Poc:8   I:2    P:49   SKIP:1449 size=670 bytes
+[libx264 @ 0x59bc45cea180] frame=   2 QP=14.11 NAL=2 Slice:B Poc:4   I:0    P:43   SKIP:1456 size=148 bytes
+[libx264 @ 0x59bc45cea180] frame=   3 QP=14.77 NAL=0 Slice:B Poc:2   I:0    P:49   SKIP:1450 size=133 bytes
+[libx264 @ 0x59bc45cea180] frame=   4 QP=15.11 NAL=0 Slice:B Poc:6   I:0    P:8    SKIP:1491 size=117 bytes
+[libx264 @ 0x59bc45cea180] frame=   5 QP=10.43 NAL=2 Slice:P Poc:16  I:0    P:15   SKIP:1485 size=169 bytes
+[libx264 @ 0x59bc45cea180] frame=   6 QP=9.62 NAL=2 Slice:B Poc:12  I:0    P:6    SKIP:1493 size=100 bytes
+[libx264 @ 0x59bc45cea180] frame=   7 QP=15.11 NAL=0 Slice:B Poc:10  I:0    P:3    SKIP:1497 size=98 bytes
+[libx264 @ 0x59bc45cea180] frame=   8 QP=14.50 NAL=0 Slice:B Poc:14  I:1    P:3    SKIP:1495 size=101 bytes
+[libx264 @ 0x59bc45cea180] frame=   9 QP=7.76 NAL=2 Slice:P Poc:24  I:3    P:11   SKIP:1486 size=250 bytes
+[libx264 @ 0x59bc45cea180] frame=  10 QP=13.02 NAL=2 Slice:B Poc:20  I:0    P:9    SKIP:1490 size=108 bytes
+[libx264 @ 0x59bc45cea180] frame=  11 QP=15.11 NAL=0 Slice:B Poc:18  I:0    P:9    SKIP:1490 size=94 bytes
+[libx264 @ 0x59bc45cea180] frame=  12 QP=14.77 NAL=0 Slice:B Poc:22  I:0    P:7    SKIP:1492 size=97 bytes
+[libx264 @ 0x59bc45cea180] frame=  13 QP=10.01 NAL=2 Slice:P Poc:30  I:0    P:7    SKIP:1493 size=141 bytes
+[libx264 @ 0x59bc45cea180] frame=  14 QP=14.77 NAL=2 Slice:B Poc:26  I:0    P:4    SKIP:1496 size=78 bytes
+[libx264 @ 0x59bc45cea180] frame=  15 QP=15.11 NAL=0 Slice:B Poc:28  I:0    P:2    SKIP:1496 size=115 bytes
+[libx264 @ 0x59bc45cea180] frame=  16 QP=9.93 NAL=2 Slice:P Poc:38  I:0    P:3    SKIP:1497 size=139 bytes
+[libx264 @ 0x59bc45cea180] frame=  17 QP=13.84 NAL=2 Slice:B Poc:34  I:1    P:3    SKIP:1495 size=100 bytes
+[libx264 @ 0x59bc45cea180] frame=  18 QP=15.11 NAL=0 Slice:B Poc:32  I:0    P:5    SKIP:1495 size=91 bytes
+[libx264 @ 0x59bc45cea180] frame=  19 QP=15.11 NAL=0 Slice:B Poc:36  I:0    P:4    SKIP:1495 size=102 bytes
+[libx264 @ 0x59bc45cea180] frame=  20 QP=11.19 NAL=2 Slice:P Poc:46  I:1    P:4    SKIP:1495 size=246 bytes
+[libx264 @ 0x59bc45cea180] frame=  21 QP=14.11 NAL=2 Slice:B Poc:42  I:1    P:4    SKIP:1495 size=98 bytes
+[libx264 @ 0x59bc45cea180] frame=  22 QP=15.11 NAL=0 Slice:B Poc:40  I:0    P:5    SKIP:1494 size=82 bytes
+[libx264 @ 0x59bc45cea180] frame=  23 QP=15.11 NAL=0 Slice:B Poc:44  I:0    P:3    SKIP:1496 size=94 bytes
+[libx264 @ 0x59bc45cea180] frame=  24 QP=8.56 NAL=2 Slice:P Poc:54  I:1    P:3    SKIP:1496 size=121 bytes
+[libx264 @ 0x59bc45cea180] frame=  25 QP=13.50 NAL=2 Slice:B Poc:50  I:0    P:4    SKIP:1495 size=105 bytes
+[libx264 @ 0x59bc45cea180] frame=  26 QP=15.11 NAL=0 Slice:B Poc:48  I:0    P:3    SKIP:1495 size=116 bytes
+[libx264 @ 0x59bc45cea180] frame=  27 QP=15.11 NAL=0 Slice:B Poc:52  I:0    P:5    SKIP:1495 size=102 bytes
+[libx264 @ 0x59bc45cea180] frame=  28 QP=9.22 NAL=2 Slice:P Poc:62  I:2    P:4    SKIP:1494 size=247 bytes
+[libx264 @ 0x59bc45cea180] frame=  29 QP=13.16 NAL=2 Slice:B Poc:58  I:0    P:4    SKIP:1495 size=119 bytes
+[libx264 @ 0x59bc45cea180] frame=  30 QP=15.11 NAL=0 Slice:B Poc:56  I:0    P:2    SKIP:1497 size=94 bytes
+[libx264 @ 0x59bc45cea180] frame=  31 QP=15.11 NAL=0 Slice:B Poc:60  I:0    P:4    SKIP:1495 size=80 bytes
+[libx264 @ 0x59bc45cea180] frame=  32 QP=15.11 NAL=2 Slice:P Poc:70  I:0    P:2    SKIP:1498 size=117 bytes
+[libx264 @ 0x59bc45cea180] frame=  33 QP=14.11 NAL=2 Slice:B Poc:66  I:0    P:3    SKIP:1497 size=98 bytes
+[libx264 @ 0x59bc45cea180] frame=  34 QP=15.11 NAL=0 Slice:B Poc:64  I:0    P:3    SKIP:1497 size=89 bytes
+[libx264 @ 0x59bc45cea180] frame=  35 QP=15.11 NAL=0 Slice:B Poc:68  I:0    P:1    SKIP:1497 size=107 bytes
+Not writing 'clli' atom. No content light level info.
+Not writing 'mdcv' atom. Missing mastering metadata.
+frame=   36 fps=0.0 q=-1.0 L10000000000000000000000000000000size=      23kB time=00:00:05.50 bitrate=  34.0kbits/s speed=6.68x    
+video:22kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 5.720627%
+Input file #0 (/home/paul-in-defense/AICS204_regen_copy/casefiles/frames/frame_%03d.png):
+  Input stream #0:0 (video): 36 packets read (692157 bytes); 36 frames decoded; 
+  Total: 36 packets (692157 bytes) demuxed
+Output file #0 (/home/paul-in-defense/AICS204_regen_copy/casefiles/video_reference.mp4):
+  Output stream #0:0 (video): 36 frames encoded; 36 packets muxed (22078 bytes); 
+  Total: 36 packets (22078 bytes) muxed
+36 frames successfully decoded, 0 decoding errors
+[AVIOContext @ 0x59bc45cd1680] Statistics: 2 seeks, 4 writeouts
+[libx264 @ 0x59bc45cea180] frame I:1     Avg QP: 8.74  size: 16624
+[libx264 @ 0x59bc45cea180] frame P:9     Avg QP:11.31  size:   233
+[libx264 @ 0x59bc45cea180] frame B:26    Avg QP:14.46  size:   103
+[libx264 @ 0x59bc45cea180] consecutive B-frames:  2.8%  0.0%  8.3% 88.9%
+[libx264 @ 0x59bc45cea180] mb I  I16..4: 79.8%  4.2% 16.0%
+[libx264 @ 0x59bc45cea180] mb P  I16..4:  0.0%  0.0%  0.1%  P16..4:  0.6%  0.1%  0.0%  0.0%  0.0%    skip:99.2%
+[libx264 @ 0x59bc45cea180] mb B  I16..4:  0.0%  0.0%  0.0%  B16..8:  0.5%  0.0%  0.1%  direct: 0.0%  skip:99.4%  L0:32.9% L1:63.9% BI: 3.2%
+[libx264 @ 0x59bc45cea180] 8x8 transform intra:4.3% inter:2.7%
+[libx264 @ 0x59bc45cea180] coded y,uvDC,uvAC intra: 9.3% 19.0% 17.5% inter: 0.1% 0.1% 0.0%
+[libx264 @ 0x59bc45cea180] i16 v,h,dc,p: 77% 19%  4%  0%
+[libx264 @ 0x59bc45cea180] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 58%  0% 42%  0%  0%  0%  0%  0%  0%
+[libx264 @ 0x59bc45cea180] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 31% 28% 25%  2%  3%  4%  3%  3%  2%
+[libx264 @ 0x59bc45cea180] i8c dc,h,v,p: 51% 28% 20%  1%
+[libx264 @ 0x59bc45cea180] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 0x59bc45cea180] ref P L0: 78.6%  0.8% 13.3%  7.4%
+[libx264 @ 0x59bc45cea180] ref B L0: 66.6% 24.5%  8.9%
+[libx264 @ 0x59bc45cea180] ref B L1: 88.3% 11.7%
+[libx264 @ 0x59bc45cea180] kb/s:28.52
+Generated 9 casefiles in /home/paul-in-defense/AICS204_regen_copy/casefiles
+paul-in-defense@Ubuntu:~/AICS204_regen_copy$ um casefiles/* 2>/dev/null | sort > ~/AICS204_evidence/logs/regen_hashes.txt
+
+paul-in-defense@Ubuntu:~/AICS204_regen_copy$ sort ~/baseline_hashes.txt | diff - ~/AICS204_evidence/logs/regen_hashes.txt~
+
+diff: /home/paul-in-defense/AICS204_evidence/logs/regen_hashes.txt~: No such file or directory
+paul-in-defense@Ubuntu:~/AICS204_regen_copy$ sha256sum casefiles/* 2>/dev/null | sort > ~/AICS204_evidence/logs/regen_hashes.txt
+
+sort ~/baseline_hashes.txt | diff - ~/AICS204sha256sum casefiles/* 2>/dev/null | sort > ~/AICS204_evidence/logs/regen_hashes.txt
+
+sort ~/baseline_hashes.txt | diff - ~/AICS204_evidence/logs/regen_hashes.txt
+
+0a1
+> 02c5dac3176c21baf9701751b5cdcedf2b47fa9b08bea5bbf2006f176ca4e728  casefiles/video_temporal_edit.mp4
+2c3,4
+< 2baa0764d43d5986db32ed5d9d41d3c90fb972210226450480af63fd31762ebe  casefiles/video_reference.mp4
+---
+> 138b1e5ae480ea1e07d8aea16bcfa0ec18a90d4381d52b8fe5043b0a198abb92  casefiles/training_manifest.json
+> 1ce08d39ec94649c96cf2a8912b8c809dcefc0e2ee7715af0a7c55b847fb8a54  casefiles/video_reference.mp4
+4,5d5
+< 5586ab268c6aa450cbf88c38a6837abe3f2649ee3b024e6e42cac2202744fa15  casefiles/training_manifest.json
+< 68a9d3d5852823f3726af9d61b6df01a3007bb090554160ec510003a487317a6  casefiles/video_temporal_edit.mp4
+paul-in-defense@Ubuntu:~/AICS204_regen_copy$ clear
+
+paul-in-defense@Ubuntu:~/AICS204_regen_copy$ cd ~/AICS204
+
+source .venv/bin/activate
+
+python labtools/status_server.py
+paul-in-defense@Ubuntu:~/AICS204_regen_copy$ cd ~/AICS204
+
+source .venv/bin/activate
+
+python labtools/status_server.py
+
+Status endpoint bound to 127.0.0.1:8765 - SSH tunnel required for remote view
+127.0.0.1 - - [07/Dec/2026 05:10:13] "GET /health HTTP/1.1" 200 -
+^CTraceback (most recent call last):
+  File "/home/paul-in-defense/AICS204/labtools/status_server.py", line 13, in <module>
+    HTTPServer(('127.0.0.1',8765),Handler).serve_forever()
+  File "/usr/lib/python3.12/socketserver.py", line 235, in serve_forever
+    ready = selector.select(poll_interval)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/selectors.py", line 415, in select
+    fd_event_list = self._selector.poll(timeout)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ clear
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat results/hash_inventory.csv
+
+relative_path,sha256,bytes
+
+audio_reference.wav,d72ba7c99418eacd46100c64326498f0e2161d60f0ea9d9cb9b319823dfad162,96044
+
+audio_spliced.wav,48fe4613c9a6811b25a3eef73dda6f54e820eb698aff98616dd4bc11eaedb94f,96044
+
+image_benign_adjustment.png,d1475eb4824d0246e215e2d96945c75c7908e89c983612e84f85058e845d1a52,17258
+
+image_clean_recompressed.jpg,104822e55416a4c9a4d33a0c4a32a50810464f134b45cb167a27211043279424,36272
+
+image_edited.png,e5bde3b4868d9d9d0a527b472fda45b8bddc6a159860ea7da73ade6dc9954b41,22443
+
+image_reference.png,746d8a6050aa4d0a9d7c7e8261fccef18e54e91b4406057ec3bd137bb84f4189,17489
+
+synthetic_detector_scores.csv,ebfc544f745c2a511f430ae720f35fc3d1a44d4365e517b97e5a79252c7e8c74,463
+
+video_reference.mp4,2baa0764d43d5986db32ed5d9d41d3c90fb972210226450480af63fd31762ebe,23360
+
+video_temporal_edit.mp4,68a9d3d5852823f3726af9d61b6df01a3007bb090554160ec510003a487317a6,23126
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody.csv
+
+Case_ID,Evidence_ID,Date_Time_WAT,Handled_By,Action,From_Location,To_Location,SHA256,Remarks
+AICS204-CASE01,E01,,,,,,,
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cd ~/AICS204
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ clear
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat results/hash_inventory.csv
+
+relative_path,sha256,bytes
+
+audio_reference.wav,d72ba7c99418eacd46100c64326498f0e2161d60f0ea9d9cb9b319823dfad162,96044
+
+audio_spliced.wav,48fe4613c9a6811b25a3eef73dda6f54e820eb698aff98616dd4bc11eaedb94f,96044
+
+image_benign_adjustment.png,d1475eb4824d0246e215e2d96945c75c7908e89c983612e84f85058e845d1a52,17258
+
+image_clean_recompressed.jpg,104822e55416a4c9a4d33a0c4a32a50810464f134b45cb167a27211043279424,36272
+
+image_edited.png,e5bde3b4868d9d9d0a527b472fda45b8bddc6a159860ea7da73ade6dc9954b41,22443
+
+image_reference.png,746d8a6050aa4d0a9d7c7e8261fccef18e54e91b4406057ec3bd137bb84f4189,17489
+
+synthetic_detector_scores.csv,ebfc544f745c2a511f430ae720f35fc3d1a44d4365e517b97e5a79252c7e8c74,463
+
+video_reference.mp4,2baa0764d43d5986db32ed5d9d41d3c90fb972210226450480af63fd31762ebe,23360
+
+video_temporal_edit.mp4,68a9d3d5852823f3726af9d61b6df01a3007bb090554160ec510003a487317a6,23126
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody.csv
+
+Case_ID,Evidence_ID,Date_Time_WAT,Handled_By,Action,From_Location,To_Location,SHA256,Remarks
+AICS204-CASE01,E01,,,,,,,
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ grep training_manifest ~/baseline_hashes.txt
+grep training_manifest ~/baseline_hashes.txt
+
+5586ab268c6aa450cbf88c38a6837abe3f2649ee3b024e6e42cac2202744fa15  casefiles/training_manifest.json
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cp worksheets/Chain_of_Custody.csv worksheets/Chain_of_Custody_completed.csv
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cp worksheets/Chain_of_Custody.csv worksheets/Chain_of_Custody_completed.csv
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ nano worksheets/Chain_of_Custody_completed.csv
+nano worksheets/Chain_of_Custody_completed.csv
+
+(B==(B(B[ Reading... ](B(B[ Read 2 lines ](B(B  GNU nano 7.2               worksheets/Chain_of_Custody_completed.csv                         (B
+(B^G(B Help(B^O(B Write Out   (B^W(B Where Is    (B^K(B Cut(B^T(B Execute     (B^C(B Location
+(B^X(B Exit(B^R(B Read File   (B^\(B Replace     (B^U(B Paste(B^J(B Justify     (B^/(B Go To Line
+Case_ID,Evidence_ID,Date_Time_WAT,Handled_By,Action,From_Location,To_Location,SHA256,Remarks
+AICS204-CASE01,E01,,,,,,,
+
+>(.venv) paul-in-defense@Ubuntu:~/AICS204$ clear
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cd ~/AICS204
+
+cat > worksheets/Chain_of_Custody_completed.csv << 'EOF'
+
+Case_ID,Evidence_ID,Date_Time_WAT,Handled_By,Action,From_Location,To_Location,SHA256,Remarks
+
+AICS204-CASE01,E01,2026-12-07 ~04:19,Paul,Received lab ZIP and copied to working location,VMware shared folder (SharedFolder),Ubuntu VM ~/casefiles_original.zip,73caa4f1c5e301cdb1a327ef2c0e2d2bf5028fcc200666fce9345d13a9800561,Original left in shared folder unchanged
+
+AICS204-CASE01,E01,2026-12-07 ~04:25,Paul,Transferred by scp with key-based SSH for integrity check,Ubuntu VM 192.168.138.128,Kali workstation 192.168.138.129,73caa4f1c5e301cdb1a327ef2c0e2d2bf5028fcc200666fce9345d13a9800561,Hash matched source; test copy deleted from Kali after verification
+
+AICS204-CASE01,E01,2026-12-07 ~04:45,Paul,Extracted ZIP into working folder,Ubuntu VM ~/casefiles_original.zip,Ubuntu VM ~/AICS204,73caa4f1c5e301cdb1a327ef2c0e2d2bf5028fcc200666fce9345d13a9800561,ZIP kept unchanged
+
+AICS204-CASE01,E02,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,Ubuntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,d72ba7c99418eacd46100c64326498f0e2161d60f0ea9d9cb9b319823dfad162,audio_reference.wav; read-only
+
+AICS204-CASE01,E03,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,Ubuntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,48fe4613c9a6811b25a3eef73dda6f54e820eb698aff98616dd4bc11eaedb94f,audio_spliced.wav; read-only
+
+AICS204-CASE01,E04,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,Ubuntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,746d8a6050aa4d0a9d7c7e8261fccef18e54e91b4406057ec3bd137bb84f4189,image_reference.png; read-only
+
+AICS204-CASE01,E05,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,Ubuntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,e5bde3b4868d9d9d0a527b472fda45b8bddc6a159860ea7da73ade6dc9954b41,image_edited.png; read-only
+
+AICS204-CASE01,E06,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,Ubuntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,104822e55416a4c9a4d33a0c4a32a50810464f134b45cb167a27211043279424,image_clean_recompressed.jpg; read-only
+AICS204-CASE01,E07,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,U
+buntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,d1475eb4824d0246e215e2d96945c75c79
+08e89c983612e84f85058e845d1a52,image_benign_adjustment.png; read-only
+AICS204-CASE01,E08,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,U
+buntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,2baa0764d43d5986db32ed5d9d41d3c90f
+b972210226450480af63fd31762ebe,video_reference.mp4; read-only
+AICS204-CASE01,E09,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,U
+buntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,68a9d3d5852823f3726af9d61b6df01a30
+07bb090554160ec510003a487317a6,video_temporal_edit.mp4; read-only
+AICS204-CASE01,E10,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,U
+buntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,ebfc544f745c2a511f430ae720f35fc3d1
+a44d4365e517b97e5a79252c7e8c74,synthetic_detector_scores.csv; teaching data only
+AICS204-CASE01,E11,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,U
+buntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,5586ab268c6aa450cbf88c38a6837abe3f
+2649ee3b024e6e42cac2202744fa15,training_manifest.json; unsigned local inventory and not a C2PA 
+manifest
+AICS204-CASE01,E02-E11,2026-12-07 ~04:55,Paul,hash_inventory.py and provenance_check.py run on 
+originals,Ubuntu VM ~/AICS204/casefiles,Ubuntu VM ~/AICS204/results,see results/hash_inventory.
+csv,provenance check PASSED; originals unchanged
+AICS204-CASE01,E02-E11,2026-12-07 ~04:59,Paul,generate_casefiles.py run in a separate copy to t
+est reproducibility,Ubuntu VM ~/AICS204,Ubuntu VM ~/AICS204_regen_copy,see logs/regen_hashes.tx
+t,Only video_reference.mp4 and video_temporal_edit.mp4 and training_manifest.json differed; cop
+y not used for analysis
+EOF
+cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+awk -F, '{print NF}' worksheets/Chain_of_Custody_completed.csv | sort | uniq -c
+buntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,d1475eb4824d0246e215e2d96945c75c79
+08e89c983612e84f85058e845d1a52,image_benign_adjustment.png; read-only
+AICS204-CASE01,E08,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,U
+buntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,2baa0764d43d5986db32ed5d9d41d3c90f
+b972210226450480af63fd31762ebe,video_reference.mp4; read-only
+AICS204-CASE01,E09,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,U
+buntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,68a9d3d5852823f3726af9d61b6df01a30
+07bb090554160ec510003a487317a6,video_temporal_edit.mp4; read-only
+AICS204-CASE01,E10,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,U
+buntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,ebfc544f745c2a511f430ae720f35fc3d1
+a44d4365e517b97e5a79252c7e8c74,synthetic_detector_scores.csv; teaching data only
+AICS204-CASE01,E11,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,U
+buntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,5586ab268c6aa450cbf88c38a6837abe3f
+2649ee3b024e6e42cac2202744fa15,training_manifest.json; unsigned local inventory and not a C2PA 
+manifest
+AICS204-CASE01,E02-E11,2026-12-07 ~04:55,Paul,hash_inventory.py and provenance_check.py run on 
+originals,Ubuntu VM ~/AICS204/casefiles,Ubuntu VM ~/AICS204/results,see results/hash_inventory.
+csv,provenance check PASSED; originals unchanged
+AICS204-CASE01,E02-E11,2026-12-07 ~04:59,Paul,generate_casefiles.py run in a separate copy to t
+est reproducibility,Ubuntu VM ~/AICS204,Ubuntu VM ~/AICS204_regen_copy,see logs/regen_hashes.tx
+t,Only video_reference.mp4 and video_temporal_edit.mp4 and training_manifest.json differed; cop
+y not used for analysis
+EOF
+cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+awk -F, '{print NF}' worksheets/Chain_of_Custody_completed.csv | sort | uniq -c
+
+=
+Case_ID         Evidence_ID  Date_Time_WAT      Handled_By  Action                            >
+AICS204-CASE01  E01          2026-12-07 ~04:19  Paul        Received lab ZIP and copied to wor>
+AICS204-CASE01  E01          2026-12-07 ~04:25  Paul        Transferred by scp with key-based >
+AICS204-CASE01  E01          2026-12-07 ~04:45  Paul        Extracted ZIP into working folder >
+AICS204-CASE01  E02          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E03          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E04          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E05          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E06          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E07          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E08          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E09          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E10          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E11          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E02-E11      2026-12-07 ~04:55  Paul        hash_inventory.py and provenance_c>
+AICS204-CASE01  E02-E11      2026-12-07 ~04:59  Paul        generate_casefiles.py run in a sep>
+(END)
+ ^X^?
+(END)
+ ESCOC Handled_By  Action                                                                From_Locati>
+ Paul        Received lab ZIP and copied to working location                       VMware shar>
+ Paul        Transferred by scp with key-based SSH for integrity check             Ubuntu VM 1>
+ Paul        Extracted ZIP into working folder                                     Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        hash_inventory.py and provenance_check.py run on originals            Ubuntu VM ~>
+ Paul        generate_casefiles.py run in a separate copy to test reproducibility  Ubuntu VM ~>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOC                                    From_Location                        To_Location          >
+king location                       VMware shared folder (SharedFolder)  Ubuntu VM ~/casefiles>
+SSH for integrity check             Ubuntu VM 192.168.138.128            Kali workstation 192.>
+                                    Ubuntu VM ~/casefiles_original.zip   Ubuntu VM ~/AICS204  >
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+heck.py run on originals            Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/AICS204/r>
+arate copy to test reproducibility  Ubuntu VM ~/AICS204                  Ubuntu VM ~/AICS204_r>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOCon                        To_Location                         SHA256                          >
+ed folder (SharedFolder)  Ubuntu VM ~/casefiles_original.zip  73caa4f1c5e301cdb1a327ef2c0e2d2b>
+92.168.138.128            Kali workstation 192.168.138.129    73caa4f1c5e301cdb1a327ef2c0e2d2b>
+/casefiles_original.zip   Ubuntu VM ~/AICS204                 73caa4f1c5e301cdb1a327ef2c0e2d2b>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     d72ba7c99418eacd46100c64326498f0>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     48fe4613c9a6811b25a3eef73dda6f54>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     746d8a6050aa4d0a9d7c7e8261fccef1>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     e5bde3b4868d9d9d0a527b472fda45b8>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     104822e55416a4c9a4d33a0c4a32a508>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     d1475eb4824d0246e215e2d96945c75c>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     2baa0764d43d5986db32ed5d9d41d3c9>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     68a9d3d5852823f3726af9d61b6df01a>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     ebfc544f745c2a511f430ae720f35fc3>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     5586ab268c6aa450cbf88c38a6837abe>
+/AICS204/casefiles        Ubuntu VM ~/AICS204/results         see results/hash_inventory.csv  >
+/AICS204                  Ubuntu VM ~/AICS204_regen_copy      see logs/regen_hashes.txt       >
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOC               SHA256                                                            Remarks
+_original.zip  73caa4f1c5e301cdb1a327ef2c0e2d2bf5028fcc200666fce9345d13a9800561  Original left>
+168.138.129    73caa4f1c5e301cdb1a327ef2c0e2d2bf5028fcc200666fce9345d13a9800561  Hash matched >
+               73caa4f1c5e301cdb1a327ef2c0e2d2bf5028fcc200666fce9345d13a9800561  ZIP kept unch>
+hashes.txt     d72ba7c99418eacd46100c64326498f0e2161d60f0ea9d9cb9b319823dfad162  audio_referen>
+hashes.txt     48fe4613c9a6811b25a3eef73dda6f54e820eb698aff98616dd4bc11eaedb94f  audio_spliced>
+hashes.txt     746d8a6050aa4d0a9d7c7e8261fccef18e54e91b4406057ec3bd137bb84f4189  image_referen>
+hashes.txt     e5bde3b4868d9d9d0a527b472fda45b8bddc6a159860ea7da73ade6dc9954b41  image_edited.>
+hashes.txt     104822e55416a4c9a4d33a0c4a32a50810464f134b45cb167a27211043279424  image_clean_r>
+hashes.txt     d1475eb4824d0246e215e2d96945c75c7908e89c983612e84f85058e845d1a52  image_benign_>
+hashes.txt     2baa0764d43d5986db32ed5d9d41d3c90fb972210226450480af63fd31762ebe  video_referen>
+hashes.txt     68a9d3d5852823f3726af9d61b6df01a3007bb090554160ec510003a487317a6  video_tempora>
+hashes.txt     ebfc544f745c2a511f430ae720f35fc3d1a44d4365e517b97e5a79252c7e8c74  synthetic_det>
+hashes.txt     5586ab268c6aa450cbf88c38a6837abe3f2649ee3b024e6e42cac2202744fa15  training_mani>
+esults         see results/hash_inventory.csv                                    provenance ch>
+egen_copy      see logs/regen_hashes.txt                                         Only video_re>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOC                                  Remarks
+f5028fcc200666fce9345d13a9800561  Original left in shared folder unchanged
+f5028fcc200666fce9345d13a9800561  Hash matched source; test copy deleted from Kali after verif>
+f5028fcc200666fce9345d13a9800561  ZIP kept unchanged
+e2161d60f0ea9d9cb9b319823dfad162  audio_reference.wav; read-only
+e820eb698aff98616dd4bc11eaedb94f  audio_spliced.wav; read-only
+8e54e91b4406057ec3bd137bb84f4189  image_reference.png; read-only
+bddc6a159860ea7da73ade6dc9954b41  image_edited.png; read-only
+10464f134b45cb167a27211043279424  image_clean_recompressed.jpg; read-only
+7908e89c983612e84f85058e845d1a52  image_benign_adjustment.png; read-only
+0fb972210226450480af63fd31762ebe  video_reference.mp4; read-only
+3007bb090554160ec510003a487317a6  video_temporal_edit.mp4; read-only
+d1a44d4365e517b97e5a79252c7e8c74  synthetic_detector_scores.csv; teaching data only
+3f2649ee3b024e6e42cac2202744fa15  training_manifest.json; unsigned local inventory and not a C>
+                                  provenance check PASSED; originals unchanged
+                                  Only video_reference.mp4 and video_temporal_edit.mp4 and tra>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOC
+ in shared folder unchanged
+source; test copy deleted from Kali after verification
+anged
+ce.wav; read-only
+.wav; read-only
+ce.png; read-only
+png; read-only
+ecompressed.jpg; read-only
+adjustment.png; read-only
+ce.mp4; read-only
+l_edit.mp4; read-only
+ector_scores.csv; teaching data only
+fest.json; unsigned local inventory and not a C2PA manifest
+eck PASSED; originals unchanged
+ference.mp4 and video_temporal_edit.mp4 and training_manifest.json differed; copy not used for>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOD                                  Remarks
+f5028fcc200666fce9345d13a9800561  Original left in shared folder unchanged
+f5028fcc200666fce9345d13a9800561  Hash matched source; test copy deleted from Kali after verif>
+f5028fcc200666fce9345d13a9800561  ZIP kept unchanged
+e2161d60f0ea9d9cb9b319823dfad162  audio_reference.wav; read-only
+e820eb698aff98616dd4bc11eaedb94f  audio_spliced.wav; read-only
+8e54e91b4406057ec3bd137bb84f4189  image_reference.png; read-only
+bddc6a159860ea7da73ade6dc9954b41  image_edited.png; read-only
+10464f134b45cb167a27211043279424  image_clean_recompressed.jpg; read-only
+7908e89c983612e84f85058e845d1a52  image_benign_adjustment.png; read-only
+0fb972210226450480af63fd31762ebe  video_reference.mp4; read-only
+3007bb090554160ec510003a487317a6  video_temporal_edit.mp4; read-only
+d1a44d4365e517b97e5a79252c7e8c74  synthetic_detector_scores.csv; teaching data only
+3f2649ee3b024e6e42cac2202744fa15  training_manifest.json; unsigned local inventory and not a C>
+                                  provenance check PASSED; originals unchanged
+                                  Only video_reference.mp4 and video_temporal_edit.mp4 and tra>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOD               SHA256                                                            Remarks
+_original.zip  73caa4f1c5e301cdb1a327ef2c0e2d2bf5028fcc200666fce9345d13a9800561  Original left>
+168.138.129    73caa4f1c5e301cdb1a327ef2c0e2d2bf5028fcc200666fce9345d13a9800561  Hash matched >
+               73caa4f1c5e301cdb1a327ef2c0e2d2bf5028fcc200666fce9345d13a9800561  ZIP kept unch>
+hashes.txt     d72ba7c99418eacd46100c64326498f0e2161d60f0ea9d9cb9b319823dfad162  audio_referen>
+hashes.txt     48fe4613c9a6811b25a3eef73dda6f54e820eb698aff98616dd4bc11eaedb94f  audio_spliced>
+hashes.txt     746d8a6050aa4d0a9d7c7e8261fccef18e54e91b4406057ec3bd137bb84f4189  image_referen>
+hashes.txt     e5bde3b4868d9d9d0a527b472fda45b8bddc6a159860ea7da73ade6dc9954b41  image_edited.>
+hashes.txt     104822e55416a4c9a4d33a0c4a32a50810464f134b45cb167a27211043279424  image_clean_r>
+hashes.txt     d1475eb4824d0246e215e2d96945c75c7908e89c983612e84f85058e845d1a52  image_benign_>
+hashes.txt     2baa0764d43d5986db32ed5d9d41d3c90fb972210226450480af63fd31762ebe  video_referen>
+hashes.txt     68a9d3d5852823f3726af9d61b6df01a3007bb090554160ec510003a487317a6  video_tempora>
+hashes.txt     ebfc544f745c2a511f430ae720f35fc3d1a44d4365e517b97e5a79252c7e8c74  synthetic_det>
+hashes.txt     5586ab268c6aa450cbf88c38a6837abe3f2649ee3b024e6e42cac2202744fa15  training_mani>
+esults         see results/hash_inventory.csv                                    provenance ch>
+egen_copy      see logs/regen_hashes.txt                                         Only video_re>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCODon                        To_Location                         SHA256                          >
+ed folder (SharedFolder)  Ubuntu VM ~/casefiles_original.zip  73caa4f1c5e301cdb1a327ef2c0e2d2b>
+92.168.138.128            Kali workstation 192.168.138.129    73caa4f1c5e301cdb1a327ef2c0e2d2b>
+/casefiles_original.zip   Ubuntu VM ~/AICS204                 73caa4f1c5e301cdb1a327ef2c0e2d2b>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     d72ba7c99418eacd46100c64326498f0>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     48fe4613c9a6811b25a3eef73dda6f54>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     746d8a6050aa4d0a9d7c7e8261fccef1>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     e5bde3b4868d9d9d0a527b472fda45b8>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     104822e55416a4c9a4d33a0c4a32a508>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     d1475eb4824d0246e215e2d96945c75c>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     2baa0764d43d5986db32ed5d9d41d3c9>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     68a9d3d5852823f3726af9d61b6df01a>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     ebfc544f745c2a511f430ae720f35fc3>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     5586ab268c6aa450cbf88c38a6837abe>
+/AICS204/casefiles        Ubuntu VM ~/AICS204/results         see results/hash_inventory.csv  >
+/AICS204                  Ubuntu VM ~/AICS204_regen_copy      see logs/regen_hashes.txt       >
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOD                                    From_Location                        To_Location          >
+king location                       VMware shared folder (SharedFolder)  Ubuntu VM ~/casefiles>
+SSH for integrity check             Ubuntu VM 192.168.138.128            Kali workstation 192.>
+                                    Ubuntu VM ~/casefiles_original.zip   Ubuntu VM ~/AICS204  >
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+heck.py run on originals            Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/AICS204/r>
+arate copy to test reproducibility  Ubuntu VM ~/AICS204                  Ubuntu VM ~/AICS204_r>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOD Handled_By  Action                                                                From_Locati>
+ Paul        Received lab ZIP and copied to working location                       VMware shar>
+ Paul        Transferred by scp with key-based SSH for integrity check             Ubuntu VM 1>
+ Paul        Extracted ZIP into working folder                                     Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        hash_inventory.py and provenance_check.py run on originals            Ubuntu VM ~>
+ Paul        generate_casefiles.py run in a separate copy to test reproducibility  Ubuntu VM ~>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCODCase_ID         Evidence_ID  Date_Time_WAT      Handled_By  Action                            >
+AICS204-CASE01  E01          2026-12-07 ~04:19  Paul        Received lab ZIP and copied to wor>
+AICS204-CASE01  E01          2026-12-07 ~04:25  Paul        Transferred by scp with key-based >
+AICS204-CASE01  E01          2026-12-07 ~04:45  Paul        Extracted ZIP into working folder >
+AICS204-CASE01  E02          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E03          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E04          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E05          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E06          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E07          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E08          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E09          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E10          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E11          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E02-E11      2026-12-07 ~04:55  Paul        hash_inventory.py and provenance_c>
+AICS204-CASE01  E02-E11      2026-12-07 ~04:59  Paul        generate_casefiles.py run in a sep>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCODCase_ID         Evidence_ID  Date_Time_WAT      Handled_By  Action                            >
+AICS204-CASE01  E01          2026-12-07 ~04:19  Paul        Received lab ZIP and copied to wor>
+AICS204-CASE01  E01          2026-12-07 ~04:25  Paul        Transferred by scp with key-based >
+AICS204-CASE01  E01          2026-12-07 ~04:45  Paul        Extracted ZIP into working folder >
+AICS204-CASE01  E02          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E03          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E04          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E05          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E06          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E07          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E08          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E09          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E10          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E11          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E02-E11      2026-12-07 ~04:55  Paul        hash_inventory.py and provenance_c>
+AICS204-CASE01  E02-E11      2026-12-07 ~04:59  Paul        generate_casefiles.py run in a sep>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOC Handled_By  Action                                                                From_Locati>
+ Paul        Received lab ZIP and copied to working location                       VMware shar>
+ Paul        Transferred by scp with key-based SSH for integrity check             Ubuntu VM 1>
+ Paul        Extracted ZIP into working folder                                     Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        hash_inventory.py and provenance_check.py run on originals            Ubuntu VM ~>
+ Paul        generate_casefiles.py run in a separate copy to test reproducibility  Ubuntu VM ~>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOC                                    From_Location                        To_Location          >
+king location                       VMware shared folder (SharedFolder)  Ubuntu VM ~/casefiles>
+SSH for integrity check             Ubuntu VM 192.168.138.128            Kali workstation 192.>
+                                    Ubuntu VM ~/casefiles_original.zip   Ubuntu VM ~/AICS204  >
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+heck.py run on originals            Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/AICS204/r>
+arate copy to test reproducibility  Ubuntu VM ~/AICS204                  Ubuntu VM ~/AICS204_r>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOCon                        To_Location                         SHA256                          >
+ed folder (SharedFolder)  Ubuntu VM ~/casefiles_original.zip  73caa4f1c5e301cdb1a327ef2c0e2d2b>
+92.168.138.128            Kali workstation 192.168.138.129    73caa4f1c5e301cdb1a327ef2c0e2d2b>
+/casefiles_original.zip   Ubuntu VM ~/AICS204                 73caa4f1c5e301cdb1a327ef2c0e2d2b>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     d72ba7c99418eacd46100c64326498f0>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     48fe4613c9a6811b25a3eef73dda6f54>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     746d8a6050aa4d0a9d7c7e8261fccef1>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     e5bde3b4868d9d9d0a527b472fda45b8>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     104822e55416a4c9a4d33a0c4a32a508>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     d1475eb4824d0246e215e2d96945c75c>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     2baa0764d43d5986db32ed5d9d41d3c9>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     68a9d3d5852823f3726af9d61b6df01a>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     ebfc544f745c2a511f430ae720f35fc3>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     5586ab268c6aa450cbf88c38a6837abe>
+/AICS204/casefiles        Ubuntu VM ~/AICS204/results         see results/hash_inventory.csv  >
+/AICS204                  Ubuntu VM ~/AICS204_regen_copy      see logs/regen_hashes.txt       >
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOC               SHA256                                                            Remarks
+_original.zip  73caa4f1c5e301cdb1a327ef2c0e2d2bf5028fcc200666fce9345d13a9800561  Original left>
+168.138.129    73caa4f1c5e301cdb1a327ef2c0e2d2bf5028fcc200666fce9345d13a9800561  Hash matched >
+               73caa4f1c5e301cdb1a327ef2c0e2d2bf5028fcc200666fce9345d13a9800561  ZIP kept unch>
+hashes.txt     d72ba7c99418eacd46100c64326498f0e2161d60f0ea9d9cb9b319823dfad162  audio_referen>
+hashes.txt     48fe4613c9a6811b25a3eef73dda6f54e820eb698aff98616dd4bc11eaedb94f  audio_spliced>
+hashes.txt     746d8a6050aa4d0a9d7c7e8261fccef18e54e91b4406057ec3bd137bb84f4189  image_referen>
+hashes.txt     e5bde3b4868d9d9d0a527b472fda45b8bddc6a159860ea7da73ade6dc9954b41  image_edited.>
+hashes.txt     104822e55416a4c9a4d33a0c4a32a50810464f134b45cb167a27211043279424  image_clean_r>
+hashes.txt     d1475eb4824d0246e215e2d96945c75c7908e89c983612e84f85058e845d1a52  image_benign_>
+hashes.txt     2baa0764d43d5986db32ed5d9d41d3c90fb972210226450480af63fd31762ebe  video_referen>
+hashes.txt     68a9d3d5852823f3726af9d61b6df01a3007bb090554160ec510003a487317a6  video_tempora>
+hashes.txt     ebfc544f745c2a511f430ae720f35fc3d1a44d4365e517b97e5a79252c7e8c74  synthetic_det>
+hashes.txt     5586ab268c6aa450cbf88c38a6837abe3f2649ee3b024e6e42cac2202744fa15  training_mani>
+esults         see results/hash_inventory.csv                                    provenance ch>
+egen_copy      see logs/regen_hashes.txt                                         Only video_re>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOC                                  Remarks
+f5028fcc200666fce9345d13a9800561  Original left in shared folder unchanged
+f5028fcc200666fce9345d13a9800561  Hash matched source; test copy deleted from Kali after verif>
+f5028fcc200666fce9345d13a9800561  ZIP kept unchanged
+e2161d60f0ea9d9cb9b319823dfad162  audio_reference.wav; read-only
+e820eb698aff98616dd4bc11eaedb94f  audio_spliced.wav; read-only
+8e54e91b4406057ec3bd137bb84f4189  image_reference.png; read-only
+bddc6a159860ea7da73ade6dc9954b41  image_edited.png; read-only
+10464f134b45cb167a27211043279424  image_clean_recompressed.jpg; read-only
+7908e89c983612e84f85058e845d1a52  image_benign_adjustment.png; read-only
+0fb972210226450480af63fd31762ebe  video_reference.mp4; read-only
+3007bb090554160ec510003a487317a6  video_temporal_edit.mp4; read-only
+d1a44d4365e517b97e5a79252c7e8c74  synthetic_detector_scores.csv; teaching data only
+3f2649ee3b024e6e42cac2202744fa15  training_manifest.json; unsigned local inventory and not a C>
+                                  provenance check PASSED; originals unchanged
+                                  Only video_reference.mp4 and video_temporal_edit.mp4 and tra>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOC
+ in shared folder unchanged
+source; test copy deleted from Kali after verification
+anged
+ce.wav; read-only
+.wav; read-only
+ce.png; read-only
+png; read-only
+ecompressed.jpg; read-only
+adjustment.png; read-only
+ce.mp4; read-only
+l_edit.mp4; read-only
+ector_scores.csv; teaching data only
+fest.json; unsigned local inventory and not a C2PA manifest
+eck PASSED; originals unchanged
+ference.mp4 and video_temporal_edit.mp4 and training_manifest.json differed; copy not used for>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOC
+
+ication
+
+
+
+
+
+
+
+
+
+
+2PA manifest
+
+ining_manifest.json differed; copy not used for analysis
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOD
+ in shared folder unchanged
+source; test copy deleted from Kali after verification
+anged
+ce.wav; read-only
+.wav; read-only
+ce.png; read-only
+png; read-only
+ecompressed.jpg; read-only
+adjustment.png; read-only
+ce.mp4; read-only
+l_edit.mp4; read-only
+ector_scores.csv; teaching data only
+fest.json; unsigned local inventory and not a C2PA manifest
+eck PASSED; originals unchanged
+ference.mp4 and video_temporal_edit.mp4 and training_manifest.json differed; copy not used for>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOD                                  Remarks
+f5028fcc200666fce9345d13a9800561  Original left in shared folder unchanged
+f5028fcc200666fce9345d13a9800561  Hash matched source; test copy deleted from Kali after verif>
+f5028fcc200666fce9345d13a9800561  ZIP kept unchanged
+e2161d60f0ea9d9cb9b319823dfad162  audio_reference.wav; read-only
+e820eb698aff98616dd4bc11eaedb94f  audio_spliced.wav; read-only
+8e54e91b4406057ec3bd137bb84f4189  image_reference.png; read-only
+bddc6a159860ea7da73ade6dc9954b41  image_edited.png; read-only
+10464f134b45cb167a27211043279424  image_clean_recompressed.jpg; read-only
+7908e89c983612e84f85058e845d1a52  image_benign_adjustment.png; read-only
+0fb972210226450480af63fd31762ebe  video_reference.mp4; read-only
+3007bb090554160ec510003a487317a6  video_temporal_edit.mp4; read-only
+d1a44d4365e517b97e5a79252c7e8c74  synthetic_detector_scores.csv; teaching data only
+3f2649ee3b024e6e42cac2202744fa15  training_manifest.json; unsigned local inventory and not a C>
+                                  provenance check PASSED; originals unchanged
+                                  Only video_reference.mp4 and video_temporal_edit.mp4 and tra>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOD               SHA256                                                            Remarks
+_original.zip  73caa4f1c5e301cdb1a327ef2c0e2d2bf5028fcc200666fce9345d13a9800561  Original left>
+168.138.129    73caa4f1c5e301cdb1a327ef2c0e2d2bf5028fcc200666fce9345d13a9800561  Hash matched >
+               73caa4f1c5e301cdb1a327ef2c0e2d2bf5028fcc200666fce9345d13a9800561  ZIP kept unch>
+hashes.txt     d72ba7c99418eacd46100c64326498f0e2161d60f0ea9d9cb9b319823dfad162  audio_referen>
+hashes.txt     48fe4613c9a6811b25a3eef73dda6f54e820eb698aff98616dd4bc11eaedb94f  audio_spliced>
+hashes.txt     746d8a6050aa4d0a9d7c7e8261fccef18e54e91b4406057ec3bd137bb84f4189  image_referen>
+hashes.txt     e5bde3b4868d9d9d0a527b472fda45b8bddc6a159860ea7da73ade6dc9954b41  image_edited.>
+hashes.txt     104822e55416a4c9a4d33a0c4a32a50810464f134b45cb167a27211043279424  image_clean_r>
+hashes.txt     d1475eb4824d0246e215e2d96945c75c7908e89c983612e84f85058e845d1a52  image_benign_>
+hashes.txt     2baa0764d43d5986db32ed5d9d41d3c90fb972210226450480af63fd31762ebe  video_referen>
+hashes.txt     68a9d3d5852823f3726af9d61b6df01a3007bb090554160ec510003a487317a6  video_tempora>
+hashes.txt     ebfc544f745c2a511f430ae720f35fc3d1a44d4365e517b97e5a79252c7e8c74  synthetic_det>
+hashes.txt     5586ab268c6aa450cbf88c38a6837abe3f2649ee3b024e6e42cac2202744fa15  training_mani>
+esults         see results/hash_inventory.csv                                    provenance ch>
+egen_copy      see logs/regen_hashes.txt                                         Only video_re>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCODon                        To_Location                         SHA256                          >
+ed folder (SharedFolder)  Ubuntu VM ~/casefiles_original.zip  73caa4f1c5e301cdb1a327ef2c0e2d2b>
+92.168.138.128            Kali workstation 192.168.138.129    73caa4f1c5e301cdb1a327ef2c0e2d2b>
+/casefiles_original.zip   Ubuntu VM ~/AICS204                 73caa4f1c5e301cdb1a327ef2c0e2d2b>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     d72ba7c99418eacd46100c64326498f0>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     48fe4613c9a6811b25a3eef73dda6f54>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     746d8a6050aa4d0a9d7c7e8261fccef1>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     e5bde3b4868d9d9d0a527b472fda45b8>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     104822e55416a4c9a4d33a0c4a32a508>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     d1475eb4824d0246e215e2d96945c75c>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     2baa0764d43d5986db32ed5d9d41d3c9>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     68a9d3d5852823f3726af9d61b6df01a>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     ebfc544f745c2a511f430ae720f35fc3>
+/AICS204/casefiles        Ubuntu VM ~/baseline_hashes.txt     5586ab268c6aa450cbf88c38a6837abe>
+/AICS204/casefiles        Ubuntu VM ~/AICS204/results         see results/hash_inventory.csv  >
+/AICS204                  Ubuntu VM ~/AICS204_regen_copy      see logs/regen_hashes.txt       >
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOD                                    From_Location                        To_Location          >
+king location                       VMware shared folder (SharedFolder)  Ubuntu VM ~/casefiles>
+SSH for integrity check             Ubuntu VM 192.168.138.128            Kali workstation 192.>
+                                    Ubuntu VM ~/casefiles_original.zip   Ubuntu VM ~/AICS204  >
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+ny script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_>
+heck.py run on originals            Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/AICS204/r>
+arate copy to test reproducibility  Ubuntu VM ~/AICS204                  Ubuntu VM ~/AICS204_r>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCOD Handled_By  Action                                                                From_Locati>
+ Paul        Received lab ZIP and copied to working location                       VMware shar>
+ Paul        Transferred by scp with key-based SSH for integrity check             Ubuntu VM 1>
+ Paul        Extracted ZIP into working folder                                     Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+ Paul        hash_inventory.py and provenance_check.py run on originals            Ubuntu VM ~>
+ Paul        generate_casefiles.py run in a separate copy to test reproducibility  Ubuntu VM ~>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCODCase_ID         Evidence_ID  Date_Time_WAT      Handled_By  Action                            >
+AICS204-CASE01  E01          2026-12-07 ~04:19  Paul        Received lab ZIP and copied to wor>
+AICS204-CASE01  E01          2026-12-07 ~04:25  Paul        Transferred by scp with key-based >
+AICS204-CASE01  E01          2026-12-07 ~04:45  Paul        Extracted ZIP into working folder >
+AICS204-CASE01  E02          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E03          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E04          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E05          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E06          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E07          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E08          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E09          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E10          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E11          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E02-E11      2026-12-07 ~04:55  Paul        hash_inventory.py and provenance_c>
+AICS204-CASE01  E02-E11      2026-12-07 ~04:59  Paul        generate_casefiles.py run in a sep>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCODCase_ID         Evidence_ID  Date_Time_WAT      Handled_By  Action                            >
+AICS204-CASE01  E01          2026-12-07 ~04:19  Paul        Received lab ZIP and copied to wor>
+AICS204-CASE01  E01          2026-12-07 ~04:25  Paul        Transferred by scp with key-based >
+AICS204-CASE01  E01          2026-12-07 ~04:45  Paul        Extracted ZIP into working folder >
+AICS204-CASE01  E02          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E03          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E04          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E05          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E06          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E07          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E08          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E09          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E10          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E11          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E02-E11      2026-12-07 ~04:55  Paul        hash_inventory.py and provenance_c>
+AICS204-CASE01  E02-E11      2026-12-07 ~04:59  Paul        generate_casefiles.py run in a sep>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCODCase_ID         Evidence_ID  Date_Time_WAT      Handled_By  Action                            >
+AICS204-CASE01  E01          2026-12-07 ~04:19  Paul        Received lab ZIP and copied to wor>
+AICS204-CASE01  E01          2026-12-07 ~04:25  Paul        Transferred by scp with key-based >
+AICS204-CASE01  E01          2026-12-07 ~04:45  Paul        Extracted ZIP into working folder >
+AICS204-CASE01  E02          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E03          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E04          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E05          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E06          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E07          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E08          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E09          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E10          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E11          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before a>
+AICS204-CASE01  E02-E11      2026-12-07 ~04:55  Paul        hash_inventory.py and provenance_c>
+AICS204-CASE01  E02-E11      2026-12-07 ~04:59  Paul        generate_casefiles.py run in a sep>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+>     16 9
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ awk -F, '{print NF}' worksheets/Chain_of_Custody_completed.csv | sort | uniq -c
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ awk -F, '{print NF}' worksheets/Chain_of_Custody_completed.csv | sort | uniq -c
+
+     16 9
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ awk -F, '{print NF}' worksheets/Chain_of_Custody_completed.csv | sort | uniq -c
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S 
+
+
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv 
+
+Case_ID,Evidence_ID,Date_Time_WAT,Handled_By,Action,From_Location,To_Location,SHA256,Remarks
+AICS204-CASE01,E01,2026-12-07 ~04:19,Paul,Received lab ZIP and copied to working location,VMware shared folder (SharedFolder),Ubuntu VM ~/casefiles_original.zip,73caa4f1c5e301cdb1a327ef2c0e2d2bf5028fcc200666fce9345d13a9800561,Original left in shared folder unchanged
+AICS204-CASE01,E01,2026-12-07 ~04:25,Paul,Transferred by scp with key-based SSH for integrity check,Ubuntu VM 192.168.138.128,Kali workstation 192.168.138.129,73caa4f1c5e301cdb1a327ef2c0e2d2bf5028fcc200666fce9345d13a9800561,Hash matched source; test copy deleted from Kali after verification
+AICS204-CASE01,E01,2026-12-07 ~04:45,Paul,Extracted ZIP into working folder,Ubuntu VM ~/casefiles_original.zip,Ubuntu VM ~/AICS204,73caa4f1c5e301cdb1a327ef2c0e2d2bf5028fcc200666fce9345d13a9800561,ZIP kept unchanged
+AICS204-CASE01,E02,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,Ubuntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,d72ba7c99418eacd46100c64326498f0e2161d60f0ea9d9cb9b319823dfad162,audio_reference.wav; read-only
+AICS204-CASE01,E03,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,Ubuntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,48fe4613c9a6811b25a3eef73dda6f54e820eb698aff98616dd4bc11eaedb94f,audio_spliced.wav; read-only
+AICS204-CASE01,E04,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,Ubuntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,746d8a6050aa4d0a9d7c7e8261fccef18e54e91b4406057ec3bd137bb84f4189,image_reference.png; read-only
+AICS204-CASE01,E05,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,Ubuntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,e5bde3b4868d9d9d0a527b472fda45b8bddc6a159860ea7da73ade6dc9954b41,image_edited.png; read-only
+AICS204-CASE01,E06,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,Ubuntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,104822e55416a4c9a4d33a0c4a32a50810464f134b45cb167a27211043279424,image_clean_recompressed.jpg; read-only
+AICS204-CASE01,E07,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,Ubuntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,d1475eb4824d0246e215e2d96945c75c7908e89c983612e84f85058e845d1a52,image_benign_adjustment.png; read-only
+AICS204-CASE01,E08,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,Ubuntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,2baa0764d43d5986db32ed5d9d41d3c90fb972210226450480af63fd31762ebe,video_reference.mp4; read-only
+AICS204-CASE01,E09,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,Ubuntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,68a9d3d5852823f3726af9d61b6df01a3007bb090554160ec510003a487317a6,video_temporal_edit.mp4; read-only
+AICS204-CASE01,E10,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,Ubuntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,ebfc544f745c2a511f430ae720f35fc3d1a44d4365e517b97e5a79252c7e8c74,synthetic_detector_scores.csv; teaching data only
+AICS204-CASE01,E11,2026-12-07 ~04:46,Paul,Baseline SHA-256 recorded before any script was run,Ubuntu VM ~/AICS204/casefiles,Ubuntu VM ~/baseline_hashes.txt,5586ab268c6aa450cbf88c38a6837abe3f2649ee3b024e6e42cac2202744fa15,training_manifest.json; unsigned local inventory and not a C2PA manifest
+AICS204-CASE01,E02-E11,2026-12-07 ~04:55,Paul,hash_inventory.py and provenance_check.py run on originals,Ubuntu VM ~/AICS204/casefiles,Ubuntu VM ~/AICS204/results,see results/hash_inventory.csv,provenance check PASSED; originals unchanged
+AICS204-CASE01,E02-E11,2026-12-07 ~04:59,Paul,generate_casefiles.py run in a separate copy to test reproducibility,Ubuntu VM ~/AICS204,Ubuntu VM ~/AICS204_regen_copy,see logs/regen_hashes.txt,Only video_reference.mp4 and video_temporal_edit.mp4 and training_manifest.json differed; copy not used for analysis
+(.venv) paul-in-defense@Ubuntu:~/AICS204$ cat worksheets/Chain_of_Custody_completed.csv 
+awk -F, '{print NF}' worksheets/Chain_of_Custody_completed.csv | sort | uniq -c
+cat worksheets/Chain_of_Custody_completed.csv | column -s, -t | less -S
+
+=
+Case_ID         Evidence_ID  Date_Time_WAT      Handled_By  Action                                                            >
+AICS204-CASE01  E01          2026-12-07 ~04:19  Paul        Received lab ZIP and copied to working location                   >
+AICS204-CASE01  E01          2026-12-07 ~04:25  Paul        Transferred by scp with key-based SSH for integrity check         >
+AICS204-CASE01  E01          2026-12-07 ~04:45  Paul        Extracted ZIP into working folder                                 >
+AICS204-CASE01  E02          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run               >
+AICS204-CASE01  E03          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run               >
+AICS204-CASE01  E04          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run               >
+AICS204-CASE01  E05          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run               >
+AICS204-CASE01  E06          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run               >
+AICS204-CASE01  E07          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run               >
+AICS204-CASE01  E08          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run               >
+AICS204-CASE01  E09          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run               >
+AICS204-CASE01  E10          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run               >
+AICS204-CASE01  E11          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run               >
+AICS204-CASE01  E02-E11      2026-12-07 ~04:55  Paul        hash_inventory.py and provenance_check.py run on originals        >
+AICS204-CASE01  E02-E11      2026-12-07 ~04:59  Paul        generate_casefiles.py run in a separate copy to test reproducibili>
+(END)
+ ESCOCion                                                                From_Location                        To_Location           >
+eived lab ZIP and copied to working location                       VMware shared folder (SharedFolder)  Ubuntu VM ~/casefiles_>
+nsferred by scp with key-based SSH for integrity check             Ubuntu VM 192.168.138.128            Kali workstation 192.1>
+racted ZIP into working folder                                     Ubuntu VM ~/casefiles_original.zip   Ubuntu VM ~/AICS204   >
+eline SHA-256 recorded before any script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_h>
+eline SHA-256 recorded before any script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_h>
+eline SHA-256 recorded before any script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_h>
+eline SHA-256 recorded before any script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_h>
+eline SHA-256 recorded before any script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_h>
+eline SHA-256 recorded before any script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_h>
+eline SHA-256 recorded before any script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_h>
+eline SHA-256 recorded before any script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_h>
+eline SHA-256 recorded before any script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_h>
+eline SHA-256 recorded before any script was run                   Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/baseline_h>
+h_inventory.py and provenance_check.py run on originals            Ubuntu VM ~/AICS204/casefiles        Ubuntu VM ~/AICS204/re>
+erate_casefiles.py run in a separate copy to test reproducibility  Ubuntu VM ~/AICS204                  Ubuntu VM ~/AICS204_re>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
+ ESCODCase_ID         Evidence_ID  Date_Time_WAT      Handled_By  Action                                                            >
+AICS204-CASE01  E01          2026-12-07 ~04:19  Paul        Received lab ZIP and copied to working location                   >
+AICS204-CASE01  E01          2026-12-07 ~04:25  Paul        Transferred by scp with key-based SSH for integrity check         >
+AICS204-CASE01  E01          2026-12-07 ~04:45  Paul        Extracted ZIP into working folder                                 >
+AICS204-CASE01  E02          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run               >
+AICS204-CASE01  E03          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run               >
+AICS204-CASE01  E04          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run               >
+AICS204-CASE01  E05          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run               >
+AICS204-CASE01  E06          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run               >
+AICS204-CASE01  E07          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run               >
+AICS204-CASE01  E08          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run               >
+AICS204-CASE01  E09          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run               >
+AICS204-CASE01  E10          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run               >
+AICS204-CASE01  E11          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run               >
+AICS204-CASE01  E02-E11      2026-12-07 ~04:55  Paul        hash_inventory.py and provenance_check.py run on originals        >
+AICS204-CASE01  E02-E11      2026-12-07 ~04:59  Paul        generate_casefiles.py run in a separate copy to test reproducibili>
+~
+~
+~
+~
+~
+~
+~
+~
+(END)...skipping...
+Case_ID         Evidence_ID  Date_Time_WAT      Handled_By  Action                                                                From_Locati>
+AICS204-CASE01  E01          2026-12-07 ~04:19  Paul        Received lab ZIP and copied to working location                       VMware shar>
+AICS204-CASE01  E01          2026-12-07 ~04:25  Paul        Transferred by scp with key-based SSH for integrity check             Ubuntu VM 1>
+AICS204-CASE01  E01          2026-12-07 ~04:45  Paul        Extracted ZIP into working folder                                     Ubuntu VM ~>
+AICS204-CASE01  E02          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+AICS204-CASE01  E03          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+AICS204-CASE01  E04          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+AICS204-CASE01  E05          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+AICS204-CASE01  E06          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+AICS204-CASE01  E07          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+AICS204-CASE01  E08          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+AICS204-CASE01  E09          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+AICS204-CASE01  E10          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+AICS204-CASE01  E11          2026-12-07 ~04:46  Paul        Baseline SHA-256 recorded before any script was run                   Ubuntu VM ~>
+AICS204-CASE01  E02-E11      2026-12-07 ~04:55  Paul        hash_inventory.py and provenance_check.py run on originals            Ubuntu VM ~>
+AICS204-CASE01  E02-E11      2026-12-07 ~04:59  Paul        generate_casefiles.py run in a separate copy to test reproducibility  Ubuntu VM ~>
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+(END)Case_ID         Evidence_ID  Date_Time_WAT      Handled_By  Action                                                                From>
+AICS204-CASE01  E01          2026-12-07 ~04:19  Paul        Received lab ZIP and copied to working location                       VMwa>
+AICS204-CASE01  E0

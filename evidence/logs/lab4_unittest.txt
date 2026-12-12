@@ -1,0 +1,11 @@
+Generated 9 casefiles in /home/paul-in-defense/AICS204_regen_copy/casefiles
+test_audio (test_labs.LabSmokeTests.test_audio) ... ok
+test_casefiles_and_hash (test_labs.LabSmokeTests.test_casefiles_and_hash) ... ok
+test_image (test_labs.LabSmokeTests.test_image) ... ok
+test_validation_metrics (test_labs.LabSmokeTests.test_validation_metrics) ... ok
+test_video_if_available (test_labs.LabSmokeTests.test_video_if_available) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 6.240s
+
+OK

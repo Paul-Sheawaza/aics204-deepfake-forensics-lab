@@ -1,0 +1,8 @@
+{
+  "reference": "casefiles/image_reference.png",
+  "query": "casefiles/image_edited.png",
+  "mean_absolute_pixel_difference_0_255": 3.607,
+  "reference_sha256": "746d8a6050aa4d0a9d7c7e8261fccef18e54e91b4406057ec3bd137bb84f4189",
+  "query_sha256": "e5bde3b4868d9d9d0a527b472fda45b8bddc6a159860ea7da73ade6dc9954b41",
+  "caveat": "Reference comparison and compression residuals detect differences, not deepfakes or AI generation."
+}

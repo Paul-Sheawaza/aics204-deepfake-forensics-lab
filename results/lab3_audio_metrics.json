@@ -1,0 +1,60 @@
+{
+  "reference": "casefiles/audio_reference.wav",
+  "query": "casefiles/audio_spliced.wav",
+  "sample_rate": 16000,
+  "windows": [
+    {
+      "start_seconds": 0.0,
+      "rms_reference_difference": 0.0
+    },
+    {
+      "start_seconds": 0.25,
+      "rms_reference_difference": 0.0
+    },
+    {
+      "start_seconds": 0.5,
+      "rms_reference_difference": 0.0
+    },
+    {
+      "start_seconds": 0.75,
+      "rms_reference_difference": 0.0
+    },
+    {
+      "start_seconds": 1.0,
+      "rms_reference_difference": 0.0
+    },
+    {
+      "start_seconds": 1.25,
+      "rms_reference_difference": 0.0
+    },
+    {
+      "start_seconds": 1.5,
+      "rms_reference_difference": 0.262043
+    },
+    {
+      "start_seconds": 1.75,
+      "rms_reference_difference": 0.292973
+    },
+    {
+      "start_seconds": 2.0,
+      "rms_reference_difference": 0.154208
+    },
+    {
+      "start_seconds": 2.25,
+      "rms_reference_difference": 0.0
+    },
+    {
+      "start_seconds": 2.5,
+      "rms_reference_difference": 0.0
+    },
+    {
+      "start_seconds": 2.75,
+      "rms_reference_difference": 0.0
+    }
+  ],
+  "largest_difference_window": {
+    "start_seconds": 1.75,
+    "rms_reference_difference": 0.292973
+  },
+  "caveat": "Comparing against a known clean sample reveals synthetic edits; it cannot prove a real recording is a deepfake."
+}
